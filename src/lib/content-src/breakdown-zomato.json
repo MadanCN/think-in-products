@@ -1,0 +1,325 @@
+{
+  "id": "seed-zomato",
+  "type": "breakdown",
+  "title": "Zomato: How a 30-Minute Promise Is Built",
+  "slug": "zomato-food-delivery",
+  "subtitle": "A product manager's look at India's biggest food delivery app: who it serves, how the journey works from app open to doorstep, how it makes money, and what I'd change.",
+  "category": "Marketplaces",
+  "tags": [
+    "zomato",
+    "food delivery",
+    "marketplace",
+    "three-sided marketplace",
+    "india",
+    "user journey",
+    "product metrics"
+  ],
+  "featured": true,
+  "cover": {
+    "src": "/images/covers/zomato-food-delivery.webp",
+    "alt": "A sketch of a delivery rider on a scooter carrying a red box along a dotted route from a restaurant to a house, with a phone card above reading 'Order on the way, here in 12 min'.",
+    "credit": "ThinkInProducts (illustration)",
+    "creditUrl": ""
+  },
+  "seo_title": "Zomato Product Breakdown: Business Model, User Journey, Features and Metrics",
+  "seo_description": "A product manager's breakdown of Zomato: the problem it solves, its users, how it makes money, the ordering journey, key features, what could improve, and the metrics that matter.",
+  "reading_minutes": 13,
+  "issue_number": null,
+  "author": "madan",
+  "access": "free",
+  "status": "published",
+  "published_at": "2026-11-24T04:30:00.000Z",
+  "blocks": [
+    {
+      "id": "zo-intro",
+      "type": "text",
+      "markdown": "It's 9:40 on a weeknight. Nobody wants to cook. Someone opens Zomato \"just to see\", scrolls for six minutes, argues about biryani versus pizza, and orders a third thing nobody mentioned. Thirty-something minutes later a stranger on a scooter hands it over at the door, still warm.\n\nThat little scene hides an enormous amount of product work. A restaurant had to accept the order and cook it on time. A rider had to be nearby and free at the right moment. The app had to guess a delivery time it could actually keep, and the bill had to feel fair enough that the person orders again next week.\n\nI use Zomato like most people in Indian cities do: often, and without thinking about it. For this breakdown I tried to think about it. I went through the ordering flow step by step, read the parent company's shareholder letters, and followed the news on its experiments, the ones that worked and the ones it shut down. Where I'm stating a fact, there's a source at the end. Where I'm giving my opinion, I'll say so."
+    },
+    {
+      "id": "zo-stats",
+      "type": "stats",
+      "items": [
+        {
+          "value": "28.0M",
+          "label": "Average monthly transacting customers, Jul–Sep 2026"
+        },
+        {
+          "value": "₹11,445 cr",
+          "label": "Food delivery net order value that quarter, up 21.5% year on year"
+        },
+        {
+          "value": "5.5%",
+          "label": "Adjusted EBITDA as a share of order value"
+        },
+        {
+          "value": "₹14.90",
+          "label": "Platform fee per order since March 2026 (before GST)"
+        }
+      ],
+      "source": "Eternal shareholder letter, Q2 FY27; news reports on the platform fee",
+      "sourceUrl": "https://nsearchives.nseindia.com/corporate/ZOMATO_21102026152512_SHLsigned.pdf"
+    },
+    {
+      "id": "zo-timeline",
+      "type": "timeline",
+      "title": "From menus to minutes",
+      "events": [
+        {
+          "date": "2008",
+          "title": "Foodiebay",
+          "text": "Deepinder Goyal and Pankaj Chaddah, then at Bain, start a website of scanned restaurant menus."
+        },
+        {
+          "date": "2010",
+          "title": "Renamed Zomato",
+          "text": "Still a discovery product: menus, reviews, photos."
+        },
+        {
+          "date": "2015",
+          "title": "Food delivery begins",
+          "text": "Delivery soon becomes the core business.",
+          "highlight": true
+        },
+        {
+          "date": "2021",
+          "title": "Goes public",
+          "text": "Zomato lists on Indian stock exchanges."
+        },
+        {
+          "date": "2023",
+          "title": "Gold returns, and a platform fee",
+          "text": "A paid membership with free delivery, and a small fixed fee on every order."
+        },
+        {
+          "date": "2024",
+          "title": "Experiments, in and out",
+          "text": "Veg Mode launches; intercity Legends shuts down; Food Rescue launches."
+        },
+        {
+          "date": "Mar 2025",
+          "title": "Zomato Ltd becomes Eternal",
+          "text": "The parent now also runs Blinkit, District and Hyperpure."
+        },
+        {
+          "date": "Feb 2026",
+          "title": "New group CEO",
+          "text": "Goyal steps back to Vice Chairman; Blinkit's Albinder Dhindsa becomes Eternal's Group CEO."
+        }
+      ]
+    },
+    {
+      "id": "zo-problem",
+      "type": "text",
+      "markdown": "## 1. What problem is Zomato solving?\n\nThe easy answer is \"getting food delivered\". I think that's the smallest part of it.\n\nZomato started in 2008 as Foodiebay, a site full of scanned paper menus, because its founders kept seeing colleagues hunt for menus to order lunch. The original problem was **deciding**: what's nearby, what's good, what does it cost? Delivery came in 2015 and took over the business, but the deciding problem never went away. Eternal's own shareholder letter from October 2026 says more than 65% of app opens are exploratory, and that people browse an average of 12 menus and over 100 food photos before they order.\n\nSo for a hungry customer, Zomato solves three problems at once:\n\n- **What should I eat?** Choice, photos, ratings, and recommendations.\n- **Can I trust it?** Will it arrive on time, will it be what the photo showed, and what will it really cost?\n- **Can someone else handle all of it?** No phone calls to the restaurant, no cash, no wondering where the food is.\n\nFor restaurants, the problem is **demand they can't reach alone**. Building your own app, marketing and delivery fleet is out of reach for most kitchens. For delivery partners, it's **flexible work**, paid per delivery, with hours they choose.\n\n==The product's real job is coordination: getting three groups who don't know each other to act together, within about half an hour, again and again.=="
+    },
+    {
+      "id": "zo-users",
+      "type": "text",
+      "markdown": "## 2. Who are its primary users?\n\nZomato is a three-sided marketplace. Each side wants something different, and some of those wants pull against each other.\n\n| Side | What they want | What they fear |\n| --- | --- | --- |\n| Customers | Good food, fast, at a fair price | Late, cold or wrong orders; surprise fees |\n| Restaurants | More orders and new customers | Commissions and ad costs eating the margin |\n| Delivery partners | Steady orders and fair pay per hour | Long waits, long distances, unsafe pressure to rush |\n\nWithin customers, I'd split the users this way. This is my own reading, not company data:\n\n- **The regulars.** City professionals and students who order several times a week. They want speed and familiar favourites, and are the most likely to pay for Gold.\n- **The occasional treat crowd.** Families ordering on weekends or celebrations. Bigger baskets, more browsing, more sensitive to fees.\n- **The new wave.** The letter notes that a growing share of new users are ordering food online for the first time, many outside India's top eight cities. They need trust and simplicity more than choice.\n\nRestaurants aren't one group either: national chains with their own brands, small neighbourhood places, and delivery-only cloud kitchens all use the platform differently."
+    },
+    {
+      "id": "zo-market-img",
+      "type": "image",
+      "src": "/images/breakdowns/zomato-marketplace.png",
+      "alt": "Diagram: customers pay the platform for food plus fees; restaurants pay commission and ads; the platform pays riders per delivery; customer orders create demand for restaurants and restaurant choice gives customers reasons to stay.",
+      "caption": "Three sides, one platform in the middle. Money flows to the platform from two sides and out to the third.",
+      "credit": "ThinkInProducts (diagram)",
+      "creditUrl": ""
+    },
+    {
+      "id": "zo-model",
+      "type": "text",
+      "markdown": "## 3. What is its business model?\n\nZomato earns from both ends of every order, plus advertising and memberships:\n\n- **Restaurant commission.** A share of each order's value. Zomato told restaurants in 2025 that everything they pay it, all components together, is capped at 30% of order value. Restaurant groups have argued for years that the full cost, including ads, is too high.\n- **Advertising.** Restaurants pay for better placement in search and listings. On a crowded home feed, visibility is the product being sold.\n- **Customer fees.** Delivery fees, plus a fixed platform fee on every order. The platform fee started at ₹2 in 2023 and rose to ₹14.90 before GST in March 2026, close to Swiggy's ₹14.99.\n- **Gold.** A paid membership. Its headline benefit is free delivery from nearby restaurants above a minimum order, plus dining-out discounts.\n\nThe main costs are paying delivery partners, discounts, customer support and technology.\n\nThe margin is thin. Eternal reported food delivery adjusted EBITDA of ₹627 crore in July–September 2026, which is 5.5% of net order value. **My own rough arithmetic, not a company figure:** on a ₹500 order, that's about ₹27 left after all the operating costs. That one number explains a lot of Zomato's behaviour: the fee increases, the push for ads, and the impatience with experiments that don't pay off.\n\nThe business is also growing steadily. Net order value roughly doubled from ₹18,160 crore in FY22 to ₹37,993 crore in FY26, about 20% a year, which is the long-term growth rate management says it expects."
+    },
+    {
+      "id": "zo-journey-img",
+      "type": "image",
+      "src": "/images/breakdowns/zomato-journey.png",
+      "alt": "Six simplified phone sketches in order: Open (home feed with search and offers), Choose (filters, ratings and delivery times), Build (menu with add buttons), Pay (bill with fees and coupon), Wait (live map and arrival time), Come back (rating and order again).",
+      "caption": "The ordering journey in six steps. Simplified sketch for illustration, not Zomato's actual screens.",
+      "credit": "ThinkInProducts (illustration)",
+      "creditUrl": ""
+    },
+    {
+      "id": "zo-journey-real",
+      "type": "image",
+      "src": "/images/breakdowns/zomato-store-journey.jpg",
+      "alt": "Three official Zomato app screenshots: a home feed with food categories, filters and restaurant offers; a payment screen offering cash or UPI on delivery, pay later, cards, netbanking, UPI and wallets; and a live tracking screen showing 'Order is on the way', a map route and a help button.",
+      "caption": "Discover, pay, track: three steps of the journey as Zomato shows them in its Play Store listing. Promotional screenshots with sample data, not a live order.",
+      "credit": "Screenshots: Zomato on Google Play",
+      "creditUrl": "https://play.google.com/store/apps/details?id=com.application.zomato"
+    },
+    {
+      "id": "zo-journey",
+      "type": "text",
+      "markdown": "## 4. How does the journey work, from app open to order?\n\nHere's the flow as I experience it, step by step. The sketch above maps all six steps, and the screenshots under it come from Zomato's own Google Play listing, so you can see how the company itself presents three of them. Screens change often, so your app may look a little different.\n\n**Step 1: Open.** The app already knows where you are and shows the saved address at the top. Below that: search, food categories (\"what's on your mind?\"), offers, and recommendations. ==Nothing on this screen asks you to make a decision yet. It's designed for browsing, because most opens are browsing.==\n\n**Step 2: Choose a restaurant.** Filters do a lot of quiet work: veg only, rating above 4, fast delivery, offers. Each restaurant card answers three questions at a glance: how good (rating), how long (time) and roughly how expensive.\n\n**Step 3: Build the order.** Menus with photos, bestseller tags, customisations and add-ons. Reviews and ratings sit near the top to reassure you before you commit.\n\n**Step 4: Pay.** The cart shows the bill line by line: item total, delivery fee, platform fee, taxes and any discounts. Coupons and Gold savings appear here, at the moment you're most likely to hesitate. Saved payment methods make the final tap quick.\n\n**Step 5: Wait.** Live tracking turns waiting into something you can watch: order accepted, food being prepared, rider assigned, rider on the way, with a countdown. You can call or chat with the rider and add a tip.\n\n**Step 6: Come back.** A rating prompt, and next time, one-tap reorder. This step is where the habit is built.\n\nWhat I notice most: each step removes a specific worry. Step 2 removes \"is it any good?\", step 4 removes \"what will this cost?\", and step 5 removes \"where is my food?\". The design job here is less about adding features and more about removing doubt."
+    },
+    {
+      "id": "zo-features",
+      "type": "text",
+      "markdown": "## 5. Its most important features, and why they exist\n\n**Search, filters and ratings.** They exist to shrink the choice from thousands of dishes to a handful worth considering. With people opening 12 menus per order on average, anything that cuts that number helps.\n\n**Delivery time on every card, and live tracking.** Uncertainty is the worst part of waiting. A clear estimate, and a dot moving on a map, make the same 30 minutes feel shorter and more trustworthy. They also cut \"where is my order?\" calls to support.\n\n**Gold.** A membership exists to change behaviour. Once you've paid for free delivery, ordering from Zomato instead of a rival app feels like getting value from something you already own. It's a loyalty tool as much as a revenue line.\n\n**Veg Mode.** Launched in March 2024 for customers who never order from restaurants that serve meat. The idea was clear. The launch wasn't: a separate fleet in green uniforms drew a strong backlash, and the green uniforms were rolled back within a day. The mode was later renamed to drop the word \"pure\". The filter itself stayed, which tells you the underlying need was real.\n\n**Food Rescue.** Launched in November 2024. When an order is cancelled, it's offered to nearby customers at a discount in its sealed packaging. Zomato said about 4 lakh orders were cancelled every month, and that it would keep nothing from these sales except taxes. It turns a waste problem into a small delight for someone nearby.\n\n**Healthy Mode.** Launched in September 2025, first in Gurugram, it gives each dish a \"Healthy Score\" based on protein, fibre and other factors. In 2026 it added meal subscriptions in Delhi, Mumbai and Bengaluru. This exists because the app made eating out easier but not better, which Goyal said openly at launch.\n\n**Scheduling, group orders and AI-assisted ordering.** Plan a meal in advance, let a group add to one cart, or describe what you're craving in your own language and let the app suggest dishes. Each one reaches an occasion the basic flow handled badly."
+    },
+    {
+      "id": "zo-features-real",
+      "type": "image",
+      "src": "/images/breakdowns/zomato-store-features.jpg",
+      "alt": "Four official Zomato app screenshots: the Zomato Gold membership screen, Veg Mode turned on, the Healthy Score on the home feed, and ordering food to a train seat by PNR number.",
+      "caption": "Gold, Veg Mode, Healthy Score and train delivery, from Zomato's Play Store listing. Each one targets a specific group of customers.",
+      "credit": "Screenshots: Zomato on Google Play",
+      "creditUrl": "https://play.google.com/store/apps/details?id=com.application.zomato"
+    },
+    {
+      "id": "zo-effective",
+      "type": "text",
+      "markdown": "## 6. What makes the experience effective?\n\nThis is my analysis, built from using the app and from what the company has disclosed.\n\n**It's built for browsing, then gets out of the way.** The home feed invites exploration, but once you've picked, the path to paying is short and predictable. Two different moods, two different designs.\n\n**It sells certainty, not just food.** Ratings, delivery times, line-item bills and live tracking all exist to answer \"can I trust this?\". In a marketplace where you never meet the restaurant or the rider, trust is the product.\n\n**Defaults do the heavy lifting.** Saved addresses, saved payments, past orders and preferences mean a returning customer can order in a few taps. Every decision you don't have to make is a reason to stay.\n\n**It kills experiments quickly.** Zomato shut its intercity Legends service in August 2024 after, in Goyal's words, two years of not finding product-market fit. Its 10-minute food service, Zomato Quick, was reported in 2025 to be winding down while rival Swiggy kept expanding Bolt. You can debate the individual calls, but a company that names its failures and moves on keeps its main product focused."
+    },
+    {
+      "id": "zo-call",
+      "type": "make_the_call",
+      "scenario": "You're the PM for Zomato's cart page. Fees have risen over the past two years, and research shows some users abandon the cart when they see the final total.",
+      "question": "What do you try first?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Hide fees until the final payment screen so the cart looks cheaper.",
+          "feedback": "This might lift clicks today, and destroy trust for good. The surprise just moves one screen later, and people remember feeling tricked.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Show the expected total, fees included, earlier in the journey, with a one-line reason for each fee.",
+          "feedback": "My pick. Fewer surprises at checkout, fewer support complaints, and more honest comparison with rivals. You'd test it and watch conversion and repeat orders together.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Remove the platform fee entirely.",
+          "feedback": "Customers would love it, but with margins around 5% of order value, the money has to come from somewhere: restaurants, riders, or prices. That isn't a product fix, it's a business-model change.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "zo-improve",
+      "type": "text",
+      "markdown": "## 7. What could be improved, and why?\n\nThese are my opinions. I'm looking at the product from the outside, without Zomato's data, so treat them as hypotheses I'd want to test, not conclusions.\n\n**1. Make the full price visible earlier.** Fees now stack: delivery, platform, sometimes rain or distance charges, then taxes. Each one is defensible on its own, but together they create a gap between the menu price and the price you pay. The pricing debate has reached the competition regulator more than once. I'd show an \"estimated total\" on the restaurant page, not just in the cart.\n\n**2. Help people decide faster.** Twelve menus per order is engaging, but it's also effort. For a tired person at 9:40 pm, a smarter \"for you tonight\" shortlist based on past orders, time of day and budget could cut decision time. The AI-assisted ordering is a step this way. I'd measure success by time-to-order, not time-in-app.\n\n**3. Repair trust with restaurants.** Restaurant associations have fought Zomato over commissions, a long-distance fee in 2025, data sharing, and in 2026 over price-parity clauses before the regulator. A marketplace is only as strong as its supply. I'd give restaurants clearer reports on what their ads actually earned them, and more stable, predictable fee structures.\n\n**4. Keep Gold's promise simple.** Gold works because \"free delivery\" is easy to understand. Each exception, like surge fees during rain, makes it harder to explain. A membership loses its pull when members start reading the fine print.\n\n**5. Pre-mortem the sensitive launches.** The Veg Mode backlash came from how it was launched: colours, naming and what they signalled. A short \"how could this be misread?\" review with people outside the team would likely have caught it."
+    },
+    {
+      "id": "zo-metrics",
+      "type": "text",
+      "markdown": "## 8. What product metrics would matter?\n\nIf I were a PM on the core ordering experience, this is the dashboard I'd want. The company publicly reports only a few of these (monthly transacting customers, order value, margin). The rest are standard marketplace metrics I'd expect a team to track internally.\n\n| Area | Metric | Why it matters |\n| --- | --- | --- |\n| Growth | Monthly transacting customers | How many people order at all. Reported: 28.0 million. |\n| Habit | Orders per customer per month | Management says recent growth comes from people ordering more often. |\n| Conversion | App opens that end in an order | With most opens being browsing, small gains here are large. |\n| Decision effort | Time from open to order | Lower is better for tired, hungry people. |\n| Reliability | Orders delivered within the promised time | The promise is the product. |\n| Quality | Order issue rate (late, cold, wrong, missing) | Every issue costs a refund and some trust. |\n| Waste | Cancellation rate, and share of cancelled food rescued | About 4 lakh cancelled orders a month, per Zomato in 2024. |\n| Restaurant health | Active restaurants, and order growth per restaurant | Supply drives choice. |\n| Rider health | Earnings per hour, and idle time between orders | Supply on the other side. |\n| Economics | Average order value and margin per order | 5.5% of order value is thin: small leaks matter. |\n\nIf I had to pick one north-star metric, I'd choose **orders delivered on time and without issues, per customer, per month**. It rewards habit and reliability together, and it's hard to game without making the experience genuinely better."
+    },
+    {
+      "id": "zo-tip",
+      "type": "tip",
+      "title": "Try this on any app you use",
+      "text": "Go through the main flow and, at each screen, write down the worry it removes. If a screen doesn't remove a worry or move you forward, ask why it's there."
+    },
+    {
+      "id": "zo-takeaways",
+      "type": "text",
+      "markdown": "## 9. My key takeaways as a product manager\n\n**Name the real job.** The job isn't delivery. It's coordinating three groups in half an hour, and removing doubt at every step. When you know the real job, features stop being a wishlist and start being answers.\n\n**In a marketplace, every decision has three sides.** A fee that helps the margin can hurt customer trust. A faster delivery promise can push riders harder. A great PM keeps all three sides in the room.\n\n**Design for moods, not just flows.** Browsing and buying are different states of mind. Zomato designs for both, and the switch between them is where it wins or loses.\n\n**Measure what customers feel, not what keeps them on the screen.** Time-in-app can look like engagement when it's really indecision.\n\n**Shut things down out loud.** Legends was closed with a clear public reason. That clarity is underrated. It frees the team, and it teaches the organisation that stopping is part of the job.\n\n**Launch with care, not just speed.** Veg Mode is a reminder that a sound idea can fail on its packaging."
+    },
+    {
+      "id": "zo-close",
+      "type": "callout",
+      "text": "The next time your food arrives warm and on time, look at what really happened: three strangers kept a promise to each other, and an app made that feel ordinary. That's the product.",
+      "tone": "dark"
+    },
+    {
+      "id": "zo-disclaimer",
+      "type": "text",
+      "markdown": "*This is an independent analysis. ThinkInProducts isn't affiliated with Zomato or Eternal Limited. Zomato is a trademark of its owner. The app sketch is a simplified illustration. The real screenshots are Zomato's own promotional images from its Google Play listing, shown here for commentary and credited to it. Numbers come from public filings and news reports listed below; opinions are mine.*"
+    },
+    {
+      "id": "zo-sources",
+      "type": "sources",
+      "items": [
+        {
+          "label": "Eternal Limited: Shareholders' letter, Q2 FY27 (October 21, 2026)",
+          "url": "https://nsearchives.nseindia.com/corporate/ZOMATO_21102026152512_SHLsigned.pdf"
+        },
+        {
+          "label": "Eternal Limited: Shareholders' letter, Q1 FY27",
+          "url": "https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q1FY27_Results.pdf"
+        },
+        {
+          "label": "MediaNama: Eternal clocks ₹125 crore profit in Q2 FY27",
+          "url": "https://www.medianama.com/2026/10/223-eternal-125-crore-profit-q2fy27/"
+        },
+        {
+          "label": "Wikipedia: Zomato",
+          "url": "https://en.wikipedia.org/wiki/Zomato"
+        },
+        {
+          "label": "KrASIA: Zomato's decade-long journey to IPO",
+          "url": "https://kr-asia.com/started-as-yelp-and-turned-into-doordash-zomatos-decade-long-journey-to-ipo"
+        },
+        {
+          "label": "Business Standard: Deepinder Goyal steps down as CEO of Eternal Group",
+          "url": "https://www.business-standard.com/companies/people/deepinder-goyal-eternal-zomato-ceo-126012100845_1.html"
+        },
+        {
+          "label": "YourStory: Zomato hikes platform fee by 19% (March 2026)",
+          "url": "https://yourstory.com/2026/03/zomato-hikes-platform-fee-by-19-percent"
+        },
+        {
+          "label": "Telangana Today: Zomato increases platform fee to around ₹15 per order",
+          "url": "https://telanganatoday.com/zomato-increases-platform-fee-by-19-pc-to-around-rs-15-per-order"
+        },
+        {
+          "label": "Outlook Business: Zomato faces flak over long-distance fee (30% cap)",
+          "url": "https://www.outlookbusiness.com/start-up/e-commerce/zomato-faces-continued-flak-over-long-distance-fee-nrai-plans-talks-with-deepinder-goyal"
+        },
+        {
+          "label": "Business Standard: The Zomato price-parity case and why restaurants oppose it (July 2026)",
+          "url": "https://www.business-standard.com/industry/news/zomato-price-parity-cci-case-why-nrai-oppose-explained-126071500578_1.html"
+        },
+        {
+          "label": "Siasat: Zomato Gold members to pay rain-time delivery charges",
+          "url": "https://www.siasat.com/zomato-swiggy-subscription-users-to-pay-extra-delivery-charges-in-rainy-weather-3221358/"
+        },
+        {
+          "label": "Business Standard: Zomato rolls back green colour from veg fleet",
+          "url": "https://business-standard.com/amp/companies/news/zomato-rolls-back-green-colour-from-veg-fleet-all-riders-to-wear-red-124032000982_1.html"
+        },
+        {
+          "label": "The Wire: Zomato removes the word 'pure' from vegetarian-only mode",
+          "url": "https://thewire.in/business/zomato-removes-word-pure-from-vegetarian-only-mode"
+        },
+        {
+          "label": "Inc42: Zomato users can buy cancelled orders at discounted rates",
+          "url": "https://inc42.com/buzz/zomato-food-rescue-zomato-users-can-buy-cancelled-orders-at-discounted-rates/"
+        },
+        {
+          "label": "Business Today: Zomato launches Food Rescue",
+          "url": "https://www.businesstoday.in/amp/latest/corporate/story/zomato-launches-food-rescue-feature-to-combat-food-waste-453225-2024-11-10"
+        },
+        {
+          "label": "Business Today: Deepinder Goyal launches Healthy Mode on Zomato",
+          "url": "https://www.businesstoday.in/latest/corporate/story/something-made-me-uneasy-deepinder-goyal-launches-healthy-mode-on-zomato-496094-2025-09-29"
+        },
+        {
+          "label": "Inc42: Zomato launches Healthy Subscriptions",
+          "url": "https://inc42.com/buzz/zomato-launches-healthy-subscriptions-to-double-down-on-healthy-food-delivery/"
+        },
+        {
+          "label": "Business Standard: Zomato shuts down intercity Legends",
+          "url": "https://business-standard.com/companies/news/zomato-shuts-down-intercity-legends-services-with-immediate-effect-124082201265_1.html"
+        },
+        {
+          "label": "YourStory: Swiggy steps on the gas on 10-minute delivery as Zomato hits the brakes",
+          "url": "https://yourstory.com/2025/05/swiggy-zomato-opposite-directions-for-10-food-delivery"
+        },
+        {
+          "label": "Zomato on the App Store (feature descriptions)",
+          "url": "https://apps.apple.com/app/id434613896"
+        },
+        {
+          "label": "Zomato on Google Play: app listing and screenshots",
+          "url": "https://play.google.com/store/apps/details?id=com.application.zomato"
+        }
+      ]
+    }
+  ]
+}

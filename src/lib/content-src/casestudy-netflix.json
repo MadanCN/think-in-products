@@ -1,0 +1,434 @@
+{
+  "id": "seed-netflix",
+  "type": "case_study",
+  "title": "Netflix: How It Made Its Own Best Business Obsolete",
+  "slug": "netflix-dvd-to-streaming",
+  "subtitle": "From red envelopes to streaming to its own shows: the decisions, the near-collapse of 2011, and what product managers can learn from a company that disrupted itself.",
+  "category": "Pivots",
+  "tags": [
+    "netflix",
+    "disruption",
+    "pivot",
+    "streaming",
+    "pricing",
+    "original content",
+    "cannibalization"
+  ],
+  "featured": true,
+  "cover": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Netflixenvelope.jpg?width=980",
+    "alt": "A red Netflix DVD mailing envelope",
+    "credit": "BlueMint, via Wikimedia Commons",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Netflixenvelope.jpg"
+  },
+  "seo_title": "Netflix Case Study: From DVD Rentals to Streaming to Originals",
+  "seo_description": "A product case study of Netflix: the DVD model, why it moved to streaming, the 2011 Qwikster crisis, original content, its position today, and lessons for product managers.",
+  "reading_minutes": 12,
+  "issue_number": null,
+  "author": "madan",
+  "access": "free",
+  "status": "published",
+  "published_at": "2026-11-25T04:30:00.000Z",
+  "blocks": [
+    {
+      "id": "nf-intro",
+      "type": "text",
+      "markdown": "In 2010, Netflix had a business most companies would kill for. Millions of Americans paid every month to get DVDs in red envelopes, and its biggest rival, Blockbuster, had just filed for bankruptcy.\n\nNetflix spent the next decade making that business irrelevant. Itself.\n\nThis case study follows that decision in three acts: mailing discs, streaming other people's films, and then making its own. I've kept **what happened** (with sources at the end) separate from **my read** as a product manager, so you can disagree with my opinions without doubting the facts."
+    },
+    {
+      "id": "nf-stats",
+      "type": "stats",
+      "items": [
+        {
+          "value": "1998",
+          "label": "First DVD shipped by mail"
+        },
+        {
+          "value": "~800,000",
+          "label": "US subscribers lost in one quarter of 2011"
+        },
+        {
+          "value": "Sep 29, 2023",
+          "label": "Last red envelope mailed"
+        },
+        {
+          "value": "325M+",
+          "label": "Paid memberships at the end of 2025"
+        }
+      ],
+      "source": "Netflix shareholder letters; NPR; Engadget",
+      "sourceUrl": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf"
+    },
+    {
+      "id": "nf-acts",
+      "type": "image",
+      "src": "/images/case-studies/netflix-three-acts.png",
+      "alt": "Three overlapping bars: MAIL from 1998 to 2023, STREAM from 2007 onwards, MAKE from 2013 onwards.",
+      "caption": "Three acts that overlapped for years. The old business wasn't switched off until 2023.",
+      "credit": "ThinkInProducts (illustration)",
+      "creditUrl": ""
+    },
+    {
+      "id": "nf-timeline",
+      "type": "timeline",
+      "title": "The timeline",
+      "events": [
+        {
+          "date": "1997",
+          "title": "Founded",
+          "text": "Reed Hastings and Marc Randolph start Netflix. It launches in April 1998, charging per rental."
+        },
+        {
+          "date": "Sep 1999",
+          "title": "The subscription",
+          "text": "One monthly fee, no due dates, no late fees."
+        },
+        {
+          "date": "2000",
+          "title": "Blockbuster says no",
+          "text": "Netflix offers to sell itself to Blockbuster for $50 million. Blockbuster declines."
+        },
+        {
+          "date": "Jan 2007",
+          "title": "Watch Now",
+          "text": "Streaming arrives as a free extra for DVD members: about 1,000 titles against 70,000 discs.",
+          "highlight": true
+        },
+        {
+          "date": "May 2008",
+          "title": "Onto the TV",
+          "text": "The $99.99 Netflix Player by Roku, the first device built to stream Netflix to a television."
+        },
+        {
+          "date": "Sep 2010",
+          "title": "First country outside the US",
+          "text": "Streaming-only launch in Canada."
+        },
+        {
+          "date": "Mar 2011",
+          "title": "House of Cards",
+          "text": "Netflix outbids HBO and AMC and commits to two seasons without a pilot."
+        },
+        {
+          "date": "Jul–Oct 2011",
+          "title": "The split, and Qwikster",
+          "text": "Prices separated; DVD spin-off announced, then cancelled. About 800,000 US subscribers leave.",
+          "highlight": true
+        },
+        {
+          "date": "Feb 2013",
+          "title": "Originals arrive",
+          "text": "House of Cards releases, all episodes at once."
+        },
+        {
+          "date": "Jan 2016",
+          "title": "Almost everywhere",
+          "text": "Netflix switches on in 130+ new countries in one day."
+        },
+        {
+          "date": "Nov 2022",
+          "title": "Ads",
+          "text": "A cheaper plan with ads launches in 12 countries."
+        },
+        {
+          "date": "May 2023",
+          "title": "Paid sharing",
+          "text": "The password-sharing crackdown reaches the US."
+        },
+        {
+          "date": "Sep 2023",
+          "title": "Last DVD",
+          "text": "The DVD business, about 0.5% of revenue, closes."
+        },
+        {
+          "date": "Dec 2025–Feb 2026",
+          "title": "Warner Bros., almost",
+          "text": "Netflix agrees to buy Warner Bros.' studios and HBO Max, then walks away when Paramount bids more."
+        }
+      ]
+    },
+    {
+      "id": "nf-original",
+      "type": "text",
+      "markdown": "## 1. The original model\n\n**What happened.** In the late 1990s, renting a film meant driving to a store, hoping your title was in stock and paying a fine if you were late. Late fees were a big part of how rental stores earned money.\n\nNetflix launched in 1998 with DVDs by post, priced per rental. The model that worked came in 1999: a monthly subscription, keep discs as long as you like, no late fees. You kept a queue online; return one disc and the next one ships.\n\n**My read.** Three things made this model clever:\n\n- It turned the competitor's profit centre (late fees) into Netflix's selling point.\n- The queue made the customer's own list the product, and every rating fed better recommendations.\n- The name was about the internet, not the disc. Hastings later joked that there's a reason they didn't call it DVD-by-Mail.com. ==The envelope was the delivery method of the day, not the business.=="
+    },
+    {
+      "id": "nf-env",
+      "type": "image",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Netflixenvelope.jpg?width=980",
+      "alt": "A red Netflix envelope holding a DVD",
+      "caption": "The red envelope: a prepaid return mailer that also worked as the brand's most visible ad.",
+      "credit": "BlueMint, via Wikimedia Commons",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Netflixenvelope.jpg"
+    },
+    {
+      "id": "nf-why",
+      "type": "text",
+      "markdown": "## 2. Why move to streaming at all?\n\n**What happened.** By the mid-2000s the DVD business was growing and profitable. In January 2007 Netflix launched \"Watch Now\" anyway, with about 1,000 titles against roughly 70,000 on disc.\n\n**My read.** Three pressures made waiting dangerous:\n\n- **Costs.** Every disc meant postage both ways, warehouses and sorting staff. A stream costs almost nothing extra to deliver once the systems exist.\n- **Broadband.** Home internet was getting faster every year. The question was when, not whether, video would arrive over the wire.\n- **Competition from people with deeper pockets.** Apple, Amazon and the cable companies could all sell films online. If Netflix waited until streaming was obviously big, it would be late to a fight against richer rivals.\n\nThe best case for moving early is simple: ==a business you'll lose anyway is better lost to yourself.=="
+    },
+    {
+      "id": "nf-chart1",
+      "type": "chart",
+      "title": "Titles available when streaming launched (January 2007)",
+      "unit": "titles",
+      "note": "About 1% of the DVD library could be streamed at launch. Source: Quartz.",
+      "sourceUrl": "https://qz.com/887010/netflix-nflx-launched-streaming-video-10-years-ago-and-changed-the-way-we-watch-everything",
+      "rows": [
+        {
+          "label": "On DVD",
+          "value": 70000
+        },
+        {
+          "label": "Streaming",
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "id": "nf-risks",
+      "type": "text",
+      "markdown": "## 3. The challenges and risks\n\n**What happened.** Streaming started with three real problems:\n\n1. **Too few titles.** Studios licensed only a small slice of their catalogues for streaming.\n2. **The wrong screen.** In 2007, Watch Now ran on a computer, not the living-room TV.\n3. **Borrowed content.** In 2008 Netflix signed a deal with Starz for about 1,000 films, including titles from Disney and Sony. On September 1, 2011, Starz said it wouldn't renew, and the content left in February 2012. Netflix's stock fell about 9% on the news.\n\n**My read.** The third problem was the one that mattered most. A company that only rents what it streams is always one negotiation away from a weaker catalogue, and the people it rents from can become competitors. Starz said as much when it walked away. Every risk after this point traces back to one question: ==who owns the thing customers come for?=="
+    },
+    {
+      "id": "nf-decisions",
+      "type": "text",
+      "markdown": "## 4. Key decisions, good and bad\n\n**Decision 1, 2007: launch streaming as a free extra.** It came with existing DVD plans at no extra cost. As a paid product, 1,000 titles would have looked thin. As a bonus, it was a pleasant surprise.\n\n**Decision 2, 2008 onwards: get onto every screen.** The Netflix Player by Roku went on sale on May 20, 2008, for $99.99, followed by game consoles, Blu-ray players and smart TVs.\n\n**Decision 3, July 2011: split the prices.** DVDs and streaming became separate $7.99 plans. Members who wanted both went from $9.99 to $15.98 a month.\n\n**Decision 4, September 2011: split the company.** Hastings apologised for how the price change was communicated, then announced the DVD service would become Qwikster, with its own website and account. Netflix cancelled Qwikster in October but kept the new prices."
+    },
+    {
+      "id": "nf-chart2",
+      "type": "chart",
+      "title": "Monthly price for one DVD at a time plus streaming (US)",
+      "unit": "US dollars",
+      "note": "Source: TIME.",
+      "sourceUrl": "https://content.time.com/time/specials/packages/article/0,28804,2101344_2101318,00.html",
+      "rows": [
+        {
+          "label": "Before July 2011",
+          "value": 9.99
+        },
+        {
+          "label": "After the split",
+          "value": 15.98
+        }
+      ]
+    },
+    {
+      "id": "nf-decisions-read",
+      "type": "text",
+      "markdown": "**My read.** Decisions 1 and 2 are why streaming worked. Decisions 3 and 4 are why 2011 nearly broke the company: about 800,000 US subscribers left in one quarter, and the share price fell from over $300 in July to about $77 in late October.\n\nThe strategy behind the split was sound: DVDs and streaming had different costs and different futures. The execution asked customers to pay more and accept more hassle at the same moment.\n\n| What Netflix saw | What customers felt |\n| --- | --- |\n| Separate costs, separate prices | \"My bill went up 60%\" |\n| Two brands let each business focus | \"Two websites, two queues, two logins\" |\n| Move before it's too late | \"You didn't ask, and you didn't explain\" |"
+    },
+    {
+      "id": "nf-call",
+      "type": "make_the_call",
+      "scenario": "It's late 2006. You run product at Netflix. DVDs are growing and profitable. Streaming works, but you have rights to about 1,000 titles and most people can't watch internet video on their TV.",
+      "question": "How do you launch streaming?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Wait until the catalogue is big enough to impress.",
+          "feedback": "Safe today, risky tomorrow. You'd learn nothing for years while others built the habit first.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Add it free to existing DVD plans and improve it month by month.",
+          "feedback": "This is what Netflix did. A bonus earns patience that a new paid product doesn't, and you get real usage data from day one.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Launch a separate paid streaming service.",
+          "feedback": "With 1,000 titles next to 70,000 discs, it would have looked thin. Netflix did split pricing in 2011, and it went badly.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "nf-forces",
+      "type": "text",
+      "markdown": "## 5. Technology, behaviour and competition\n\n**What happened.**\n\n- **Technology:** Faster broadband and connected devices moved Netflix from the laptop to the TV. When the Roku player went on sale in 2008, it offered more than 10,000 films and TV episodes.\n- **Behaviour:** In 2013 Netflix released whole seasons at once, and viewing in long sittings became normal. Later, people got used to watching on phones and paying for several services.\n- **Competition:** Content owners charged more or pulled their titles, and later the big studios launched streaming services of their own. Disney+, HBO Max, Amazon Prime Video and others all compete for the same evenings.\n\n**My read.** Netflix didn't predict each of these changes exactly. It kept putting itself where they were heading: on the next screen, in the next country, with the next type of show. Each step made streaming a little more useful and DVDs a little less necessary."
+    },
+    {
+      "id": "nf-originals",
+      "type": "text",
+      "markdown": "## 6. Original content\n\n**What happened.** In March 2011 Netflix outbid HBO and AMC for *House of Cards*, a remake of a British political drama, with David Fincher directing and Kevin Spacey starring. It committed to 26 episodes over two seasons without a pilot. Reports put the price around $100 million; Netflix never confirmed it. The show launched on February 1, 2013, with every episode available at once.\n\nThat January, content chief Ted Sarandos told GQ: \"The goal is to become HBO faster than HBO can become us.\"\n\nIn January 2016 Netflix launched in more than 130 new countries on a single day.\n\n**My read.** Originals solved the Starz problem. Content you own can't be taken away, can be launched everywhere at once, and can't be watched anywhere else. They also made Netflix's data useful in a new way: it knew what its members actually watched, not just what they said they liked. Making shows is a far riskier, more expensive business than renting them. But renting forever meant renting from future rivals."
+    },
+    {
+      "id": "nf-cycle",
+      "type": "cycle",
+      "title": "The loop originals created",
+      "steps": [
+        "More members",
+        "More money for shows",
+        "A catalogue only Netflix has",
+        "More viewing data"
+      ]
+    },
+    {
+      "id": "nf-results",
+      "type": "text",
+      "markdown": "## 7. Successes, failures and lessons\n\n**What happened.**\n\n- **2022:** Netflix lost subscribers for the first time in a decade, including about 970,000 in April–June.\n- **November 2022:** A cheaper plan with ads launched in 12 countries at $6.99 a month in the US.\n- **2023:** \"Paid sharing\" made people outside a household pay to share an account. In April–June 2023 Netflix added 5.9 million members.\n- **September 29, 2023:** The last DVDs shipped. In 2022 the DVD business had made $145.7 million, about 0.5% of revenue.\n- **2025:** Revenue reached $45.2 billion with an operating margin of 29.5%. Ad revenue grew more than 2.5 times to over $1.5 billion, and paid memberships passed 325 million.\n\n**My read.** The wins: launching streaming small, getting onto every screen, owning content, going global early. The failure: 2011, which was right in direction and wrong in speed. The quieter lesson is the DVD shutdown. ==Netflix didn't kill the old business on the day it launched the new one.== It let DVDs pay for the transition, served the people who still needed them, and closed the service only when it no longer mattered."
+    },
+    {
+      "id": "nf-bb",
+      "type": "image",
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Blockbuster%20Store%20Closing%2C%20Ypsilanti%20Township%2C%20Michigan.JPG?width=1400",
+      "alt": "A Blockbuster video store with store closing signs in the windows",
+      "caption": "A Blockbuster store closing in Ypsilanti Township, Michigan, in November 2013. Copying Netflix would have meant hurting its own stores and late-fee income.",
+      "credit": "Dwight Burdette, via Wikimedia Commons",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Blockbuster_Store_Closing%2C_Ypsilanti_Township%2C_Michigan.JPG"
+    },
+    {
+      "id": "nf-position",
+      "type": "text",
+      "markdown": "## 8. Where Netflix stands today\n\n**What happened.** Netflix stopped reporting subscriber numbers every quarter after 2024, when it had 301.6 million. It now leads with revenue and profit. For 2026 it forecast revenue of $50.7–51.7 billion, with ad revenue expected to roughly double.\n\nIn December 2025 Netflix agreed to buy Warner Bros.' studios and HBO Max. Paramount Skydance came back with a higher offer for the whole company. In February 2026 Netflix declined to match it, saying the deal was \"no longer financially attractive\". Paramount completed its takeover on October 6, 2026.\n\n**My read.** Netflix is now the incumbent, which is an odd role for a company built on disrupting one. Its rivals are bigger after consolidation, and its growth now comes from prices, ads and the crackdown on sharing more than from new countries. Walking away from Warner Bros. showed a discipline the 2011 company lacked: it decided what the deal was worth before the auction, then kept to that number."
+    },
+    {
+      "id": "nf-lessons",
+      "type": "text",
+      "markdown": "## 9. Lessons for product managers\n\n1. **Describe the need, not today's solution.** \"Films at home, easily\" outlived the DVD. Write your product's need without naming its technology.\n2. **Launch thin products as bonuses.** A free extra earns patience a new paid product never gets.\n3. **Let the old business fund the new one.** DVD profits paid for streaming for years. Don't starve the thing paying the bills too early.\n4. **Move at your customers' speed.** Being right about where things are going doesn't excuse a change that feels like a loss.\n5. **Own what can be taken away.** For Netflix it was content. For you it might be data, distribution or the customer relationship.\n6. **Know your walk-away price.** In 2011 Netflix moved too fast. In 2026 it knew when to stop."
+    },
+    {
+      "id": "nf-tip",
+      "type": "tip",
+      "title": "Try this with your team",
+      "text": "Spend an hour designing the product that would make yours irrelevant. Then ask which part of it you could ship now, as a small free extra for existing customers."
+    },
+    {
+      "id": "nf-close",
+      "type": "callout",
+      "tone": "dark",
+      "text": "Netflix didn't win by predicting streaming. Everyone could see it coming. It won because it was willing to make its own best business obsolete, and it learned, painfully, that customers move at their own pace."
+    },
+    {
+      "id": "nf-check",
+      "type": "check_yourself",
+      "question": "You're moving customers from an old product to a new one. The new one is better for most people, but not all. What's the safest first step?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Raise the old product's price so people switch faster.",
+          "feedback": "That's Netflix in 2011: higher cost, no extra value. Expect people to leave and to be angry about it.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Give existing customers the new product at no extra cost, and keep the old one running.",
+          "feedback": "Right. That's Netflix in 2007. People try the new thing without losing anything, and you see who moves.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Announce a shutdown date for the old product so everyone can plan.",
+          "feedback": "Netflix did that in 2023, when DVDs were 0.5% of revenue. Do it too early and you push customers to competitors.",
+          "correct": false
+        }
+      ],
+      "rightMessage": "You'd have handled 2011 better than Netflix did. Next, see how a marketplace keeps a 30-minute promise: the Zomato breakdown.",
+      "rightLinkLabel": "Read: Zomato, the 30-minute promise",
+      "rightLinkHref": "/breakdowns/zomato-food-delivery",
+      "wrongMessage": "Re-read section 4 and look at the table: what Netflix saw versus what customers felt.",
+      "wrongLinkLabel": "Back to the key decisions",
+      "wrongLinkHref": "#nf-decisions"
+    },
+    {
+      "id": "nf-disclaimer",
+      "type": "text",
+      "markdown": "*This is an independent analysis. ThinkInProducts isn't affiliated with Netflix. Facts come from the public sources below; the \"my read\" sections are my opinions.*"
+    },
+    {
+      "id": "nf-sources",
+      "type": "sources",
+      "items": [
+        {
+          "label": "Netflix: Q4 2025 shareholder letter (January 20, 2026)",
+          "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf"
+        },
+        {
+          "label": "IBC: Netflix passes 300 million subscribers, last quarterly count (January 2025)",
+          "url": "https://www.ibc.org/ott-streaming/news/netflix-subscribers-cross-300-million-mark/21598"
+        },
+        {
+          "label": "Netflix: Netflix DVD, The Final Season (2023)",
+          "url": "https://about.netflix.com/en/news/netflix-dvd-the-final-season"
+        },
+        {
+          "label": "Engadget: Netflix mails its final DVDs to subscribers",
+          "url": "https://www.engadget.com/netflix-mails-its-final-dvds-to-subscribers-113557572.html"
+        },
+        {
+          "label": "Quartz: Netflix launched streaming video 10 years ago",
+          "url": "https://qz.com/887010/netflix-nflx-launched-streaming-video-10-years-ago-and-changed-the-way-we-watch-everything"
+        },
+        {
+          "label": "Roku press release: The Netflix Player by Roku (May 20, 2008)",
+          "url": "https://image.roku.com/ww/press/2008/netflixplayerannounced.pdf"
+        },
+        {
+          "label": "Fortune: Marc Randolph recalls Blockbuster rejecting Netflix",
+          "url": "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/"
+        },
+        {
+          "label": "Marketplace: Reed Hastings on how Netflix beat Blockbuster",
+          "url": "https://www.marketplace.org/story/2020/09/08/ceo-reed-hastings-on-how-netflix-beat-blockbuster"
+        },
+        {
+          "label": "NPR: Netflix loses contract with Starz; stock drops 9%",
+          "url": "https://www.npr.org/sections/thetwo-way/2011/09/02/140146422/netflix-loses-contract-with-starz-stock-drops-9-percent"
+        },
+        {
+          "label": "TIME: Reed Hastings and the 2011 price increase",
+          "url": "https://content.time.com/time/specials/packages/article/0,28804,2101344_2101318,00.html"
+        },
+        {
+          "label": "NPR: More bad news for Netflix, 800,000 customers lost",
+          "url": "https://www.npr.org/transcripts/141677811"
+        },
+        {
+          "label": "NPR: Netflix kills Qwikster, price hike lives on",
+          "url": "https://www.npr.org/sections/thetwo-way/2011/10/10/141209082/"
+        },
+        {
+          "label": "Associated Press via Washington Times: Netflix shares tank amid backlash",
+          "url": "https://www.washingtontimes.com/news/2011/oct/25/netflix-shares-tank-amid-backlash-and-defections/"
+        },
+        {
+          "label": "TechCrunch: Netflix buys House of Cards for a rumoured $100M (2011)",
+          "url": "https://techcrunch.com/2011/03/15/netflix-gets-into-the-original-content-game-buys-upcoming-show-for-100m/"
+        },
+        {
+          "label": "Fortune: Netflix buys its first original show (2011)",
+          "url": "https://fortune.com/2011/03/17/netflix-buys-its-first-original-show-starring-kevin-spacey/"
+        },
+        {
+          "label": "Daring Fireball: Sarandos to GQ, 'become HBO faster than HBO can become us'",
+          "url": "https://daringfireball.net/linked/2013/01/29/hbo-netflix"
+        },
+        {
+          "label": "Wikipedia: Timeline of Netflix",
+          "url": "https://en.wikipedia.org/wiki/Timeline_of_Netflix"
+        },
+        {
+          "label": "Netflix: Announcing Basic with Ads (2022)",
+          "url": "https://about.netflix.com/en/news/announcing-basic-with-ads-us"
+        },
+        {
+          "label": "TechCrunch: Netflix gains nearly 6M subscribers as paid sharing soars (2023)",
+          "url": "https://techcrunch.com/2023/07/19/netflix-gains-nearly-6m-subscribers-as-paid-sharing-soars"
+        },
+        {
+          "label": "PBS NewsHour / AP: Netflix walks away from Warner Bros. deal (February 2026)",
+          "url": "https://www.pbs.org/newshour/economy/netflix-walks-away-from-warner-bros-deal-clearing-path-for-paramount-takeover"
+        },
+        {
+          "label": "ABC News / AP: Paramount completes its takeover of Warner Bros. (October 2026)",
+          "url": "https://abcnews.com/Entertainment/wireStory/paramount-completes-takeover-warner-bros-become-hollywood-giant-137031061"
+        },
+        {
+          "label": "Bloomberg Law: Netflix's $82.7B Warner Bros. deal and its withdrawal",
+          "url": "https://news.bloomberglaw.com/mergers-and-acquisitions/netflix-drops-warner-bros-offer-leaving-paramount-the-winner"
+        }
+      ]
+    }
+  ]
+}

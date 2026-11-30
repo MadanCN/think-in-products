@@ -1,0 +1,150 @@
+{
+  "id": "seed-what-is-pm",
+  "type": "article",
+  "title": "What is product management?",
+  "slug": "what-is-product-management",
+  "subtitle": "A plain-English answer, starting with a soap memo from 1931. What product managers actually do all day, what the job isn't, and how to tell if you'd enjoy it.",
+  "category": "Fundamentals",
+  "tags": ["product management basics", "product manager role", "product manager vs project manager", "discovery", "outcomes"],
+  "featured": true,
+  "cover": {
+    "src": "/images/covers/what-is-product-management.webp",
+    "alt": "A compass on graph paper with its needle pointing at the word WHY, circled in red pen, surrounded by sticky notes asking who is stuck, whether it's worth solving now, what would change, and how we'll know it worked.",
+    "credit": "ThinkInProducts (illustration)",
+    "creditUrl": ""
+  },
+  "seo_title": "What Is Product Management? A Plain-English Guide (With History and Examples)",
+  "seo_description": "What product management is, where the role came from, what product managers do each week, how it differs from project management, and the skills that matter.",
+  "reading_minutes": 10,
+  "issue_number": null,
+  "author": "madan",
+  "access": "free",
+  "status": "published",
+  "published_at": "2026-11-23T04:30:00.000Z",
+  "blocks": [
+    {
+      "id": "intro",
+      "type": "text",
+      "markdown": "Ask five product managers what they do and you'll get five different answers. One spends her week on customer calls. Another lives in dashboards. A third mostly writes documents and sits in meetings that, from the outside, look like nothing is happening.\n\nWhen I moved into product from writing code, this bothered me. Engineering had a clear output: working software. Design had screens. Sales had signed deals. What did product have?\n\nIt took me a while, and a stack of books, to see that the job isn't defined by its tasks. It's defined by a question the tasks serve. This piece is my attempt to explain that question plainly, with the history, the frameworks people actually use, and the parts nobody puts in job descriptions."
+    },
+    {
+      "id": "short",
+      "type": "callout",
+      "text": "The short version: product management is deciding what's worth building next, for whom and why, and then making sure it actually changes something for them.",
+      "tone": "highlight"
+    },
+    {
+      "id": "history",
+      "type": "text",
+      "markdown": "## It started with soap\n\nThe idea of one person owning a product end to end is older than software. On May 13, 1931, a 26-year-old at Procter & Gamble named Neil McElroy wrote a memo asking for more staff. He was managing advertising for Camay, a soap that struggled in the shadow of P&G's own Ivory.\n\nHis argument was simple. Each brand should have a dedicated person, a \"brand man\", who studies how it is selling, region by region, works out why it's weak where it's weak, and fixes it with whatever it takes: packaging, positioning, distribution or advertising. The memo ran to three pages, which was a small act of rebellion at a company famous for one-page memos. It was approved, and brand management became how P&G worked. McElroy later became the company's president.\n\nWhat strikes me about that memo is how modern it sounds. Strip out the soap and you have a product manager's brief: own one thing, understand it deeply, find out why it isn't working, and fix the cause rather than the symptom.\n\nAs technology companies grew, the idea moved from brands to products. Through the 1990s and 2000s it settled into the software role we know now. In 2005 Ken Norton, then at a startup called JotSpot and later at Google, wrote an essay called *How to Hire a Product Manager*. He wrote it partly because, as he put it, he couldn't find anything online describing what a PM in a modern tech company actually did. Twenty years on, people still pass it around."
+    },
+    {
+      "id": "venn",
+      "type": "venn",
+      "title": "The famous Venn diagram",
+      "circles": [
+        { "label": "Business", "detail": "Will this help the company: revenue, cost, strategy, risk?" },
+        { "label": "User experience", "detail": "Will people want it, understand it and enjoy using it?" },
+        { "label": "Technology", "detail": "Can the team build it well, and keep it running?" }
+      ],
+      "overlap": "Product management lives where the three overlap."
+    },
+    {
+      "id": "venn-text",
+      "type": "text",
+      "markdown": "## Three worlds, one job\n\nIn 2011 Martin Eriksson, who later co-founded Mind the Product, drew a picture that has followed product managers around ever since: three overlapping circles labelled business, user experience and technology, with product management in the middle. He joked that only a product manager would define their job with a Venn diagram.\n\nThe diagram is a little too neat, but the point behind it holds up. A PM isn't the best person in the room at any one of these. Eriksson's own test was that a good PM has deep experience in at least one, genuine curiosity about all three, and can hold a real conversation with experts in each.\n\nIn practice that means you can talk margins with finance in the morning, sit with a designer watching a user struggle with a form at lunch, and ask an engineer sensible questions about a database migration in the afternoon. You don't have to do their jobs. You have to understand enough to connect them."
+    },
+    {
+      "id": "risks",
+      "type": "text",
+      "markdown": "## The work: reducing four kinds of risk\n\nThe most useful framing I've found comes from Marty Cagan's book *Inspired*. He argues that every product idea carries four risks, and the job of the team is to deal with them before spending months building:\n\n| Risk | The question | Who usually leads on it |\n| --- | --- | --- |\n| Value | Will people choose to use it, or buy it? | Product manager |\n| Usability | Can they figure out how to use it? | Designer |\n| Feasibility | Can we build it with the time, skills and technology we have? | Engineers |\n| Viability | Does it work for the business: legal, sales, cost, brand? | Product manager |\n\nIn Cagan's model the product manager is especially accountable for the first and the last. Is this worth anything to customers, and does it work for the company? Those are the questions nobody else on the team is paid to worry about full-time.\n\nCagan's blunt observation is that at least half of our ideas simply won't work. Not because the team is bad, but because customers are hard to predict. So a big part of the job is finding out cheaply which half you're holding, before you've spent a quarter building it."
+    },
+    {
+      "id": "call1",
+      "type": "make_the_call",
+      "scenario": "Your biggest customer wants a new reporting dashboard by the end of the month. Their account manager says the renewal depends on it. Engineering is halfway through another feature.",
+      "question": "What do you do first?",
+      "options": [
+        { "id": "a", "label": "Pause the current work and start the dashboard today.", "feedback": "You keep one customer happy this week, but the loudest request has just set your roadmap, and you still don't know what the dashboard is for.", "correct": false },
+        { "id": "b", "label": "Find out what decision the customer is trying to make with that dashboard.", "feedback": "The PM move. Maybe they need one number for a monthly board meeting, which an export could solve in a day. Or maybe other customers need the same thing, which makes it worth building properly.", "correct": true },
+        { "id": "c", "label": "Say no. It isn't on the roadmap.", "feedback": "Protecting focus matters, but a flat no skips the part where you learn something. A roadmap is a set of bets, not a contract.", "correct": false }
+      ]
+    },
+    {
+      "id": "discovery",
+      "type": "text",
+      "markdown": "## Discovery: understanding the problem first\n\nIf I had to pick one habit that separates PMs who do well from those who struggle, it's this: they fall in love with the problem, not their solution.\n\nClayton Christensen gave this habit a name: *jobs to be done*. People don't buy products, he argued. They \"hire\" them to get a job done in their lives. His best-known example is a fast-food chain trying to sell more milkshakes. Surveys about flavour and thickness went nowhere. Then a researcher watched who actually bought milkshakes, and found that many were commuters buying them early in the morning. The job wasn't \"dessert\". It was \"keep me busy and full on a long, boring drive\". Once you see the job, the right improvements become obvious, and so do your real competitors: bananas, bagels, the radio.\n\nTeresa Torres, a product discovery coach, turned this into a weekly routine. Her definition of *continuous discovery* is that the team building the product talks to customers at least once a week, running small research activities towards a clear outcome. Weekly is the important word. Talking to users once a quarter is research. Talking to them every week changes how you think.\n\nHere's a habit I picked up early. When someone asks for a feature, I ask: \"What would that let you do?\" The answer is usually the real requirement. It's often smaller, and sometimes it's something we can solve without building anything new."
+    },
+    {
+      "id": "tip1",
+      "type": "tip",
+      "title": "Write the problem before the solution",
+      "text": "Before any spec, write one sentence: \"[Who] can't [do what] because [why], which costs them [what].\" If you can't fill it in honestly, you're not ready to decide what to build."
+    },
+    {
+      "id": "outcomes",
+      "type": "text",
+      "markdown": "## Outcomes, not outputs\n\nMelissa Perri's book *Escaping the Build Trap* describes a failure mode almost every team has felt. The team measures success by how much it ships: features, releases, story points. Shipping feels like progress, so the roadmap fills up and nobody asks whether any of it helped.\n\nShe separates *outputs*, the things we build, from *outcomes*, the change those things create for customers and the business. \"We launched a reminder feature\" is an output. \"Missed appointments fell by a fifth\" is an outcome.\n\nThis sounds obvious until you're the PM in a planning meeting with twelve stakeholders, each with a feature. Holding the room to \"which of these moves the number we agreed matters?\" is one of the hardest and most valuable things the role does."
+    },
+    {
+      "id": "week",
+      "type": "text",
+      "markdown": "## What the week actually looks like\n\nThis varies a lot by company, product and seniority, so treat it as my rough picture rather than a rule. In most product jobs, the hours go somewhere like this:\n\n- **Talking to people who use the product.** Calls, support tickets, sales notes, sitting in on onboarding.\n- **Looking at what people actually do.** Usage data, funnels, where people drop off. What people say and what they do are often different.\n- **Writing.** Problem statements, specs, decision notes, release notes. A surprising amount of the job is turning fuzzy conversations into clear sentences.\n- **Deciding the order of things.** What goes next, what waits, and what never happens. Saying \"not now\" kindly and with reasons is a daily skill.\n- **Keeping people pointed the same way.** Engineering, design, sales, support, leadership. Most of the meetings are this.\n- **Launching and checking.** Shipping is the middle of the work, not the end. Did the number move? If not, why?\n\nNotice what's missing: writing code, designing screens, closing deals. A PM touches all of those, but owns none of them."
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "markdown": "## What product management is not\n\n**It isn't project management.** The two roles share letters and often a calendar, but they answer different questions. A project manager asks: will we ship this on time and on budget? A product manager asks: should we ship this at all, and how will we know it worked? Small teams often need one person to wear both hats, which is fine, as long as you know which one you're wearing.\n\n**It isn't being the boss of the product.** In a memo from the late 1990s, written with David Weiden and later published on the a16z blog, Ben Horowitz wrote that a good product manager is \"the CEO of the product\". He meant ownership: no excuses, full responsibility for whether the product succeeds. People still quote it, and people still argue with it, because a PM usually has no authority over the engineers, designers or sales team they depend on. The investor Elad Gil puts it more accurately. A PM carries the responsibility for a product's success, often without the authority to match. The tool you work with is influence: clear reasoning, good data and trust earned over time.\n\n**It isn't collecting feature requests.** If your roadmap is a sorted list of what the loudest customers asked for, you're a very organised secretary. Requests are evidence. The job is to work out what they're evidence of."
+    },
+    {
+      "id": "skills",
+      "type": "text",
+      "markdown": "## The skills that matter\n\nFrom the books, the essays, and my own first year in the role, these come up again and again:\n\n- **Curiosity.** Asking \"why?\" one more time than feels polite.\n- **Clear writing.** If you can't explain the decision in a paragraph, the team can't act on it.\n- **Judgement under uncertainty.** You'll rarely have enough data. You decide anyway, say what would change your mind, and check.\n- **Comfort with numbers.** Not advanced statistics, but being able to read a funnel, size a problem and spot a misleading chart.\n- **Empathy, in two directions.** For users, and for the people building the product.\n- **Saying no.** Every yes is a no to something else. Good PMs make that trade visible.\n\nYou'll notice none of these are technical certificates. People come into product from engineering, design, support, sales, consulting and teaching. What they share is the habit of thinking about the problem before the solution."
+    },
+    {
+      "id": "enjoy",
+      "type": "text",
+      "markdown": "## Would you enjoy it?\n\nA few honest signals, from my experience so far:\n\n- You'd rather understand *why* something is broken than just fix it.\n- You like being the connection between different kinds of people.\n- You can live with not getting full credit when things go well, and taking the blame when they don't.\n- Ambiguity makes you curious rather than anxious, most days.\n\nIf those sound like you, the job can be one of the most interesting in a company. If you want clear tasks and a visible output at the end of each day, you may find it frustrating, and that's a perfectly good reason to choose something else."
+    },
+    {
+      "id": "conclusion",
+      "type": "text",
+      "markdown": "## So, what is product management?\n\nAfter all the history and frameworks, here's where I've landed.\n\nProduct management is the job of making sure a team spends its time on the right problems. It means understanding the people you serve well enough to know what's hurting, understanding the business well enough to know what's worth fixing, and understanding the technology well enough to know what's possible. Then you turn that understanding into a clear decision the whole team can act on, and you check afterwards whether it actually helped.\n\nMcElroy's \"brand man\" in 1931 and a PM at a startup today are doing the same core thing: owning one product's success, and refusing to stop at the first, obvious answer.\n\nIf you remember one line, make it this: ==a product manager's real output is decisions. Good ones, made for the right reasons, that change something for someone.== Everything else, the documents, the meetings, the frameworks, is in service of that."
+    },
+    {
+      "id": "check1",
+      "type": "check_yourself",
+      "question": "A sales lead says a prospect will sign if you add bulk export. What's your first job?",
+      "options": [
+        { "id": "a", "label": "Add bulk export to the next sprint so the deal closes.", "feedback": "This lets one deal decide for you. It might be the right call, but you don't know yet.", "correct": false },
+        { "id": "b", "label": "Get an effort estimate from engineering.", "feedback": "Useful later, but that's a feasibility question. You haven't answered the value question yet.", "correct": false },
+        { "id": "c", "label": "Find out what the prospect wants to do with the export, and whether other customers need the same.", "feedback": "Exactly. Start with the job behind the request and how many people share it. Then decide.", "correct": true }
+      ],
+      "rightMessage": "You already think in problems. See it at company scale: how Netflix chose to make its own best business obsolete.",
+      "rightLinkLabel": "Read the Netflix case study",
+      "rightLinkHref": "/case-studies/netflix-dvd-to-streaming",
+      "wrongMessage": "The question rewards asking 'why' before 'how'. Have another look at the discovery section and try again.",
+      "wrongLinkLabel": "Back to discovery",
+      "wrongLinkHref": "#discovery"
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "items": [
+        { "label": "Ken Norton: The McElroy brand management memo turns ninety", "url": "https://bringthedonuts.com/essays/product-management-mcelroy-memo-turns-ninety" },
+        { "label": "Harvard Business School Working Knowledge: P&G changing the face of consumer marketing (McCraw)", "url": "https://hbswk.hbs.edu/archive/american-business-1920-2000-how-it-worked-pg-changing-the-face-of-consumer-marketing" },
+        { "label": "Wikipedia: Neil H. McElroy", "url": "https://en.wikipedia.org/wiki/Neil_H._McElroy" },
+        { "label": "Ken Norton: How to Hire a Product Manager (2005)", "url": "https://www.bringthedonuts.com/essays/productmanager.html" },
+        { "label": "Martin Eriksson, Mind the Product: What, exactly, is a Product Manager?", "url": "https://mindtheproduct.com/what-exactly-is-a-product-manager" },
+        { "label": "Marty Cagan, SVPG: Product risk taxonomies", "url": "https://svpg.com/product-risk-taxonomies" },
+        { "label": "Marty Cagan: INSPIRED, 2nd edition (Wiley, 2017)", "url": "https://www.oreilly.com/library/view/inspired-2nd-edition/9781119387503/" },
+        { "label": "Christensen, Hall, Dillon and Duncan, HBR: Know Your Customers' Jobs to Be Done (2016)", "url": "https://www.innosight.com/insight/know-your-customers-jobs-to-be-done/" },
+        { "label": "HBS Working Knowledge: Clay Christensen's milkshake marketing", "url": "https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing" },
+        { "label": "Teresa Torres, Product Talk: When it comes to discovery, something is better than nothing", "url": "https://www.producttalk.org/2024/12/y-oslo-2024/" },
+        { "label": "Melissa Perri: Escaping the Build Trap (O'Reilly, 2018)", "url": "https://www.oreilly.com/library/view/escaping-the-build/9781491973783/" },
+        { "label": "Ben Horowitz, a16z: Good Product Manager/Bad Product Manager", "url": "https://a16z.com/good-product-manager-bad-product-manager/" },
+        { "label": "Elad Gil: Product management overview", "url": "https://growth.eladgil.com/book/chapter-7-product-management/product-management-overview/" }
+      ]
+    }
+  ]
+}

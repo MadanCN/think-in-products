@@ -72,7 +72,7 @@ export function SiteFooter() {
             <h2>Start here</h2>
             <Link href="/articles/what-is-product-management">What is product management?</Link>
             <Link href="/case-studies/netflix-dvd-to-streaming">Netflix: DVDs to streaming</Link>
-            <Link href="/breakdowns/amazon-flywheel">Amazon: the flywheel</Link>
+            <Link href="/breakdowns/zomato-food-delivery">Zomato: the 30-minute promise</Link>
           </nav>
           <nav aria-label="Account">
             <h2>Account</h2>

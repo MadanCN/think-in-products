@@ -2,10 +2,11 @@ import "server-only";
 import { listPieces, serviceClient } from "../repo";
 import { SITE_URL } from "../supabase/env";
 import { PIECE_TYPE_LABEL, pieceUrl, type Piece } from "../types";
-import { FROM, getResend } from "./send";
+import { FROM, getResend, renderPieceEmail } from "./send";
 
-// The first email a new subscriber gets: a short hello, the latest issue, and three
-// places to start. Sent once per subscriber (welcomed_at), right after they're active.
+// The first email a new subscriber gets is Issue #1 itself: a short hello and three
+// places to start. If Issue #1 isn't published, it falls back to a built-in hello with
+// the latest issue. Sent once per subscriber (welcomed_at), right after they're active.
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const abs = (src: string) => (src.startsWith("/") ? `${SITE_URL}${src}` : src);
@@ -61,17 +62,18 @@ export async function sendWelcome(email: string) {
   if (!claimed) return;
 
   const pieces = await listPieces({ status: "published" });
+  const unsub = `${SITE_URL}/unsubscribe?token=${claimed.unsubscribe_token}`;
+  const first = pieces.find((p) => p.type === "newsletter" && p.issue_number === 1);
   const latest = pieces.filter((p) => p.type === "newsletter").sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? ""))[0] ?? null;
   const pick = (t: Piece["type"]) => pieces.filter((p) => p.type === t).sort((a, b) => Number(b.featured) - Number(a.featured))[0];
   const start = [pick("article"), pick("case_study"), pick("breakdown")].filter(Boolean) as Piece[];
-  const unsub = `${SITE_URL}/unsubscribe?token=${claimed.unsubscribe_token}`;
 
   const { error } = await resend.emails.send({
     from: FROM,
     to: addr,
     replyTo: process.env.INBOX_NOTIFY_EMAIL || undefined,
-    subject: "Welcome to ThinkInProducts",
-    html: html({ latest, start, unsub }),
+    subject: first ? "Welcome to ThinkInProducts: Issue #1 is inside" : "Welcome to ThinkInProducts",
+    html: first ? await renderPieceEmail(first, unsub) : html({ latest, start, unsub }),
     headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   });
   // If sending failed, let a later attempt try again.
