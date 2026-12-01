@@ -5,7 +5,7 @@ import path from "path";
 import { normalizePiece, readingMinutes, slugify } from "./blocks";
 import { SEED_AUTHORS, SEED_PIECES } from "./seed";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase/env";
-import { DEFAULT_AUTHOR, MAX_FEATURED, type Author, type InboxItem, type InboxKind, type InboxStatus, type Piece, type PieceStatus, type PieceType } from "./types";
+import { DEFAULT_AUTHOR, MAX_FEATURED, SECTIONS, type Author, type InboxItem, type InboxKind, type InboxStatus, type Piece, type PieceStatus, type PieceType } from "./types";
 
 // One place that reads and writes pieces.
 // With Supabase connected it uses the database; without it ("local mode") it keeps
@@ -88,7 +88,8 @@ export async function listPieces(q: ListQuery = {}): Promise<Piece[]> {
     console.error("listPieces", error.message);
     return [];
   }
-  const rows = (data ?? []).map((r) => normalizePiece(r as Piece));
+  // Skip rows of a type the site no longer has (e.g. old newsletter issues).
+  const rows = (data ?? []).filter((r) => (r as Piece).type in SECTIONS).map((r) => normalizePiece(r as Piece));
   return q.q ? rows.filter((p) => matches(p, { q: q.q })) : rows;
 }
 
@@ -97,7 +98,7 @@ export async function getPiece(id: string): Promise<Piece | null> {
   const db = serviceClient();
   if (!db) return null;
   const { data } = await db.from("pieces").select(COLUMNS).eq("id", id).maybeSingle();
-  return data ? normalizePiece(data as Piece) : null;
+  return data && (data as Piece).type in SECTIONS ? normalizePiece(data as Piece) : null;
 }
 
 export async function getPublishedBySlug(type: PieceType, slug: string): Promise<Piece | null> {
