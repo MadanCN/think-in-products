@@ -5,7 +5,7 @@ import { SECTIONS, sectionFromAdminSlug } from "@/lib/types";
 
 export async function generateMetadata(props: PageProps<"/admin/[section]">) {
   const type = sectionFromAdminSlug((await props.params).section)?.type;
-  return { title: type ? (type === "newsletter" ? "Newsletters" : SECTIONS[type].plural) : "Admin" };
+  return { title: type ? SECTIONS[type].plural : "Admin" };
 }
 
 export default async function AdminSection(props: PageProps<"/admin/[section]">) {

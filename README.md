@@ -22,7 +22,7 @@ npm run dev
 
 Open http://localhost:3000. Without any setup the site runs in **local mode**:
 
-- The site shows the 4 sample pieces: *What is product management?*, the Netflix case study, the Amazon flywheel breakdown and newsletter issue #1.
+- The site shows the 3 sample pieces: *What is product management?*, the Netflix case study and the Zomato breakdown.
 - The admin at http://localhost:3000/admin needs a sign-in (see **Set up the admin sign-in** below). Pieces, authors and inbox messages are saved in the `.data` folder of this project, and uploaded images go in `public/uploads`. Both are ignored by git.
 - Subscribe and login forms explain that Supabase isn't connected yet.
 
@@ -55,8 +55,9 @@ The script saves `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `ADMIN_TOTP_SECRET` and `
 - **Inbox**: messages from the contact form (`/contact`) and pitches from "Write for ThinkInProducts" (`/write-for-us`). Open one to read it, reply by email, archive or delete it. A red number in the sidebar shows unread ones. Set `INBOX_NOTIFY_EMAIL` to also get an email when one arrives.
 - **Authors**: name, role, bio, photo and links for each author. Every piece has an author (pick it in the piece's settings); the byline links to the author's page at `/authors/<name>`. Author pages aren't in the menu, but Google finds them through bylines and the sitemap.
 
-- **Dashboard**: subscribers (active, waiting to confirm, unsubscribed, new per day), accounts and paid members, page views per day, content per section, and the most-read pieces.
-- **Each section**: search, filters (All, Published, Drafts, Featured), and a **New** button. The list shows reading time and views. The newsletter list also shows subscribers, and recipients, open rate and click rate for each sent issue.
+- **Dashboard**: accounts (new per day), paid members, page views per day, content per section, and the most-read pieces.
+- **Readers**: everyone who has signed in, with name, email, how they signed up, when they joined and last signed in, pieces read and comments.
+- **Each section**: search, filters (All, Published, Drafts, Featured), and a **New** button. The list shows reading time and views.
 
 While writing:
 
@@ -65,7 +66,6 @@ While writing:
 - **Feature** (published pieces only) puts a piece in the Featured row of its section and on the home page. Each section allows 3. When it's full, you get a list of the featured pieces with **Remove from featured** next to each.
 - **Settings, cover and Google**: category, tags, who can read it, web address, cover image with credit, and the search title and description with a Google preview.
 - **Preview** on the right uses the same components as the live site. Click any part to jump to it. **Open full page** shows it in a new tab.
-- Newsletters only: **Email** preview tab, and **Send by email** (test to yourself first, then subscribers).
 
 Add a block with the **+** between blocks, or type `/` in an empty text block.
 
@@ -106,23 +106,23 @@ The writing guide Claude reads is in `src/lib/writing-guide.ts`. Edit it to chan
 4. **Authentication → URL configuration**: set Site URL to your site address, and add `http://localhost:3000/auth/callback` and `https://YOUR-DOMAIN/auth/callback` to Redirect URLs.
 5. **Google login**: in Google Cloud Console create an OAuth client (type: Web application). Add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. Paste the client ID and secret into Supabase under **Authentication → Providers → Google**.
 6. Restart `npm run dev`. Reader accounts (for Plus and Pro) sign up at `/login`. The admin has its own sign-in, set up with `npm run admin:setup`.
-7. In an empty section of the admin, click **Import the 4 sample pieces** to copy them into the database.
+7. In an empty section of the admin, click **Import the 3 sample pieces** to copy them into the database.
 
-## Connect Resend (newsletter email)
+## Newsletter (Substack)
+
+The newsletter lives at [thinkinproducts.substack.com](https://thinkinproducts.substack.com). The site doesn't store subscribers or send newsletter email: every Subscribe button links to Substack (see `src/lib/substack.ts`). Old `/newsletter`, `/subscribe`, `/welcome` and `/unsubscribe` links redirect there.
+
+## Connect Resend (comment and form email)
 
 1. Sign up at [resend.com](https://resend.com) and verify your domain (add the DNS records it gives you).
-2. Create an API key and set `RESEND_API_KEY` and `EMAIL_FROM` in `.env.local`.
-3. For open, click and bounce numbers: **Resend → Webhooks → Add endpoint** with `https://YOUR-DOMAIN/api/webhooks/resend`, and tick the `email.*` events. Copy the signing secret into `RESEND_WEBHOOK_SECRET`. Bounces and spam complaints unsubscribe that address automatically.
-4. Until Resend is set up, confirmation links are printed in the terminal running `npm run dev`.
-
-Resend's free plan sends 3,000 emails a month with a limit of 100 a day. A weekly issue to more than about 100 people needs a paid plan.
+2. Create an API key and set `RESEND_API_KEY` and `EMAIL_FROM` in `.env.local`. Resend sends comment-reply notifications and contact/pitch notifications.
 
 ## Get found on Google
 
 Already built in:
 
 - A title, description and canonical address on every page, and Open Graph and Twitter cards with a share image made for each piece (`/og`).
-- Structured data that Google reads: Organization and WebSite (with site search) on the home page, Article or BlogPosting plus breadcrumbs on every piece, and CollectionPage on section pages.
+- Structured data that Google reads: Organization and WebSite (with site search) on the home page, Article plus breadcrumbs on every piece, and CollectionPage on section pages.
 - `/sitemap.xml` (updated as you publish), `/robots.txt` (keeps the admin, login and API out of search), `/rss.xml`, and a web app manifest with icons.
 - Clean addresses like `/case-studies/netflix-dvd-to-streaming`. Old `/p/...` links redirect permanently.
 

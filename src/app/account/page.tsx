@@ -7,7 +7,6 @@ import { PieceCard } from "@/components/PieceCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { answerCount, getReader, readerComments, readingHistory, recommendFor } from "@/lib/reader";
 import { getFeatured } from "@/lib/content";
-import { serviceClient } from "@/lib/repo";
 import { SECTIONS, pieceUrl } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Your profile", robots: { index: false, follow: false } };
@@ -29,12 +28,10 @@ export default async function AccountPage() {
   const me = await getReader();
   if (!me) redirect("/login?next=/account");
 
-  const db = serviceClient();
-  const [history, comments, calls, sub] = await Promise.all([
+  const [history, comments, calls] = await Promise.all([
     readingHistory(me.id),
     readerComments(me.id),
     answerCount(me.id),
-    db ? db.from("subscribers").select("status").eq("email", me.email.toLowerCase()).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   const recommended = await recommendFor(history, 6);
   const fallback = recommended.length ? [] : (await getFeatured("article")).slice(0, 3);
@@ -42,7 +39,6 @@ export default async function AccountPage() {
   const finished = history.filter((h) => h.completed).length;
   const minutes = history.reduce((n, h) => n + Math.round((h.piece.reading_minutes * h.progress) / 100), 0);
   const first = me.name.split(" ")[0];
-  const newsletterOn = sub.data?.status === "active";
 
   const week = daysReadThisWeek(history.map((h) => h.lastReadAt));
 
@@ -130,7 +126,7 @@ export default async function AccountPage() {
 
         <section id="settings" className="account-sec" aria-labelledby="settings-h">
           <h2 id="settings-h" className="h2">Settings</h2>
-          <AccountSettings name={me.name} bio={me.bio} notifyReplies={me.notifyReplies} newsletterOn={newsletterOn} email={me.email} />
+          <AccountSettings name={me.name} bio={me.bio} notifyReplies={me.notifyReplies} email={me.email} />
         </section>
       </main>
       <SiteFooter />

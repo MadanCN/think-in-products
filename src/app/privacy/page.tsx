@@ -13,11 +13,10 @@ export default function Privacy() {
           <p><em>Draft: review and adjust before launch.</em></p>
           <h2>What we collect</h2>
           <ul>
-            <li><strong>Your email address</strong>, if you subscribe, to send the newsletter.</li>
+            <li><strong>Reply emails</strong>: we email you when someone replies to your comment, if that setting is on.</li>
             <li><strong>Your account details</strong> (name, email, and Google profile if you sign in with Google), if you create an account.</li>
             <li><strong>Your answers</strong> to questions in pieces, if you&apos;re logged in, so you can see your progress.</li>
             <li><strong>Page view counts</strong> per piece. These are anonymous totals, not tied to you.</li>
-            <li><strong>Email opens and clicks</strong> on the newsletter, to see which issues are useful.</li>
             <li><strong>What you send through the contact form</strong> (name, email, message), to reply to you.</li>
             <li><strong>What you send when you pitch a piece</strong> (name, email, phone, your idea and an optional link), with your consent, to review the pitch and contact you about it.</li>
             <li><strong>A scrambled (hashed) version of your network address</strong> when you send a form, to stop spam. The address itself isn&apos;t stored.</li>
@@ -25,9 +24,9 @@ export default function Privacy() {
           <h2>What we don&apos;t do</h2>
           <p>We don&apos;t sell or share your data, and we don&apos;t use advertising trackers.</p>
           <h2>Services we use</h2>
-          <p>Supabase stores accounts and subscriptions. Resend delivers email. Razorpay handles payments for paid plans; we never see your card details.</p>
+          <p>Supabase stores accounts. Resend delivers comment and form emails. The newsletter is run by Substack, which keeps its own subscriber list under its own privacy policy. Razorpay handles payments for paid plans; we never see your card details.</p>
           <h2>Your choices</h2>
-          <p>Unsubscribe from any email in one click. To delete your account, a message or a pitch you sent, <a href="/contact">contact us</a> and we&apos;ll remove it.</p>
+          <p>Unsubscribe from the newsletter in one click in any Substack email. To delete your account, a message or a pitch you sent, <a href="/contact">contact us</a> and we&apos;ll remove it.</p>
         </div>
       </main>
       <SiteFooter />

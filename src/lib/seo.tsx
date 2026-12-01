@@ -6,7 +6,7 @@ import { SECTIONS, authorUrl, pieceUrl, type Author, type Piece } from "./types"
 export const SITE_NAME = "ThinkInProducts";
 export const SITE_TAGLINE = "A notebook for learning product management";
 export const SITE_DESCRIPTION =
-  "Learn product management by making the call first. Weekly articles and product breakdowns, a monthly deep case study, and a weekly newsletter with practical tips.";
+  "Learn product management by making the call first. Weekly articles and product breakdowns, a monthly deep case study, and a weekly newsletter on Substack with practical tips.";
 export const AUTHOR_NAME = process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "Madan";
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
@@ -49,7 +49,7 @@ export function pieceJsonLd(p: Piece, author?: Author | null) {
   return [
     {
       "@context": "https://schema.org",
-      "@type": p.type === "newsletter" ? "BlogPosting" : "Article",
+      "@type": "Article",
       headline: p.title,
       description: p.seo_description || autoDescription(p),
       image: [abs(ogImageFor(p.title, section.label)), ...(p.cover?.src ? [abs(p.cover.src)] : [])],

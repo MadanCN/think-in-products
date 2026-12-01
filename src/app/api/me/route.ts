@@ -11,9 +11,7 @@ const noStore = { "Cache-Control": "private, no-store" };
 export async function GET() {
   const r = await getReader();
   if (!r) return NextResponse.json({ signedIn: false }, { headers: noStore });
-  const db = serviceClient();
-  const { data: sub } = db && r.email ? await db.from("subscribers").select("status").eq("email", r.email.toLowerCase()).maybeSingle() : { data: null };
-  return NextResponse.json({ signedIn: true, id: r.id, name: r.name, avatar: r.avatar, email: r.email, subscribed: sub?.status === "active" }, { headers: noStore });
+  return NextResponse.json({ signedIn: true, id: r.id, name: r.name, avatar: r.avatar, email: r.email }, { headers: noStore });
 }
 
 const Patch = z.object({
@@ -54,7 +52,6 @@ export async function DELETE(request: Request) {
   if (body.confirm !== "DELETE") return NextResponse.json({ error: "Type DELETE to confirm." }, { status: 400 });
   const db = serviceClient();
   if (!db) return NextResponse.json({ error: "Accounts need the database." }, { status: 503 });
-  await db.from("subscribers").update({ user_id: null }).eq("user_id", r.id);
   const { error } = await db.auth.admin.deleteUser(r.id);
   if (error) return NextResponse.json({ error: "Couldn't delete the account. Contact us and we'll do it." }, { status: 500 });
   const res = NextResponse.json({ ok: true });

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Log in" };
 const REASONS = [
   { box: "Your calls are saved", sub: "B, C, B, A...", note: "See how your thinking changes over time.", pen: "#1f3fbf", bg: "var(--sheet)" },
   { box: "Plus and Pro pieces", sub: "Full archive, case studies", note: "Your plan unlocks the moment you log in.", pen: "#c8102e", bg: "var(--highlighter)" },
-  { box: "One email a week", sub: "The newsletter, nothing else", note: "Unsubscribe in one click, any time.", pen: "#1f3fbf", bg: "var(--sheet)" },
+  { box: "Join the discussion", sub: "Comments and replies", note: "Ask questions and talk through the calls with other readers.", pen: "#1f3fbf", bg: "var(--sheet)" },
 ];
 
 export default async function LoginPage(props: PageProps<"/login">) {
@@ -38,7 +38,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
       <main id="main" className="wrap" style={{ paddingTop: 32, paddingBottom: 96, display: "flex", flexWrap: "wrap-reverse", gap: "48px 72px", alignItems: "center", maxWidth: 1180 }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
           <h1 className="display" style={{ fontSize: "clamp(44px, 5vw, 72px)", lineHeight: 0.95, marginBottom: 14 }}>Welcome to the notebook.</h1>
-          <p className="lead" style={{ margin: "0 0 32px", maxWidth: 460 }}>You don&apos;t need an account to read the free issues. You need one to keep your progress and unlock paid pieces.</p>
+          <p className="lead" style={{ margin: "0 0 32px", maxWidth: 460 }}>You don&apos;t need an account to read the free pieces. You need one to keep your progress and unlock paid pieces.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 540 }}>
             {REASONS.map((r) => (
               <div key={r.box} style={{ display: "flex", alignItems: "center", gap: 12 }}>

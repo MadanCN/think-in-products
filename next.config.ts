@@ -36,6 +36,18 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }],
   },
+  // The newsletter moved to Substack. Old links go there.
+  async redirects() {
+    const substack = "https://thinkinproducts.substack.com";
+    return [
+      { source: "/newsletter", destination: substack, permanent: true },
+      { source: "/newsletter/:slug*", destination: substack, permanent: true },
+      { source: "/subscribe", destination: `${substack}/subscribe`, permanent: true },
+      { source: "/welcome", destination: substack, permanent: true },
+      { source: "/unsubscribe", destination: substack, permanent: true },
+      { source: "/breakdowns/amazon-flywheel", destination: "/breakdowns/zomato-food-delivery", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

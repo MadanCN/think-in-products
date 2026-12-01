@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const origin = url.origin;
 
   if (googleConfigured()) {
-    const { url: to, cookie } = await startGoogle(origin, next, url.searchParams.get("newsletter") === "1");
+    const { url: to, cookie } = await startGoogle(origin, next);
     const res = NextResponse.redirect(to);
     res.cookies.set(GOOGLE_STATE_COOKIE, cookie, { httpOnly: true, secure: origin.startsWith("https"), sameSite: "lax", path: "/auth/google", maxAge: 600 });
     return res;
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   if (!supabase) return NextResponse.redirect(new URL("/login?error=setup", origin));
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}${url.searchParams.get("newsletter") === "1" ? "&newsletter=1" : ""}`, skipBrowserRedirect: true },
+    options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`, skipBrowserRedirect: true },
   });
   if (error || !data.url) return NextResponse.redirect(new URL("/login?error=google", origin));
   return NextResponse.redirect(data.url);

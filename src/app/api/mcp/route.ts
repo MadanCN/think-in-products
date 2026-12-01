@@ -9,7 +9,7 @@ import { safeEqual } from "@/lib/security/crypto";
 import { writingGuide } from "@/lib/writing-guide";
 
 // MCP server: lets Claude read the writing guide and write drafts of articles,
-// case studies, product breakdowns and newsletter issues. Drafts only: publishing
+// case studies and product breakdowns. Drafts only: publishing
 // stays a human decision in the admin.
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -40,7 +40,7 @@ const handler = createMcpHandler(
       "list_pieces",
       {
         title: "List pieces",
-        description: "List articles, case studies, product breakdowns or newsletter issues, newest first. Use it to avoid duplicates and to find pieces to link to.",
+        description: "List articles, case studies or product breakdowns, newest first. Use it to avoid duplicates and to find pieces to link to.",
         inputSchema: z.object({ type: pieceType.optional(), status: z.enum(["draft", "published"]).optional(), query: z.string().optional() }),
       },
       async ({ type, status, query }) => json((await listPieces({ type, status, q: query })).map(summary)),
@@ -59,7 +59,7 @@ const handler = createMcpHandler(
       "create_draft",
       {
         title: "Create a draft",
-        description: "Save a new article, case study, product breakdown or newsletter issue as a draft. Call get_writing_guide first. Returns the admin link where a human reviews and publishes it.",
+        description: "Save a new article, case study or product breakdown as a draft. Call get_writing_guide first. Returns the admin link where a human reviews and publishes it.",
         inputSchema: z.object({ type: pieceType, ...pieceFields }),
       },
       async (input) => {

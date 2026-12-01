@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SUBSTACK_URL } from "@/lib/substack";
 import { useState } from "react";
 
 type Row = { id: string; name: string; desc: string; swatch: string; panel: React.ReactNode };
@@ -101,8 +102,8 @@ const ROWS: Row[] = [
           </div>
         </div>
         <div style={{ flex: "1 1 260px" }}>
-          <p className="hand blue" style={{ margin: "0 0 12px", fontSize: 22 }}>Every issue is also a page on the site, so nothing gets lost in your inbox.</p>
-          <Link href="/newsletter" style={{ fontWeight: 700 }}>Read the latest issue</Link>
+          <p className="hand blue" style={{ margin: "0 0 12px", fontSize: 22 }}>The newsletter lives on Substack, with every past issue in its archive.</p>
+          <a href={SUBSTACK_URL} target="_blank" rel="noopener" style={{ fontWeight: 700 }}>Read it on Substack</a>
         </div>
       </div>
     ),

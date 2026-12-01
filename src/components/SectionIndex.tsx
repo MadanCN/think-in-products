@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PieceCard } from "@/components/PieceCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { SubscribeForm } from "@/components/SubscribeForm";
+import { SubstackCTA } from "@/components/SubstackCTA";
 import { getPublished } from "@/lib/content";
 import { JsonLd, abs } from "@/lib/seo";
 import { SECTIONS, pieceUrl, type PieceType } from "@/lib/types";
@@ -118,13 +118,13 @@ export async function SectionIndex({ type, q, category }: { type: PieceType; q?:
           </>
         )}
 
-        <section className="wrap when-unsub" style={{ paddingBottom: 72 }}>
+        <section className="wrap" style={{ paddingBottom: 72 }}>
           <div className="taped" style={{ padding: "clamp(24px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "20px 48px", alignItems: "center" }}>
             <div style={{ flex: "1 1 360px" }}>
               <h2 style={{ margin: "0 0 6px", fontSize: 30, fontWeight: 800, fontStretch: "78%" }}>New {s.plural.toLowerCase()} are linked in the newsletter</h2>
-              <p style={{ margin: 0, color: "var(--ink-2)" }}>One email a week. Unsubscribe in one click.</p>
+              <p style={{ margin: 0, color: "var(--ink-2)" }}>One email a week on Substack. Unsubscribe in one click.</p>
             </div>
-            <div style={{ flex: "1 1 360px" }}><SubscribeForm source={`index:${type}`} /></div>
+            <div style={{ flex: "1 1 360px" }}><SubstackCTA /></div>
           </div>
         </section>
       </main>

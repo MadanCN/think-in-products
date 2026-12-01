@@ -44,7 +44,7 @@ export const blockSchema = z.discriminatedUnion("type", [
   z.object({ id, type: z.literal("sources"), items: z.array(z.object({ label: z.string(), url: z.string() })).min(1) }),
 ]);
 
-export const pieceType = z.enum(["article", "case_study", "breakdown", "newsletter"]);
+export const pieceType = z.enum(["article", "case_study", "breakdown"]);
 
 export const pieceFields = {
   title: z.string().min(3).max(140),
@@ -55,7 +55,7 @@ export const pieceFields = {
   seo_title: z.string().max(70).default("").describe("Title for Google, under 60 characters if possible."),
   seo_description: z.string().max(170).default("").describe("Description for Google, 140–160 characters."),
   cover: z.object({ src: z.string(), alt: z.string(), ...credit }).nullable().default(null),
-  issue_number: z.number().int().positive().nullable().default(null).describe("Newsletters only."),
+  issue_number: z.number().int().positive().nullable().default(null).describe("Not used. Leave null."),
   access: z.enum(["free", "plus", "pro"]).default("free"),
   author: z.string().optional().describe('Author slug, e.g. "madan". Leave out for the main author. Guest authors must exist in Admin → Authors first.'),
   blocks: z.array(blockSchema).min(1),

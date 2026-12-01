@@ -44,3 +44,4 @@ next-env.d.ts
 # local mode data and uploads
 /.data/
 /public/uploads/
+substack-assets/

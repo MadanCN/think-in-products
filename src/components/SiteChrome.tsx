@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { SubscribeForm } from "./SubscribeForm";
+import { SubstackCTA } from "./SubstackCTA";
+import { SUBSTACK_URL, SUBSTACK_SUBSCRIBE_URL } from "@/lib/substack";
 import { AccountMenu, MobileAccountLinks } from "./account/AccountMenu";
 
-type NavKey = "article" | "case_study" | "breakdown" | "newsletter" | "login" | undefined;
+type NavKey = "article" | "case_study" | "breakdown" | "login" | undefined;
 
 const NAV: { key: NavKey; href: string; label: string }[] = [
   { key: "article", href: "/articles", label: "Articles" },
   { key: "case_study", href: "/case-studies", label: "Case studies" },
   { key: "breakdown", href: "/breakdowns", label: "Breakdowns" },
-  { key: "newsletter", href: "/newsletter", label: "Newsletter" },
 ];
 
 export function SiteHeader({ active }: { active?: NavKey }) {
@@ -23,10 +23,11 @@ export function SiteHeader({ active }: { active?: NavKey }) {
               {n.label}
             </Link>
           ))}
+          <a href={SUBSTACK_URL} target="_blank" rel="noopener">Newsletter</a>
           <Link href="/search" aria-label="Search" className="nav-icon">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M20 20l-4.6-4.6" /></svg>
           </Link>
-          <Link href="/subscribe" className="btn btn-dark btn-sm when-unsub">Subscribe</Link>
+          <a href={SUBSTACK_SUBSCRIBE_URL} target="_blank" rel="noopener" className="btn btn-dark btn-sm">Subscribe</a>
           <AccountMenu active={active === "login"} />
         </nav>
         <details className="mobile-nav">
@@ -35,9 +36,10 @@ export function SiteHeader({ active }: { active?: NavKey }) {
           </summary>
           <div className="mobile-panel">
             {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+            <a href={SUBSTACK_URL} target="_blank" rel="noopener">Newsletter</a>
             <Link href="/search">Search</Link>
             <MobileAccountLinks />
-            <Link href="/subscribe" className="btn btn-red when-unsub">Subscribe free</Link>
+            <a href={SUBSTACK_SUBSCRIBE_URL} target="_blank" rel="noopener" className="btn btn-red">Subscribe free</a>
           </div>
         </details>
       </div>
@@ -55,9 +57,9 @@ export function SiteFooter() {
             <Logo height={34} tone="light" />
             <p>A notebook for learning product management. Make the call first, then see how a PM would think it through.</p>
           </div>
-          <div className="footer-sub when-unsub">
-            <p className="hand" style={{ margin: "0 0 10px", fontSize: 22, color: "var(--highlighter)" }}>one email a week, every Sunday-ish</p>
-            <SubscribeForm source="footer" cta="Subscribe" dark />
+          <div className="footer-sub">
+            <p className="hand" style={{ margin: "0 0 10px", fontSize: 22, color: "var(--highlighter)" }}>one email a week, on Substack</p>
+            <SubstackCTA cta="Subscribe" dark />
           </div>
         </div>
         <div className="footer-cols">
@@ -66,7 +68,7 @@ export function SiteFooter() {
             <Link href="/articles">Articles</Link>
             <Link href="/case-studies">Case studies</Link>
             <Link href="/breakdowns">Product breakdowns</Link>
-            <Link href="/newsletter">Newsletter archive</Link>
+            <a href={SUBSTACK_URL} target="_blank" rel="noopener">Newsletter (Substack)</a>
           </nav>
           <nav aria-label="Start here">
             <h2>Start here</h2>
@@ -76,7 +78,6 @@ export function SiteFooter() {
           </nav>
           <nav aria-label="Account">
             <h2>Account</h2>
-            <Link href="/subscribe" className="when-unsub">Subscribe</Link>
             <Link href="/plans">Plans</Link>
             <Link href="/account">Your profile</Link>
           </nav>

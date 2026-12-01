@@ -70,67 +70,6 @@ function Adder({ open, onOpen, onClose, onPick }: { open: boolean; onOpen: () =>
   );
 }
 
-/* Send dialog: test to yourself first, then subscribers. */
-function SendDialog({ piece, local, onClose }: { piece: Piece; local: boolean; onClose: () => void }) {
-  const [testEmail, setTestEmail] = useState("");
-  const [audience, setAudience] = useState<"all" | "free" | "paid">("all");
-  const [confirm, setConfirm] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
-  async function go(mode: "test" | "send") {
-    setBusy(true);
-    setMsg("");
-    const res = await fetch("/api/admin/send", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pieceId: piece.id, mode, testEmail, audience }) });
-    const data = await res.json().catch(() => ({}));
-    setMsg(res.ok ? (mode === "test" ? `Test sent to ${testEmail}.` : data.broadcast ? `Sent to ${data.sent} subscribers as a Resend broadcast. Delivery numbers show up on the dashboard as they come in.` : `Sent to ${data.sent} subscribers.`) : data.error ?? "Send failed.");
-    setBusy(false);
-    setConfirm(false);
-  }
-  return (
-    <div className="modal-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal" role="dialog" aria-label="Send by email">
-        <h2>Send by email</h2>
-        {local ? (
-          <p>Sending needs Supabase and Resend connected. See the README, then come back here.</p>
-        ) : (
-          <div className="stack" style={{ gap: 16 }}>
-            <p className="small" style={{ margin: 0 }}>Subscribers get the version in the Email tab. Interactive blocks become a link back to the site.</p>
-            <div>
-              <span className="label">1. Send yourself a test</span>
-              <div className="row">
-                <input className="field" type="email" placeholder="you@email.com" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} aria-label="Test email address" />
-                <button type="button" className="btn btn-sm" disabled={busy || !testEmail} onClick={() => go("test")}>Send test</button>
-              </div>
-            </div>
-            <div>
-              <span className="label">2. Send to subscribers</span>
-              <div className="row" style={{ flexWrap: "wrap" }}>
-                <select className="field" style={{ width: "auto" }} value={audience} onChange={(e) => setAudience(e.target.value as typeof audience)} aria-label="Audience">
-                  <option value="all">All newsletter subscribers</option>
-                  <option value="free">Free readers only</option>
-                  <option value="paid">Paid members only</option>
-                </select>
-                {piece.status !== "published" ? <span className="small">Publish first.</span> : null}
-              </div>
-              {confirm ? (
-                <div className="row" style={{ marginTop: 10 }}>
-                  <span style={{ fontWeight: 700 }}>Send now? This can&apos;t be undone.</span>
-                  <button type="button" className="btn btn-sm btn-red" disabled={busy} onClick={() => go("send")}>Yes, send</button>
-                  <button type="button" className="btn btn-sm" onClick={() => setConfirm(false)}>Cancel</button>
-                </div>
-              ) : (
-                <button type="button" className="btn btn-sm btn-dark" style={{ marginTop: 10 }} disabled={busy || piece.status !== "published"} onClick={() => setConfirm(true)}>Send to subscribers</button>
-              )}
-            </div>
-          </div>
-        )}
-        {msg ? <p role="status" style={{ fontWeight: 700, margin: "16px 0 0" }}>{msg}</p> : null}
-        <button type="button" className="btn btn-sm" style={{ marginTop: 20 }} onClick={onClose}>Close</button>
-      </div>
-    </div>
-  );
-}
-
 function Count({ n, max }: { n: number; max: number }) {
   return <span style={{ fontWeight: 400, color: n > max ? "var(--red)" : "var(--ink-3)" }}>({n}/{max})</span>;
 }
@@ -141,13 +80,10 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
   const [active, setActive] = useState<string | null>(initial.blocks[0]?.id ?? null);
   const [menuAt, setMenuAt] = useState<number | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
-  const [view, setView] = useState<"web" | "email">("web");
-  const [emailHtml, setEmailHtml] = useState("");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [sendOpen, setSendOpen] = useState(false);
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.slug));
   const [confirm, setConfirm] = useState<"publish" | "unpublish" | null>(null);
   const [limit, setLimit] = useState<Piece[] | null>(null);
@@ -157,7 +93,6 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
     fetch("/api/admin/authors", { cache: "no-store" }).then((r) => r.json()).then((d) => setAuthors(d.authors ?? [])).catch(() => null);
   }, []);
   const section = SECTIONS[piece.type];
-  const isNews = piece.type === "newsletter";
   const minutes = useMemo(() => readingMinutes(piece.blocks, piece.subtitle), [piece.blocks, piece.subtitle]);
   useEffect(() => {
     if (!toast) return;
@@ -185,16 +120,6 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
     }, 250);
     return () => clearTimeout(t);
   }, [piece]);
-
-  // Email tab: render the email version from the current draft.
-  useEffect(() => {
-    if (view !== "email") return;
-    const t = setTimeout(async () => {
-      const res = await fetch("/api/admin/email-preview", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(piece) });
-      if (res.ok) setEmailHtml((await res.json()).html);
-    }, 500);
-    return () => clearTimeout(t);
-  }, [piece, view]);
 
   const save = useCallback(
     async (patch: Partial<Piece> = {}, done?: string): Promise<boolean> => {
@@ -247,10 +172,10 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
 
   // Writing a block scrolls the preview to it.
   useEffect(() => {
-    if (!active || view !== "web") return;
+    if (!active) return;
     const el = previewRef.current?.querySelector(`[id="${active}"]`);
     el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [active, view]);
+  }, [active]);
 
   function insert(at: number, type: BlockType, replaceId?: string) {
     const b = newBlock(type);
@@ -312,18 +237,18 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
   return (
     <div className="admin editor">
       <div className="admin-top">
-        <Link href={section.adminPath} className="btn btn-sm" style={tbtn}>← {isNews ? "Newsletters" : section.plural}</Link>
+        <Link href={section.adminPath} className="btn btn-sm" style={tbtn}>← {section.plural}</Link>
         <span className={`pill${piece.status === "published" ? " live" : ""}`}>{piece.status === "published" ? "Published" : "Draft"}</span>
         <span className="pill" title="Worked out from the words and visuals">{minutes} min read</span>
         <span className="save-state" role="status">
           {saving ? "Saving..." : error ? <span style={{ color: "var(--red)" }}>{error}</span> : dirty ? "Unsaved changes" : savedAt ? `Saved at ${savedAt}` : ""}
         </span>
         <span className="spacer" />
-        {!isNews ? (
+        {(
           <button type="button" className={`btn btn-sm feat-btn${piece.featured ? " on" : ""}`} style={tbtn} aria-pressed={piece.featured} disabled={saving || piece.status !== "published"} title={piece.status !== "published" ? "Publish before featuring" : undefined} onClick={() => save({ featured: !piece.featured }, piece.featured ? "Removed from featured" : "Featured")}>
             {piece.featured ? "★ Featured" : "☆ Feature"}
           </button>
-        ) : null}
+        )}
         <button type="button" className="btn btn-sm" style={tbtn} disabled={saving} onClick={() => save({}, "Draft saved")}>{piece.status === "published" ? "Save changes" : "Save draft"}</button>
         {piece.status === "published" ? (
           <>
@@ -333,37 +258,30 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
         ) : (
           <button type="button" className="btn btn-sm btn-dark" style={tbtn} disabled={saving || !piece.title.trim()} onClick={() => setConfirm("publish")}>Publish</button>
         )}
-        {isNews ? <button type="button" className="btn btn-sm btn-red" style={tbtn} onClick={() => setSendOpen(true)}>Send by email</button> : null}
       </div>
 
       <div className="split">
         {/* Writing space */}
         <div className="write-pane" ref={writeRef}>
-          <div className="type-flag"><span className="tag" style={{ background: section.color }}>{isNews ? `Newsletter${piece.issue_number ? `, issue ${piece.issue_number}` : ""}` : section.label}</span></div>
+          <div className="type-flag"><span className="tag" style={{ background: section.color }}>{section.label}</span></div>
           <AutoText className="title-input" value={piece.title} placeholder="Title" ariaLabel="Title" onChange={(title) => update(slugTouched ? { title } : { title, slug: slugify(title) })} />
           <AutoText className="sub-input" value={piece.subtitle} placeholder="One line under the title: what will the reader get?" ariaLabel="Subtitle" onChange={(subtitle) => update({ subtitle })} />
 
           <details className="settings">
             <summary>
-              {!isNews ? <span className="tag" style={{ fontSize: 12 }}>{piece.category || "No category"}</span> : null}
+              <span className="tag" style={{ fontSize: 12 }}>{piece.category || "No category"}</span>
               <span className="tag" style={{ fontSize: 12 }}>{piece.access === "free" ? "Free" : piece.access === "plus" ? "Plus" : "Pro"}</span>
               <span className="small" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{section.path}/{piece.slug || "..."}</span>
               <span style={{ marginLeft: "auto" }} className="small">Settings, cover and Google</span>
             </summary>
             <div className="settings-body">
               <div className="settings-grid">
-                {!isNews ? (
-                  <label><span className="label">Category</span>
+                <label><span className="label">Category</span>
                     <select className="field" value={piece.category} onChange={(e) => update({ category: e.target.value })}>
                       <option value="">Choose one</option>
                       {section.categories.map((c) => <option key={c} value={c}>{c}</option>)}
                     </select>
                   </label>
-                ) : (
-                  <label><span className="label">Issue number</span>
-                    <input className="field" type="number" min={1} value={piece.issue_number ?? ""} onChange={(e) => update({ issue_number: e.target.value ? Number(e.target.value) : null })} />
-                  </label>
-                )}
                 <label><span className="label">Who can read it</span>
                   <select className="field" value={piece.access} onChange={(e) => update({ access: e.target.value as Access })}>
                     <option value="free">Everyone (free)</option>
@@ -464,37 +382,24 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
         {/* Preview: the same components the live site uses */}
         <div className="preview-pane">
           <div className="preview-bar">
-            {isNews ? (
-              <div className="seg" role="group" aria-label="Preview as">
-                <button type="button" aria-pressed={view === "web"} onClick={() => setView("web")}>Website</button>
-                <button type="button" aria-pressed={view === "email"} onClick={() => setView("email")}>Email</button>
-              </div>
-            ) : <strong style={{ fontSize: 14 }}>Preview</strong>}
-            <span className="small" style={{ marginLeft: 6 }}>{view === "web" ? "Click any part to jump to it" : "What subscribers get in their inbox"}</span>
+            <strong style={{ fontSize: 14 }}>Preview</strong>
+            <span className="small" style={{ marginLeft: 6 }}>Click any part to jump to it</span>
             <span style={{ flex: 1 }} />
             <a className="btn btn-sm" style={{ minHeight: 34 }} href={`/admin/preview?id=${encodeURIComponent(piece.id)}`} target="_blank" rel="noopener">Open full page ↗</a>
           </div>
-          {view === "web" || !isNews ? (
-            <div className="preview-scroll" ref={previewRef} onClick={onPreviewClick}>
+          <div className="preview-scroll" ref={previewRef} onClick={onPreviewClick}>
               <style>{`.preview-scroll [id="${active}"].block{outline-color:var(--blue)}`}</style>
               <PieceView piece={previewPiece} author={authors.find((a) => a.slug === piece.author) ?? null} />
-            </div>
-          ) : (
-            <div className="preview-scroll" style={{ background: "var(--pad)" }}>
-              {emailHtml ? <iframe className="email-frame" title="Email preview" srcDoc={emailHtml} sandbox="" /> : <p style={{ padding: 24 }}>Rendering the email...</p>}
-            </div>
-          )}
+          </div>
         </div>
       </div>
-      {sendOpen && isNews ? <SendDialog piece={piece} local={local} onClose={() => setSendOpen(false)} /> : null}
       {confirm === "publish" ? (
         <ConfirmDialog
-          title={isNews ? "Publish this issue?" : `Publish this ${section.label.toLowerCase()}?`}
+          title={`Publish this ${section.label.toLowerCase()}?`}
           body={
             <>
               <p style={{ margin: "0 0 8px" }}>&ldquo;{piece.title}&rdquo; goes live at <strong>{section.path}/{piece.slug || slugify(piece.title)}</strong> and is added to the sitemap for Google.</p>
-              {!piece.category && !isNews ? <p style={{ margin: 0, color: "var(--red)" }}>It has no category yet, so it only shows under &ldquo;Everything&rdquo;.</p> : null}
-              {isNews ? <p style={{ margin: 0 }}>Publishing doesn&apos;t email anyone. Use &ldquo;Send by email&rdquo; when you&apos;re ready.</p> : null}
+              {!piece.category ? <p style={{ margin: 0, color: "var(--red)" }}>It has no category yet, so it only shows under &ldquo;Everything&rdquo;.</p> : null}
             </>
           }
           confirmLabel="Publish"

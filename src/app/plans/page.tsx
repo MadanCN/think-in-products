@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const PLANS = [
-  { name: "Free", price: "₹0", items: ["The weekly newsletter", "Public articles and breakdowns", "The latest case study preview"], cta: "Subscribe free", href: "/subscribe", featured: false },
+  { name: "Free", price: "₹0", items: ["The weekly newsletter", "Public articles and breakdowns", "The latest case study preview"], cta: "Start reading", href: "/articles", featured: false },
   { name: "Plus", price: "₹[price]", items: ["Everything in Free", "The full archive", "Every case study in full"], cta: "Choose Plus", href: "/login?plan=plus", featured: true },
   { name: "Pro", price: "₹[price]", items: ["Everything in Plus", "Every product breakdown", "PM templates and frameworks", "Community, when it opens"], cta: "Choose Pro", href: "/login?plan=pro", featured: false },
 ];

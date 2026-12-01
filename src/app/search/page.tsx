@@ -18,7 +18,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
         <h1 className="display" style={{ fontSize: "clamp(44px, 5vw, 72px)", marginBottom: 20 }}>Search</h1>
         <form role="search" action="/search" style={{ display: "flex", gap: 8, marginBottom: 28 }}>
           <label htmlFor="q" className="sr-only">Search everything</label>
-          <input id="q" name="q" type="search" className="input" defaultValue={q} placeholder="Articles, case studies, breakdowns, issues" autoFocus style={{ minHeight: 54 }} />
+          <input id="q" name="q" type="search" className="input" defaultValue={q} placeholder="Articles, case studies, breakdowns" autoFocus style={{ minHeight: 54 }} />
           <button className="btn btn-dark" type="submit" style={{ minHeight: 54 }}>Search</button>
         </form>
         {q ? <p className="muted" aria-live="polite">{results.length} {results.length === 1 ? "result" : "results"} for &ldquo;{q}&rdquo;</p> : null}

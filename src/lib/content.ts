@@ -13,7 +13,7 @@ export async function getFeatured(type: PieceType): Promise<Piece[]> {
 }
 
 export async function getRelated(piece: Piece, count = 3): Promise<Piece[]> {
-  const all = (await getPublished()).filter((p) => p.id !== piece.id && p.type !== "newsletter");
+  const all = (await getPublished()).filter((p) => p.id !== piece.id);
   const score = (p: Piece) => (p.type === piece.type ? 2 : 0) + (p.category && p.category === piece.category ? 3 : 0) + p.tags.filter((t) => piece.tags.includes(t)).length;
   return all.sort((a, b) => score(b) - score(a)).slice(0, count);
 }

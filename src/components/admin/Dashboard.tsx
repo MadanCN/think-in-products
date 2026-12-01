@@ -6,7 +6,6 @@ import { MAX_FEATURED, SECTIONS, SECTION_LIST, type PieceType } from "@/lib/type
 import { MiniBars } from "./MiniBars";
 import { loadMetrics, type Metrics } from "./store";
 
-const pct = (v: number | null) => (v === null ? "–" : `${Math.round(v * 100)}%`);
 
 function Tile({ label, value, note, href }: { label: string; value: string | number; note?: string; href?: string }) {
   const body = (
@@ -29,7 +28,6 @@ export function Dashboard() {
   if (!m) return <main className="admin-page"><p>Loading the numbers...</p></main>;
 
   const published = SECTION_LIST.reduce((n, s) => n + m.content[s.type].published, 0);
-  const lastSend = m.newsletter.sends.find((s) => s.status === "sent");
   return (
     <main className="admin-page">
       <div className="page-head">
@@ -38,22 +36,19 @@ export function Dashboard() {
           <p className="small" style={{ margin: 0 }}>Last 30 days unless it says otherwise.</p>
         </div>
         <div className="row" style={{ flexWrap: "wrap" }}>
-          {SECTION_LIST.map((s) => <Link key={s.type} href={`${s.adminPath}/new`} className="btn btn-sm">New {s.type === "newsletter" ? "issue" : s.label.toLowerCase()}</Link>)}
+          {SECTION_LIST.map((s) => <Link key={s.type} href={`${s.adminPath}/new`} className="btn btn-sm">New {s.label.toLowerCase()}</Link>)}
         </div>
       </div>
 
       {m.local ? (
         <div className="notice">
-          <strong>Local mode.</strong> Pieces and page views are saved in this project&apos;s .data folder. Subscriber, account and email numbers appear once Supabase and Resend are connected (see the README).
+          <strong>Local mode.</strong> Pieces and page views are saved in this project&apos;s .data folder. Account numbers appear once Supabase is connected (see the README). The newsletter&apos;s numbers are on Substack.
         </div>
       ) : null}
 
       <h2 className="admin-h2">Readers</h2>
       <div className="tiles">
-        <Tile label="Active subscribers" value={m.subscribers.active} note={`+${m.subscribers.new30} in 30 days`} href="/admin/newsletters" />
-        <Tile label="Waiting to confirm" value={m.subscribers.pending} note="Signed up, link not clicked yet" />
-        <Tile label="Unsubscribed" value={m.subscribers.unsubscribed} />
-        <Tile label="Accounts" value={m.accounts.total} />
+        <Tile label="Accounts" value={m.accounts.total} note={`+${m.accounts.new30} in 30 days`} href="/admin/readers" />
         <Tile label="Paid members" value={m.accounts.plus + m.accounts.pro} note={`${m.accounts.plus} Plus, ${m.accounts.pro} Pro`} />
         <Tile label="Unread messages" value={(m.inbox?.contact ?? 0) + (m.inbox?.pitch ?? 0)} note={`${m.inbox?.contact ?? 0} contact, ${m.inbox?.pitch ?? 0} pitches`} href="/admin/inbox" />
         <Tile label="New comments" value={m.comments?.unseen ?? 0} note={`${m.comments?.week ?? 0} in the last 7 days`} href="/admin/comments" />
@@ -61,8 +56,8 @@ export function Dashboard() {
       </div>
       <div className="panels">
         <section className="panel">
-          <h3>New confirmed subscribers per day</h3>
-          <MiniBars values={m.subscribers.byDay} days={m.days} label="New subscribers" color="var(--red)" />
+          <h3>New accounts per day</h3>
+          <MiniBars values={m.accounts.byDay} days={m.days} label="New accounts" color="var(--red)" />
         </section>
         <section className="panel">
           <h3>Page views per day</h3>
@@ -74,9 +69,7 @@ export function Dashboard() {
       <h2 className="admin-h2">Content</h2>
       <div className="tiles">
         <Tile label="Published pieces" value={published} />
-        <Tile label="Newsletter open rate" value={pct(m.newsletter.avgOpenRate)} note="Average of sent issues" href="/admin/newsletters" />
-        <Tile label="Newsletter click rate" value={pct(m.newsletter.avgClickRate)} href="/admin/newsletters" />
-        <Tile label="Last issue sent" value={lastSend ? new Date(lastSend.sentAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "–"} note={lastSend?.title} />
+        <Tile label="Newsletter" value="Substack" note="Subscribers, opens and clicks" href="https://thinkinproducts.substack.com/publish/home" />
       </div>
       <div className="panels">
         <section className="panel">
@@ -88,10 +81,10 @@ export function Dashboard() {
                 const c = m.content[s.type as PieceType];
                 return (
                   <tr key={s.type}>
-                    <td><Link href={s.adminPath}>{s.type === "newsletter" ? "Newsletters" : s.plural}</Link></td>
+                    <td><Link href={s.adminPath}>{s.plural}</Link></td>
                     <td>{c.published}</td>
                     <td>{c.drafts}</td>
-                    <td>{s.type === "newsletter" ? "–" : `${c.featured} / ${MAX_FEATURED}`}</td>
+                    <td>{`${c.featured} / ${MAX_FEATURED}`}</td>
                     <td>{c.views30.toLocaleString("en-IN")}</td>
                   </tr>
                 );

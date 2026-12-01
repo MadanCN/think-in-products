@@ -14,12 +14,12 @@ async function sha256Hex(s: string) {
 export const GOOGLE_STATE_COOKIE = "tip_google";
 export const googleConfigured = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
-type State = { state: string; nonce: string; next: string; newsletter: boolean; exp: number };
+type State = { state: string; nonce: string; next: string; exp: number };
 
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(24)));
 
-export async function startGoogle(origin: string, next: string, newsletter: boolean) {
-  const s: State = { state: random(), nonce: random(), next, newsletter, exp: Date.now() + 10 * 60_000 };
+export async function startGoogle(origin: string, next: string) {
+  const s: State = { state: random(), nonce: random(), next, exp: Date.now() + 10 * 60_000 };
   const hashedNonce = await sha256Hex(s.nonce);
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.search = new URLSearchParams({

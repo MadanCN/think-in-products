@@ -30,7 +30,7 @@ export async function generateMetadata(props: PageProps<"/authors/[slug]">): Pro
 export default async function AuthorPage(props: PageProps<"/authors/[slug]">) {
   const a = await getAuthor((await props.params).slug);
   if (!a) notFound();
-  const pieces = (await getPublished()).filter((p) => p.author === a.slug && p.type !== "newsletter");
+  const pieces = (await getPublished()).filter((p) => p.author === a.slug);
   return (
     <>
       <JsonLd

@@ -13,8 +13,6 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/kalam": "^5.3.0",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@react-email/components": "^1.0.12",
-    "@react-email/render": "^2.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "markdown-it": "^15.0.3",

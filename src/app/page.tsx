@@ -4,7 +4,8 @@ import "@/components/home/home.css";
 import { Contents } from "@/components/home/Contents";
 import { PieceCard } from "@/components/PieceCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { SubscribeForm } from "@/components/SubscribeForm";
+import { SubstackCTA } from "@/components/SubstackCTA";
+import { SUBSTACK_URL } from "@/lib/substack";
 import { HomeWelcome } from "@/components/account/HomeWelcome";
 import { getPublished } from "@/lib/content";
 import { JsonLd, SITE_DESCRIPTION, siteJsonLd } from "@/lib/seo";
@@ -18,19 +19,18 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const WHAT_YOU_GET = [
-  { type: "article" as const, when: "Every week", title: "An article", text: "One product management idea. You make the call first, then see how a PM would think it through." },
-  { type: "breakdown" as const, when: "Every week", title: "A product breakdown", text: "A product, an app, a business model or a single screen taken apart. Every decision is marked up and answers one question: why?" },
-  { type: "newsletter" as const, when: "Every week", title: "The newsletter", text: "What's happening in product, what I'm working on, and one tip you can use at work." },
-  { type: "case_study" as const, when: "Every month", title: "A deep case study", text: "A deep dive into the product decisions that shaped a great product, explained in enough detail to really learn from." },
+const WHAT_YOU_GET: { type: "article" | "breakdown" | "newsletter" | "case_study"; when: string; title: string; text: string }[] = [
+  { type: "article", when: "Every week", title: "An article", text: "One product management idea. You make the call first, then see how a PM would think it through." },
+  { type: "breakdown", when: "Every week", title: "A product breakdown", text: "A product, an app, a business model or a single screen taken apart. Every decision is marked up and answers one question: why?" },
+  { type: "newsletter", when: "Every week", title: "The newsletter", text: "What's happening in product, what I'm working on, and one tip you can use at work." },
+  { type: "case_study", when: "Every month", title: "A deep case study", text: "A deep dive into the product decisions that shaped a great product, explained in enough detail to really learn from." },
 ];
 
 export default async function Home() {
   const all = await getPublished();
-  const featured = all.filter((p) => p.featured && p.type !== "newsletter");
-  const picks: Piece[] = [...featured, ...all.filter((p) => !p.featured && p.type !== "newsletter")].slice(0, 3);
+  const featured = all.filter((p) => p.featured);
+  const picks: Piece[] = [...featured, ...all.filter((p) => !p.featured)].slice(0, 3);
   const start = all.find((p) => p.slug === "what-is-product-management") ?? all.find((p) => p.type === "article");
-  const latestIssue = all.find((p) => p.type === "newsletter");
 
   return (
     <>
@@ -48,11 +48,11 @@ export default async function Home() {
           <p className="lead" style={{ margin: "28px auto 0", maxWidth: 620, lineHeight: 1.65 }}>
             Behind every meaningful product is a deep understanding of people, their problems, and what could be better.
           </p>
-          <div style={{ margin: "40px auto 0", maxWidth: 560 }}>
-            <SubscribeForm source="home-hero" />
+          <div style={{ margin: "40px auto 0", display: "flex", justifyContent: "center" }}>
+            <SubstackCTA cta="Get the weekly newsletter" note={false} />
           </div>
-          <p className="when-unsub" style={{ margin: "14px 0 0", fontSize: 15, color: "var(--ink-3)" }}>
-            One email a week. Or {start ? <Link href={pieceUrl(start)} style={{ fontWeight: 700 }}>try a free article first</Link> : "browse the articles"}.
+          <p style={{ margin: "14px 0 0", fontSize: 15, color: "var(--ink-3)" }}>
+            Free on Substack, one email a week. Or {start ? <Link href={pieceUrl(start)} style={{ fontWeight: 700 }}>try a free article first</Link> : "browse the articles"}.
           </p>
         </div>
       </section>
@@ -65,9 +65,9 @@ export default async function Home() {
         </div>
         <div className="get-grid">
           {WHAT_YOU_GET.map((g) => {
-            const s = SECTIONS[g.type];
-            return (
-              <Link key={g.type} href={s.path} className="get-card">
+            const s = g.type === "newsletter" ? { path: SUBSTACK_URL, color: "var(--blue)", plural: "" } : SECTIONS[g.type];
+            const inner = (
+              <>
                 <span className="get-when" style={{ background: s.color }}>{g.when}</span>
                 <span className="get-visual" aria-hidden="true">
                   {g.type === "article" ? (
@@ -89,12 +89,17 @@ export default async function Home() {
                 </span>
                 <h3>{g.title}</h3>
                 <p>{g.text}</p>
-                <span className="get-link">{g.type === "newsletter" ? "Read the latest issue" : `Browse ${s.plural.toLowerCase()}`}</span>
-              </Link>
+                <span className="get-link">{g.type === "newsletter" ? "Subscribe on Substack" : `Browse ${s.plural.toLowerCase()}`}</span>
+              </>
+            );
+            return g.type === "newsletter" ? (
+              <a key={g.type} href={s.path} target="_blank" rel="noopener" className="get-card">{inner}</a>
+            ) : (
+              <Link key={g.type} href={s.path} className="get-card">{inner}</Link>
             );
           })}
         </div>
-        <p className="muted" style={{ margin: "16px 0 0", fontSize: 15 }}>Only the newsletter comes by email. Everything else lives here on the site, and each issue links to the week&apos;s new pieces.</p>
+        <p className="muted" style={{ margin: "16px 0 0", fontSize: 15 }}>Only the newsletter comes by email, through Substack. Everything else lives here on the site, and each issue links to the week&apos;s new pieces.</p>
       </section>
 
       {/* Featured */}
@@ -110,23 +115,19 @@ export default async function Home() {
         </section>
       ) : null}
 
-      {/* Latest issue */}
-      {latestIssue ? (
-        <section style={{ background: "var(--graphite)", color: "var(--on-dark)" }} aria-labelledby="issue-h">
-          <div className="wrap issue-band">
-            <div style={{ flex: "1 1 460px", minWidth: 0 }}>
-              <p className="hand" style={{ margin: "0 0 8px", fontSize: 24, color: "var(--highlighter)" }}>the latest newsletter</p>
-              <h2 id="issue-h" className="display" style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.02 }}>{latestIssue.title}</h2>
-              <p style={{ margin: "16px 0 24px", fontSize: 19, color: "var(--on-dark-2)", maxWidth: 560 }}>{latestIssue.subtitle}</p>
-              <Link href={pieceUrl(latestIssue)} className="btn btn-yellow">Read this issue</Link>
-            </div>
-            <div className="when-unsub" style={{ flex: "1 1 360px", minWidth: 0, maxWidth: 480 }}>
-              <p style={{ margin: "0 0 12px", fontWeight: 700, color: "var(--sheet)" }}>Get the next one in your inbox</p>
-              <SubscribeForm source="home-issue" dark />
-            </div>
+      {/* Newsletter */}
+      <section style={{ background: "var(--graphite)", color: "var(--on-dark)" }} aria-labelledby="issue-h">
+        <div className="wrap issue-band">
+          <div style={{ flex: "1 1 460px", minWidth: 0 }}>
+            <p className="hand" style={{ margin: "0 0 8px", fontSize: 24, color: "var(--highlighter)" }}>the newsletter</p>
+            <h2 id="issue-h" className="display" style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.02 }}>One product decision a week, in your inbox</h2>
+            <p style={{ margin: "16px 0 0", fontSize: 19, color: "var(--on-dark-2)", maxWidth: 560 }}>What&apos;s happening in product, the week&apos;s new pieces, and one tip you can use at work. It lives on Substack.</p>
           </div>
-        </section>
-      ) : null}
+          <div style={{ flex: "1 1 360px", minWidth: 0, maxWidth: 480 }}>
+            <SubstackCTA dark />
+          </div>
+        </div>
+      </section>
 
       {/* Contents */}
       <section id="contents" className="wrap" style={{ paddingTop: 96, paddingBottom: 72 }} aria-labelledby="contents-h">

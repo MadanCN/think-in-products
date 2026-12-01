@@ -130,7 +130,7 @@ export async function savePiece(input: Piece): Promise<Piece> {
   const isNew = !p.id || p.id.startsWith("new");
 
   // Only published articles, case studies and breakdowns can be featured.
-  if (p.status !== "published" || p.type === "newsletter") p.featured = false;
+  if (p.status !== "published") p.featured = false;
   if (p.featured) {
     const others = (await listPieces({ type: p.type, status: "published", featured: true })).filter((x) => x.id !== p.id);
     if (others.length >= MAX_FEATURED) throw new FeatureLimitError(others);

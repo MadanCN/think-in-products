@@ -1,7 +1,5 @@
 import "server-only";
 import { listAuthors, listPieces, serviceClient } from "./repo";
-import { syncContact } from "./email/audience";
-import { sendWelcome } from "./email/welcome";
 import { createClient } from "./supabase/server";
 import { pieceUrl, type Piece, type PieceType } from "./types";
 
@@ -281,7 +279,7 @@ export async function saveProgress(userId: string, pieceId: string, progress: nu
 
 // Pieces you haven't read, ranked by how close they are to what you have.
 export async function recommendFor(history: ReadingItem[], count = 6): Promise<Piece[]> {
-  const all = (await listPieces({ status: "published" })).filter((p) => p.type !== "newsletter");
+  const all = await listPieces({ status: "published" });
   const read = new Set(history.map((h) => h.piece.id));
   const cats = new Map<string, number>();
   const types = new Map<PieceType, number>();
@@ -326,25 +324,4 @@ export async function answerCount(userId: string): Promise<number> {
   if (!db) return 0;
   const { count } = await db.from("answers").select("piece_id", { count: "exact", head: true }).eq("user_id", userId);
   return count ?? 0;
-}
-
-/* Newsletter opt-in at sign-in ----------------------------------------- */
-
-// Called after Google sign-in or an email confirmation when the "send me the newsletter"
-// box was ticked. The address is verified, so it goes straight to active. Anyone who
-// unsubscribed before stays unsubscribed: a pre-ticked box shouldn't overrule that.
-export async function optInAtSignIn(userId: string, email: string) {
-  const db = serviceClient();
-  if (!db || !email) return;
-  const addr = email.toLowerCase();
-  const { data: existing } = await db.from("subscribers").select("id, status").eq("email", addr).maybeSingle();
-  if (existing?.status === "active" || existing?.status === "unsubscribed") {
-    if (existing.status === "active") await db.from("subscribers").update({ user_id: userId }).eq("id", existing.id);
-    return;
-  }
-  const row = { status: "active", user_id: userId, confirmed_at: new Date().toISOString() };
-  if (existing) await db.from("subscribers").update(row).eq("id", existing.id);
-  else await db.from("subscribers").insert({ email: addr, source: "sign-in", ...row });
-  await syncContact(addr, true);
-  await sendWelcome(addr).catch(() => null);
 }

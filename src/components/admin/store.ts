@@ -62,13 +62,7 @@ export type Metrics = {
   content: Record<PieceType, { published: number; drafts: number; featured: number; views30: number }>;
   topPieces: { id: string; title: string; type: PieceType; views: number }[];
   pieceViews: Record<string, number>;
-  subscribers: { active: number; pending: number; unsubscribed: number; new30: number; byDay: number[] };
-  accounts: { total: number; plus: number; pro: number };
-  newsletter: {
-    sends: { id: string; pieceId: string; title: string; audience: string; status: string; sentAt: string; recipients: number; delivered: number; opened: number; clicked: number; bounced: number; openRate: number; clickRate: number }[];
-    avgOpenRate: number | null;
-    avgClickRate: number | null;
-  };
+  accounts: { total: number; plus: number; pro: number; new30: number; byDay: number[] };
 };
 
 export async function loadMetrics(): Promise<Metrics> {

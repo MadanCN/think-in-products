@@ -1,8 +1,8 @@
-// Content model. Every piece (article, case study, product breakdown, newsletter issue)
-// is a list of blocks. Blocks are plain data: the website, the email, the admin preview
-// and the MCP tools all work from the same data.
+// Content model. Every piece (article, case study, product breakdown) is a list of
+// blocks. Blocks are plain data: the website, the admin preview and the MCP tools all
+// work from the same data.
 
-export type PieceType = "article" | "case_study" | "breakdown" | "newsletter";
+export type PieceType = "article" | "case_study" | "breakdown";
 export type Access = "free" | "plus" | "pro";
 export type PieceStatus = "draft" | "published";
 export type Pen = "red" | "blue";
@@ -129,30 +129,18 @@ export const SECTIONS: Record<PieceType, Section> = {
     blurb: "A product, an app, a business model or a single screen taken apart, with every decision answering one question: why?",
     categories: ["Business models", "Growth loops", "Marketplaces", "UX", "Pricing"],
   },
-  newsletter: {
-    type: "newsletter",
-    label: "Newsletter",
-    plural: "Newsletter",
-    path: "/newsletter",
-    adminPath: "/admin/newsletters",
-    color: "var(--sheet)",
-    blurb: "Weekly. What's happening in product, and what I'm building and learning.",
-    categories: [],
-  },
 };
 
-export const SECTION_LIST: Section[] = [SECTIONS.article, SECTIONS.case_study, SECTIONS.breakdown, SECTIONS.newsletter];
+export const SECTION_LIST: Section[] = [SECTIONS.article, SECTIONS.case_study, SECTIONS.breakdown];
 export const PIECE_TYPE_LABEL: Record<PieceType, string> = {
   article: "Article",
   case_study: "Case study",
   breakdown: "Breakdown",
-  newsletter: "Newsletter",
 };
 export const PIECE_TYPE_COLOR: Record<PieceType, string> = {
   article: SECTIONS.article.color,
   case_study: SECTIONS.case_study.color,
   breakdown: SECTIONS.breakdown.color,
-  newsletter: SECTIONS.newsletter.color,
 };
 
 export function pieceUrl(p: Pick<Piece, "type" | "slug">): string {

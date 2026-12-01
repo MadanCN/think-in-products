@@ -17,16 +17,16 @@ Every piece teaches by making the reader decide first, then showing the thinking
 ## Formats
 ${SECTION_LIST.map((s) => `- **${s.label}** (type: "${s.type}"): ${s.blurb}${s.categories.length ? ` Categories: ${s.categories.join(", ")}.` : ""}`).join("\n")}
 
-Only newsletter issues are emailed. Articles, case studies and breakdowns live on the site and are linked from the newsletter.
+Articles, case studies and breakdowns live on the site. The newsletter is written separately on Substack and links to them.
 
 ## Structure that works
 1. **make_the_call** first: a realistic scenario and 3 options, exactly one marked correct, each with feedback.
 2. Short **text** sections with ## headings. 2–4 paragraphs each.
 3. A visual every 2–3 sections: chart, stats, timeline, cause_arrows, venn, cycle, image or marked_up_image.
-4. **tip** blocks (TiP = Think in Products tip): at least 2 per article/breakdown, 3–5 per case study, 1 per newsletter. Each is one practical action for work this week.
+4. **tip** blocks (TiP = Think in Products tip): at least 2 per article/breakdown, 3–5 per case study. Each is one practical action for work this week.
 5. Optional **margin_note** right after a block: a short handwritten aside.
 6. **callout** with the one-line takeaway near the end.
-7. **check_yourself** last (not in newsletters), with right/wrong messages and a link to a related piece.
+7. **check_yourself** last, with right/wrong messages and a link to a related piece.
 8. **sources** at the very end whenever the piece states facts, numbers or dates.
 
 Case studies should be long and complete: background, the problem, the decision, what happened, numbers, what went wrong, lessons. Breakdowns explain how a product or model works, part by part.

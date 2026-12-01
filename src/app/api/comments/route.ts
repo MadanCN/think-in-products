@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   if (looksLikeSpam(d.body)) return NextResponse.json({ error: "That looks like spam (lots of links?). Edit it and try again." }, { status: 400 });
 
   const piece = await getPiece(d.pieceId);
-  if (!piece || piece.status !== "published" || piece.type === "newsletter") return NextResponse.json({ error: "Comments are closed here." }, { status: 404 });
+  if (!piece || piece.status !== "published") return NextResponse.json({ error: "Comments are closed here." }, { status: 404 });
 
   // Replies stay one level deep: replying to a reply attaches to its thread.
   let parentId: string | null = null;

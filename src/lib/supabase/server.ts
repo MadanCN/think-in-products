@@ -23,7 +23,7 @@ export async function createClient() {
   });
 }
 
-// Service-role client for trusted server work (subscriber list, sending email).
+// Service-role client for trusted server work (reader data, comments, admin).
 // Never import this into client code.
 export function createAdminClient() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

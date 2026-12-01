@@ -15,7 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: abs("/"), lastModified: latest, changeFrequency: "weekly", priority: 1 },
     ...SECTION_LIST.map((s) => ({ url: abs(s.path), lastModified: latest, changeFrequency: "weekly" as const, priority: 0.8 })),
-    { url: abs("/subscribe"), changeFrequency: "monthly", priority: 0.6 },
     { url: abs("/about"), changeFrequency: "yearly", priority: 0.4 },
     { url: abs("/plans"), changeFrequency: "monthly", priority: 0.4 },
     { url: abs("/contact"), changeFrequency: "yearly", priority: 0.3 },
@@ -25,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: abs(pieceUrl(p)),
       lastModified: p.updated_at ?? p.published_at ?? undefined,
       changeFrequency: "monthly" as const,
-      priority: p.type === "newsletter" ? 0.5 : 0.9,
+      priority: 0.9,
       images: p.cover?.src ? [abs(p.cover.src)] : undefined,
     })),
   ];
