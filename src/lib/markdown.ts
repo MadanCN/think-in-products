@@ -22,6 +22,29 @@ md.inline.ruler.before("emphasis", "highlight", (state, silent) => {
   return true;
 });
 
+// Headings get an id (from their text) so the table of contents can link to them.
+export function headingId(text: string): string {
+  return (
+    "h-" +
+    text
+      .toLowerCase()
+      .replace(/[*_=`[\]()#]/g, "")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .slice(0, 60)
+  );
+}
+md.core.ruler.push("heading_ids", (state) => {
+  const t = state.tokens;
+  for (let i = 0; i < t.length; i++) {
+    if (t[i].type === "heading_open" && (t[i].tag === "h2" || t[i].tag === "h3")) {
+      const inline = t[i + 1];
+      if (inline?.type === "inline") t[i].attrSet("id", headingId(inline.content));
+    }
+  }
+});
+
 export function renderMarkdown(src: string): string {
   return md.render(src || "");
 }

@@ -2,7 +2,7 @@
    and margin notes in the right-hand margin on wide screens. */
 .piece { max-width: 1120px; margin: 0 auto; padding: 32px 2rem 72px; }
 @media (max-width: 600px) { .piece { padding: 20px 1.1rem 56px; } }
-.col { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+.col { width: 100%; max-width: 740px; margin-left: auto; margin-right: auto; }
 .wide { width: 100%; max-width: 1000px; margin-left: auto; margin-right: auto; }
 .piece-head { margin-bottom: 36px; }
 .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--ink-3); margin-bottom: 14px; }
@@ -22,6 +22,26 @@
 @media (min-width: 1280px) {
   .col.has-note .note-slot { position: absolute; top: 4px; left: calc(100% + 40px); width: 210px; margin: 0; }
 }
+
+/* Wide screens: table of contents in the left margin; text and wide blocks use the rest.
+   A container query, so the admin's narrow preview keeps the simple layout. */
+.piece-frame { container-type: inline-size; }
+.toc { display: none; }
+@container (min-width: 1180px) {
+  /* Same width as the header, so the contents line up under the logo. */
+  .piece.has-toc { max-width: 1240px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; align-items: start; }
+  .piece.has-toc .toc { display: block; position: sticky; top: 104px; max-height: calc(100vh - 140px); overflow: auto; padding-top: 6px; }
+  .piece.has-toc .col { max-width: 760px; margin-left: 0; }
+  .piece.has-toc .wide { max-width: none; margin-left: 0; }
+  .piece.has-toc .col.has-note .note-slot { position: static; width: auto; margin-top: 14px; }
+}
+.toc-title { margin: 0 0 12px; font-size: 13px; font-weight: 800; color: var(--ink-3); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--grid); }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 6px 0 6px 14px; margin-left: -2px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--ink-3); text-decoration: none; }
+.toc a:hover { color: var(--graphite); }
+.toc a[aria-current="location"] { color: var(--graphite); font-weight: 700; border-left-color: var(--red); }
+.prose h2, .prose h3 { scroll-margin-top: 96px; }
 
 .prose { font-size: 20px; line-height: 1.72; text-wrap: pretty; }
 .prose > :first-child { margin-top: 0; }

@@ -2,7 +2,8 @@
 
 import "./blocks.css";
 import Link from "next/link";
-import { renderMarkdown } from "@/lib/markdown";
+import { headingId, renderMarkdown } from "@/lib/markdown";
+import { Toc, type TocItem } from "./Toc";
 import { SECTIONS, authorUrl, type Author, type Block, type Piece } from "@/lib/types";
 import { CreditLine, Figure, Sources, Stats, Timeline, Tip } from "./Extras";
 import { MarkedUpImage } from "./MarkedUpImage";
@@ -66,13 +67,31 @@ function withNotes(blocks: Block[]) {
   return out;
 }
 
+// The piece's ## headings, for the table of contents.
+function tocItems(blocks: Block[]): TocItem[] {
+  const out: TocItem[] = [];
+  for (const b of blocks) {
+    if (b.type !== "text") continue;
+    for (const line of b.markdown.split("\n")) {
+      const m = /^##\s+(.+?)\s*#*$/.exec(line);
+      if (m) out.push({ id: headingId(m[1]), text: m[1].replace(/[*_=`]/g, "") });
+    }
+  }
+  return out;
+}
+
 // Renders a whole piece. Used by the public pages, the admin's live preview and full-page
 // preview, so what you see while writing is exactly what readers get.
 export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = true }: { piece: Piece; author?: Author | null; locked?: boolean; lockedPlan?: string; breadcrumbs?: boolean }) {
   const section = SECTIONS[piece.type];
+  const toc = locked ? [] : tocItems(piece.blocks);
+  const hasToc = toc.length >= 3;
   return (
     <AnswersProvider>
-      <article className="piece">
+      <div className="piece-frame">
+      <article className={`piece${hasToc ? " has-toc" : ""}`}>
+        {hasToc ? <Toc items={toc} /> : null}
+        <div className="piece-main">
         <header className="piece-head col">
           {breadcrumbs ? (
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -135,7 +154,9 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
             </div>
           ) : null}
         </div>
+        </div>
       </article>
+      </div>
     </AnswersProvider>
   );
 }
