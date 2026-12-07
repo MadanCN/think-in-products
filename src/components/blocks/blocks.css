@@ -175,3 +175,22 @@
 .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--graphite); }
 .byline a { font-weight: 700; color: var(--graphite); }
 .byline-role { display: block; font-size: 14px; color: var(--ink-3); }
+
+/* Columns: two or three side by side, stacked on narrow screens. */
+.cols { display: grid; gap: 28px; align-items: start; }
+.cols-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.cols-wide-left { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.cols-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.cols .prose { font-size: 18px; line-height: 1.65; }
+.cols-thirds .prose { font-size: 17px; }
+.cols .prose h2 { font-size: 28px; }
+.cols .prose h3 { font-size: 22px; }
+.col-fig { margin: 0 0 14px; }
+.col-fig img { border-radius: 10px; }
+.cols-cards .col-cell { background: var(--sheet); border: 2px solid var(--graphite); border-radius: 14px; padding: 20px 22px; }
+.cols-cards { align-items: stretch; }
+.col-label { margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: .02em; color: var(--red); }
+@media (max-width: 760px) {
+  .cols, .cols-thirds { grid-template-columns: 1fr; gap: 20px; }
+}

@@ -1,4 +1,13 @@
-import { DEFAULT_AUTHOR, type Block, type BlockType, type Option, type Piece, type PieceType } from "./types";
+import { DEFAULT_AUTHOR, type Block, type BlockType, type Column, type ColumnsLayout, type Option, type Piece, type PieceType } from "./types";
+
+export function newColumn(): Column {
+  return { id: uid("c"), label: "", markdown: "", image: null };
+}
+
+/** How many columns a layout shows. Extra columns are kept (so switching back restores them) but not shown. */
+export function columnCount(layout: ColumnsLayout): number {
+  return layout === "thirds" ? 3 : 2;
+}
 
 export function uid(prefix = "b"): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 9)}`;
@@ -18,6 +27,7 @@ export const BLOCK_MENU: { type: BlockType; label: string; hint: string; group: 
   { type: "text", label: "Text", hint: "Paragraphs, headings, lists, quotes and tables (Markdown)", group: "Write" },
   { type: "tip", label: "TiP", hint: "A Think in Products tip: one practical thing to do at work", group: "Write" },
   { type: "margin_note", label: "Margin note", hint: "A handwritten aside in red or blue pen", group: "Write" },
+  { type: "columns", label: "Columns", hint: "Two or three columns side by side, each with text and an optional image", group: "Write" },
   { type: "callout", label: "Callout", hint: "A highlighted box for the one idea to keep", group: "Write" },
   { type: "sources", label: "Sources", hint: "The list of sources the piece relies on", group: "Write" },
   { type: "make_the_call", label: "Make the call", hint: "A scenario and three options, answered before reading on", group: "Interact" },
@@ -76,6 +86,8 @@ export function newBlock(type: BlockType): Block {
       return { id, type, items: [{ value: "", label: "" }, { value: "", label: "" }], source: "", sourceUrl: "" };
     case "sources":
       return { id, type, items: [{ label: "", url: "" }] };
+    case "columns":
+      return { id, type, layout: "halves", style: "plain", columns: [newColumn(), newColumn()] };
   }
 }
 
@@ -123,6 +135,11 @@ function blockWords(b: Block): string {
       return b.caption;
     case "sources":
       return "";
+    case "columns":
+      return b.columns
+        .slice(0, columnCount(b.layout))
+        .map((c) => [c.label, c.markdown, c.image?.caption ?? ""].join(" "))
+        .join(" ");
   }
 }
 

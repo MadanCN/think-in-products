@@ -188,3 +188,13 @@ a.tile:hover { border-color: var(--graphite); }
 .author-list img, .avatar-blank { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
 .avatar-blank { display: grid; place-items: center; background: var(--highlighter); font-weight: 800; }
 .author-form { gap: 14px; }
+
+/* Columns block editor */
+.cols-edit { display: grid; gap: 14px; align-items: start; }
+.col-edit { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1.5px dashed var(--rule, #a9bba0); border-radius: 12px; background: var(--white, #fff); min-width: 0; }
+.col-edit .text-block { min-height: 120px; }
+.col-edit-thumb { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--graphite); }
+.layout-ico { display: inline-flex; gap: 2px; width: 26px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.layout-ico i { display: block; height: 100%; background: currentColor; border-radius: 2px; opacity: .7; }
+.cols-edit-wrap { container-type: inline-size; }
+@container (max-width: 520px) { .cols-edit { grid-template-columns: 1fr !important; } }

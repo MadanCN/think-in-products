@@ -25,9 +25,10 @@ Articles, case studies and breakdowns live on the site. The newsletter is writte
 3. A visual every 2–3 sections: chart, stats, timeline, cause_arrows, venn, cycle, image or marked_up_image.
 4. **tip** blocks (TiP = Think in Products tip): at least 2 per article/breakdown, 3–5 per case study. Each is one practical action for work this week.
 5. Optional **margin_note** right after a block: a short handwritten aside.
-6. **callout** with the one-line takeaway near the end.
-7. **check_yourself** last, with right/wrong messages and a link to a related piece.
-8. **sources** at the very end whenever the piece states facts, numbers or dates.
+6. Optional **columns** for side-by-side content: comparisons (Before / After, Option A / B) or a main point with a side note. 2 or 3 columns, each with short Markdown and an optional image. Use cards with labels for comparisons. Keep each column short; it stacks on phones.
+7. **callout** with the one-line takeaway near the end.
+8. **check_yourself** last, with right/wrong messages and a link to a related piece.
+9. **sources** at the very end whenever the piece states facts, numbers or dates.
 
 Case studies should be long and complete: background, the problem, the decision, what happened, numbers, what went wrong, lessons. Breakdowns explain how a product or model works, part by part.
 

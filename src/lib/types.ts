@@ -42,6 +42,11 @@ export type Stat = { value: string; label: string };
 export type StatsBlock = { id: string; type: "stats"; items: Stat[]; source: string; sourceUrl: string };
 export type SourceItem = { label: string; url: string };
 export type SourcesBlock = { id: string; type: "sources"; items: SourceItem[] };
+export type ColumnImage = { src: string; alt: string; caption: string };
+export type Column = { id: string; label: string; markdown: string; image: ColumnImage | null };
+/** halves: 2 equal. thirds: 3 equal. wide-left: 2/3 + 1/3. wide-right: 1/3 + 2/3. */
+export type ColumnsLayout = "halves" | "thirds" | "wide-left" | "wide-right";
+export type ColumnsBlock = { id: string; type: "columns"; layout: ColumnsLayout; style: "plain" | "cards"; columns: Column[] };
 
 export type Block =
   | TextBlock
@@ -58,7 +63,8 @@ export type Block =
   | TipBlock
   | TimelineBlock
   | StatsBlock
-  | SourcesBlock;
+  | SourcesBlock
+  | ColumnsBlock;
 
 export type BlockType = Block["type"];
 

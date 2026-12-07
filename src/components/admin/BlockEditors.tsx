@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { uid } from "@/lib/blocks";
-import type { Annotation, Block, CheckYourselfBlock, MakeTheCallBlock, Option, Pen } from "@/lib/types";
+import { columnCount, newColumn, uid } from "@/lib/blocks";
+import type { Annotation, Block, CheckYourselfBlock, Column, ColumnsBlock, ColumnsLayout, MakeTheCallBlock, Option, Pen } from "@/lib/types";
 import { uploadImage } from "./store";
 
 type Change<B> = (patch: Partial<B>) => void;
@@ -278,7 +278,7 @@ function ChartEditor({ block, onChange }: { block: Extract<Block, { type: "chart
 
 /* Text: a plain writing area with a few formatting buttons ----------------- */
 
-function TextEditor({ value, onChange, onSlash, autoFocus }: { value: string; onChange: (v: string) => void; onSlash: () => void; autoFocus?: boolean }) {
+function TextEditor({ value, onChange, onSlash, autoFocus, placeholder = "Start writing, or type / to add a block" }: { value: string; onChange: (v: string) => void; onSlash?: () => void; autoFocus?: boolean; placeholder?: string }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (autoFocus) ref.current?.focus();
@@ -309,9 +309,9 @@ function TextEditor({ value, onChange, onSlash, autoFocus }: { value: string; on
         inputRef={ref}
         className="text-block"
         value={value}
-        placeholder="Start writing, or type / to add a block"
+        placeholder={placeholder}
         onChange={(v) => {
-          if (v === "/" && value === "") onSlash();
+          if (v === "/" && value === "" && onSlash) onSlash();
           else onChange(v);
         }}
         onKeyDown={(e) => {
@@ -338,12 +338,91 @@ function TextEditor({ value, onChange, onSlash, autoFocus }: { value: string; on
   );
 }
 
+/* Columns ------------------------------------------------------------------- */
+
+const LAYOUTS: { value: ColumnsLayout; label: string; bars: number[] }[] = [
+  { value: "halves", label: "2 equal", bars: [1, 1] },
+  { value: "thirds", label: "3 equal", bars: [1, 1, 1] },
+  { value: "wide-left", label: "Wide + narrow", bars: [2, 1] },
+  { value: "wide-right", label: "Narrow + wide", bars: [1, 2] },
+];
+
+function ColumnsEditor({ block, onChange }: { block: ColumnsBlock; onChange: Change<ColumnsBlock> }) {
+  const count = columnCount(block.layout);
+  const shown = block.columns.slice(0, count);
+  const hidden = block.columns.slice(count).filter((c) => c.markdown.trim() || c.image?.src).length;
+  const setCol = (i: number, patch: Partial<Column>) => onChange({ columns: block.columns.map((c, j) => (j === i ? { ...c, ...patch } : c)) });
+  function setLayout(layout: ColumnsLayout) {
+    const cols = [...block.columns];
+    while (cols.length < columnCount(layout)) cols.push(newColumn());
+    onChange({ layout, columns: cols });
+  }
+  const swap = (i: number, j: number) => {
+    const cols = [...block.columns];
+    [cols[i], cols[j]] = [cols[j], cols[i]];
+    onChange({ columns: cols });
+  };
+  const tpl = LAYOUTS.find((l) => l.value === block.layout)?.bars ?? [1, 1];
+  return (
+    <div className="stack cols-edit-wrap">
+      <div className="row" style={{ flexWrap: "wrap", gap: 10 }}>
+        <span className="toggle" role="group" aria-label="Column layout">
+          {LAYOUTS.map((l) => (
+            <button key={l.value} type="button" aria-pressed={block.layout === l.value} onClick={() => setLayout(l.value)} title={l.label}>
+              <span className="layout-ico" aria-hidden="true">{l.bars.map((w, k) => <i key={k} style={{ flexGrow: w }} />)}</span>
+              {l.label}
+            </button>
+          ))}
+        </span>
+        <span className="toggle" role="group" aria-label="Column style">
+          <button type="button" aria-pressed={block.style === "plain"} onClick={() => onChange({ style: "plain" })}>Plain</button>
+          <button type="button" aria-pressed={block.style === "cards"} onClick={() => onChange({ style: "cards" })}>Cards</button>
+        </span>
+      </div>
+      {hidden ? <span className="small">Column 3 is hidden in this layout. Switch to 3 equal to show it again.</span> : null}
+      <div className="cols-edit" style={{ gridTemplateColumns: tpl.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
+        {shown.map((c, i) => (
+          <div key={c.id} className="col-edit">
+            <div className="row" style={{ justifyContent: "space-between" }}>
+              <span className="label" style={{ margin: 0 }}>Column {i + 1}</span>
+              <span className="row" style={{ gap: 2 }}>
+                <button type="button" className="icon-btn" aria-label={`Move column ${i + 1} left`} disabled={i === 0} onClick={() => swap(i, i - 1)}>←</button>
+                <button type="button" className="icon-btn" aria-label={`Move column ${i + 1} right`} disabled={i === count - 1} onClick={() => swap(i, i + 1)}>→</button>
+              </span>
+            </div>
+            {block.style === "cards" ? (
+              <input className="field" value={c.label} placeholder="Label, e.g. Before" aria-label={`Column ${i + 1} label`} onChange={(e) => setCol(i, { label: e.target.value })} />
+            ) : null}
+            {c.image ? (
+              <div className="stack" style={{ gap: 6 }}>
+                <ImagePicker src={c.image.src} onChange={(src) => setCol(i, { image: { ...c.image!, src } })} />
+                {c.image.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.image.src} alt="" className="col-edit-thumb" />
+                ) : null}
+                <input className="field" value={c.image.alt} placeholder="Describe the picture" aria-label={`Column ${i + 1} image alt text`} onChange={(e) => setCol(i, { image: { ...c.image!, alt: e.target.value } })} />
+                <input className="field" value={c.image.caption} placeholder="Caption (optional)" aria-label={`Column ${i + 1} image caption`} onChange={(e) => setCol(i, { image: { ...c.image!, caption: e.target.value } })} />
+                <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setCol(i, { image: null })}>Remove image</button>
+              </div>
+            ) : (
+              <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setCol(i, { image: { src: "", alt: "", caption: "" } })}>+ Add image</button>
+            )}
+            <TextEditor value={c.markdown} placeholder={`Write column ${i + 1}...`} onChange={(markdown) => setCol(i, { markdown })} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* The form for each block type --------------------------------------------- */
 
 export function BlockEditor({ block, onChange, local, onSlash, autoFocus }: { block: Block; onChange: (patch: Partial<Block>) => void; local: boolean; onSlash: () => void; autoFocus?: boolean }) {
   switch (block.type) {
     case "text":
       return <TextEditor value={block.markdown} onChange={(markdown) => onChange({ markdown })} onSlash={onSlash} autoFocus={autoFocus} />;
+    case "columns":
+      return <ColumnsEditor block={block} onChange={onChange as Change<ColumnsBlock>} />;
     case "margin_note":
       return (
         <div className="stack">

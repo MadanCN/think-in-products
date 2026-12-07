@@ -6,6 +6,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { SECTIONS, authorUrl, type Author, type Block, type Piece } from "@/lib/types";
 import { CreditLine, Figure, Sources, Stats, Timeline, Tip } from "./Extras";
 import { MarkedUpImage } from "./MarkedUpImage";
+import { Columns } from "./Columns";
 import { AnswersProvider, CheckYourself, MakeTheCall } from "./Quiz";
 import { CauseArrows, Chart, Cycle, Venn } from "./Visuals";
 
@@ -41,11 +42,13 @@ export function BlockView({ block }: { block: Block }) {
       return <Stats block={block} />;
     case "sources":
       return <Sources block={block} />;
+    case "columns":
+      return <Columns block={block} />;
   }
 }
 
 // Blocks that may run wider than the reading column.
-const WIDE = new Set(["marked_up_image", "cause_arrows", "stats", "image"]);
+const WIDE = new Set(["marked_up_image", "cause_arrows", "stats", "image", "columns"]);
 
 function formatDate(iso: string | null) {
   if (!iso) return "Draft";

@@ -42,6 +42,23 @@ export const blockSchema = z.discriminatedUnion("type", [
   z.object({ id, type: z.literal("venn"), title: z.string(), circles: z.array(z.object({ label: z.string(), detail: z.string() })).min(2).max(3), overlap: z.string() }),
   z.object({ id, type: z.literal("cycle"), title: z.string(), steps: z.array(z.string().max(22)).min(3).max(6) }),
   z.object({ id, type: z.literal("sources"), items: z.array(z.object({ label: z.string(), url: z.string() })).min(1) }),
+  z.object({
+    id,
+    type: z.literal("columns"),
+    layout: z.enum(["halves", "thirds", "wide-left", "wide-right"]).describe("halves = 2 equal, thirds = 3 equal, wide-left = 2/3 + 1/3, wide-right = 1/3 + 2/3"),
+    style: z.enum(["plain", "cards"]).default("plain").describe("cards puts each column on a card with its label"),
+    columns: z
+      .array(
+        z.object({
+          id: z.string(),
+          label: z.string().default("").describe("Shown on cards only, e.g. Before / After"),
+          markdown: z.string(),
+          image: z.object({ src: z.string(), alt: z.string(), caption: z.string().default("") }).nullable().default(null),
+        }),
+      )
+      .min(2)
+      .max(3),
+  }),
 ]);
 
 export const pieceType = z.enum(["article", "case_study", "breakdown"]);
