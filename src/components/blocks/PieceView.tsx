@@ -93,7 +93,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
   return (
     <AnswersProvider>
       <div className="piece-frame">
-      <article className={`piece${hasToc ? " has-toc" : ""}`}>
+      <article className={`piece${hasToc ? " has-toc" : ""}${piece.blocks.some((b) => b.type === "margin_note") ? " has-notes" : ""}`}>
         {hasToc ? <Toc items={toc} /> : null}
         <div className="piece-main">
         {top}
@@ -138,7 +138,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
         ) : null}
         <div className="piece-body">
           {withNotes(piece.blocks).map(({ block, note }) => (
-            <div key={block.id} id={block.id} className={`block ${WIDE.has(block.type) ? "wide" : "col"}${note ? " has-note" : ""}`}>
+            <div key={block.id} id={block.id} className={`block ${WIDE.has(block.type) && !("area" in block && block.area === "text") ? "wide" : "col"}${note ? " has-note" : ""}`}>
               <BlockView block={block} />
               {note ? (
                 <aside id={note.id} className="note-slot">

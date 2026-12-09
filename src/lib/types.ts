@@ -13,10 +13,14 @@ export type Credit = { credit: string; creditUrl: string };
 export type TextBlock = { id: string; type: "text"; markdown: string };
 /** Width of a picture as a share of the widest space the page gives it (20–100). Unset means 100. */
 export type ImageWidth = number;
-export type ImageBlock = { id: string; type: "image"; src: string; alt: string; caption: string; width?: ImageWidth } & Credit;
+/** Where a picture sits: the wide area (default, runs past the text) or the text column. */
+export type ImageArea = "wide" | "text";
+export type ImageAlign = "left" | "center" | "right";
+export type ImagePlacement = { width?: ImageWidth; area?: ImageArea; align?: ImageAlign };
+export type ImageBlock = { id: string; type: "image"; src: string; alt: string; caption: string } & ImagePlacement & Credit;
 export type GalleryImage = { id: string; src: string; alt: string; caption: string } & Credit;
 /** Several pictures shown as a mosaic; clicking opens a full-screen viewer with previous/next. */
-export type GalleryBlock = { id: string; type: "gallery"; images: GalleryImage[]; caption: string; width?: ImageWidth } & Credit;
+export type GalleryBlock = { id: string; type: "gallery"; images: GalleryImage[]; caption: string } & ImagePlacement & Credit;
 export type MakeTheCallBlock = { id: string; type: "make_the_call"; scenario: string; question: string; options: Option[] };
 export type CheckYourselfBlock = {
   id: string;

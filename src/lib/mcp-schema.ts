@@ -25,13 +25,15 @@ export const blockSchema = z.discriminatedUnion("type", [
     wrongLinkLabel: z.string(),
     wrongLinkHref: z.string(),
   }),
-  z.object({ id, type: z.literal("image"), src: z.string().describe("Full https URL, or a site path like /images/x.png."), alt: z.string(), caption: z.string(), width: z.number().min(20).max(100).optional().describe("Width as % of the widest space; omit for full width."), ...credit }),
+  z.object({ id, type: z.literal("image"), src: z.string().describe("Full https URL, or a site path like /images/x.png."), alt: z.string(), caption: z.string(), width: z.number().min(20).max(100).optional().describe("Width as % of the space; omit for full width."), area: z.enum(["wide", "text"]).optional().describe("wide (default) runs past the text column; text keeps it within the text column."), align: z.enum(["left", "center", "right"]).optional(), ...credit }),
   z.object({
     id,
     type: z.literal("gallery"),
     images: z.array(z.object({ id, src: z.string(), alt: z.string(), caption: z.string(), ...credit })).min(1).describe("Shown as a mosaic; readers click to flip through all of them."),
     caption: z.string(),
     width: z.number().min(20).max(100).optional(),
+    area: z.enum(["wide", "text"]).optional(),
+    align: z.enum(["left", "center", "right"]).optional(),
     ...credit,
   }),
   z.object({

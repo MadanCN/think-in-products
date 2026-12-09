@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { columnCount, newColumn, uid } from "@/lib/blocks";
-import type { Annotation, Block, CheckYourselfBlock, Column, ColumnImage, ColumnsBlock, ColumnsLayout, ImageShape, GalleryBlock, GalleryImage, MakeTheCallBlock, Option, Pen } from "@/lib/types";
+import type { Annotation, Block, CheckYourselfBlock, Column, ColumnImage, ColumnsBlock, ColumnsLayout, ImagePlacement, ImageShape, GalleryBlock, GalleryImage, MakeTheCallBlock, Option, Pen } from "@/lib/types";
 import { uploadImage } from "./store";
 
 type Change<B> = (patch: Partial<B>) => void;
@@ -144,6 +144,38 @@ export function SizeControl({ width, onChange }: { width?: number; onChange: (wi
   );
 }
 
+/* Where a picture sits: its area, its size, and (when smaller) its alignment. */
+export function PlacementControl({ value, onChange }: { value: ImagePlacement; onChange: (p: ImagePlacement) => void }) {
+  const area = value.area ?? "wide";
+  const align = value.align ?? "center";
+  const small = (value.width ?? 100) < 100;
+  return (
+    <div className="stack" style={{ gap: 8 }}>
+      <div className="size-control">
+        <span className="label" style={{ margin: 0 }}>Area</span>
+        <span className="toggle" role="group" aria-label="Picture area">
+          <button type="button" aria-pressed={area === "wide"} onClick={() => onChange({ ...value, area: undefined })}>Wide</button>
+          <button type="button" aria-pressed={area === "text"} onClick={() => onChange({ ...value, area: "text" })}>Text column</button>
+        </span>
+        {small ? (
+          <>
+            <span className="label" style={{ margin: "0 0 0 8px" }}>Align</span>
+            <span className="toggle" role="group" aria-label="Picture alignment">
+              {(["left", "center", "right"] as const).map((a) => (
+                <button key={a} type="button" aria-pressed={align === a} onClick={() => onChange({ ...value, align: a === "center" ? undefined : a })}>{a === "center" ? "Centre" : a[0].toUpperCase() + a.slice(1)}</button>
+              ))}
+            </span>
+          </>
+        ) : null}
+      </div>
+      <SizeControl width={value.width} onChange={(width) => onChange({ ...value, width })} />
+      <span className="small" style={{ marginTop: -4 }}>
+        {area === "wide" ? "Wide runs past the right edge of the text. Text column lines it up with the paragraphs." : "Lined up with the paragraphs."}
+      </span>
+    </div>
+  );
+}
+
 /* Gallery: several pictures, uploaded together, in the order readers flip through them. */
 function GalleryEditor({ block, onChange }: { block: GalleryBlock; onChange: Change<GalleryBlock> }) {
   const [busy, setBusy] = useState(0);
@@ -231,7 +263,7 @@ function GalleryEditor({ block, onChange }: { block: GalleryBlock; onChange: Cha
       ) : null}
       <input className="field" value={block.caption} placeholder="Caption under the whole gallery (optional)" aria-label="Gallery caption" onChange={(e) => onChange({ caption: e.target.value })} />
       <CreditFields credit={block.credit} creditUrl={block.creditUrl} onChange={onChange} />
-      <SizeControl width={block.width} onChange={(width) => onChange({ width })} />
+      <PlacementControl value={block} onChange={(p) => onChange({ width: p.width, area: p.area, align: p.align })} />
     </div>
   );
 }
@@ -625,7 +657,7 @@ export function BlockEditor({ block, onChange, local, onSlash, autoFocus }: { bl
           <input className="field" value={block.alt} placeholder="Describe the picture (for screen readers)" aria-label="Alt text" onChange={(e) => onChange({ alt: e.target.value })} />
           <input className="field" value={block.caption} placeholder="Caption (optional)" aria-label="Caption" onChange={(e) => onChange({ caption: e.target.value })} />
           <CreditFields credit={block.credit} creditUrl={block.creditUrl} onChange={onChange} />
-          <SizeControl width={block.width} onChange={(width) => onChange({ width })} />
+          <PlacementControl value={block} onChange={(p) => onChange({ width: p.width, area: p.area, align: p.align })} />
         </div>
       );
     case "gallery":

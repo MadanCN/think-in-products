@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { imgProps } from "@/lib/img";
+import { placementStyle } from "@/lib/placement";
 import type { GalleryBlock } from "@/lib/types";
 import { CreditLine } from "./Extras";
 
 // How many pictures the mosaic shows before the rest go behind "+N".
 const SHOWN = 3;
 
-export const widthStyle = (width?: number) =>
-  width && width < 100 ? { maxWidth: `${Math.max(20, width)}%`, marginLeft: "auto", marginRight: "auto" } : undefined;
 
 export function Gallery({ block }: { block: GalleryBlock }) {
   const images = block.images.filter((i) => i.src);
@@ -20,7 +19,7 @@ export function Gallery({ block }: { block: GalleryBlock }) {
   const layout = shown.length === 1 ? "one" : shown.length === 2 ? "two" : "three";
 
   return (
-    <figure className="gallery" style={widthStyle(block.width)}>
+    <figure className="gallery" style={placementStyle(block)}>
       <div className={`gallery-grid g-${layout}`}>
         {shown.map((img, i) => (
           <button

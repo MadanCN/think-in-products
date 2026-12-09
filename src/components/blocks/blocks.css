@@ -35,6 +35,13 @@
   .piece.has-toc .wide { max-width: none; margin-left: 0; }
   .piece.has-toc .col.has-note .note-slot { position: static; width: auto; margin-top: 14px; }
 }
+/* With the contents list, pieces with margin notes give up a little text width so the
+   notes keep their place in the right-hand margin. */
+@container (min-width: 1180px) {
+  .piece.has-toc.has-notes .col { max-width: min(700px, calc(100% - 210px)); }
+  .piece.has-toc.has-notes .col.has-note .note-slot { position: absolute; top: 4px; left: calc(100% + 26px); width: 180px; margin: 0; }
+  .piece.has-toc.has-notes .note-slot .margin-note { font-size: 20px; }
+}
 .toc-title { margin: 0 0 12px; font-size: 13px; font-weight: 800; color: var(--ink-3); }
 .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--grid); }
 .toc li { margin: 0; }

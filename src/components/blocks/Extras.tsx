@@ -1,6 +1,7 @@
 "use client";
 
 import { imgProps } from "@/lib/img";
+import { placementStyle } from "@/lib/placement";
 import { motion, useReducedMotion } from "motion/react";
 import { renderInline } from "@/lib/markdown";
 import type { Credit, ImageBlock, SourcesBlock, StatsBlock, TimelineBlock, TipBlock } from "@/lib/types";
@@ -18,7 +19,7 @@ export function CreditLine({ credit, creditUrl }: Partial<Credit>) {
 export function Figure({ block }: { block: ImageBlock }) {
   if (!block.src) return null;
   return (
-    <figure className="figure" style={block.width && block.width < 100 ? { maxWidth: `${Math.max(20, block.width)}%`, marginLeft: "auto", marginRight: "auto" } : undefined}>
+    <figure className="figure" style={placementStyle(block)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img {...imgProps(block.src)} alt={block.alt} loading="lazy" decoding="async" />
       {block.caption || block.credit ? (
