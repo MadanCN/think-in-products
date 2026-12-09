@@ -2,30 +2,34 @@ import Link from "next/link";
 import { PieceCard } from "@/components/PieceCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { SubstackCTA } from "@/components/SubstackCTA";
-import { getPublished } from "@/lib/content";
+import { SORTS, getAllSeries, getPublished, isSort, seriesUrl, sortPieces, type SortKey } from "@/lib/content";
 import { JsonLd, abs } from "@/lib/seo";
 import { SECTIONS, pieceUrl, type PieceType } from "@/lib/types";
 
 // The index page for articles, case studies and product breakdowns:
-// search, featured pieces, then everything grouped by category.
-export async function SectionIndex({ type, q, category }: { type: PieceType; q?: string; category?: string }) {
+// search, sort, featured pieces, series, then everything grouped by category.
+export async function SectionIndex({ type, q, category, sort: rawSort }: { type: PieceType; q?: string; category?: string; sort?: string }) {
   const s = SECTIONS[type];
+  const sort: SortKey = isSort(rawSort) ? rawSort : "latest";
   const all = await getPublished(type);
+  const series = (await getAllSeries()).filter((x) => x.parts.some((p) => p.type === type));
   const query = (q ?? "").trim().toLowerCase();
-  const filtering = Boolean(query || category);
-  const results = all.filter(
+  const filtering = Boolean(query || category || sort !== "latest");
+  const matched = all.filter(
     (p) =>
       (!category || p.category === category) &&
-      (!query || query.split(/\s+/).every((w) => `${p.title} ${p.subtitle} ${p.category} ${p.tags.join(" ")}`.toLowerCase().includes(w))),
+      (!query || query.split(/\s+/).every((w) => `${p.title} ${p.subtitle} ${p.category} ${p.series} ${p.tags.join(" ")}`.toLowerCase().includes(w))),
   );
+  const results = await sortPieces(matched, sort);
   const featured = all.filter((p) => p.featured);
   const cats = [...s.categories, ...all.map((p) => p.category).filter((c) => c && !s.categories.includes(c))].filter(
     (c, i, arr) => arr.indexOf(c) === i && all.some((p) => p.category === c),
   );
-  const link = (c?: string) => {
+  const link = (c?: string, o: SortKey = sort) => {
     const params = new URLSearchParams();
     if (q) params.set("q", q);
     if (c) params.set("category", c);
+    if (o !== "latest") params.set("sort", o);
     const qs = params.toString();
     return `${s.path}${qs ? `?${qs}` : ""}`;
   };
@@ -55,28 +59,40 @@ export async function SectionIndex({ type, q, category }: { type: PieceType; q?:
             <div style={{ display: "flex", gap: 8 }}>
               <input id="section-q" name="q" type="search" className="input" placeholder="e.g. pricing, Netflix, metrics" defaultValue={q} style={{ minHeight: 50 }} />
               {category ? <input type="hidden" name="category" value={category} /> : null}
+              {sort !== "latest" ? <input type="hidden" name="sort" value={sort} /> : null}
               <button className="btn btn-dark" type="submit" style={{ minHeight: 50 }}>Search</button>
             </div>
           </form>
         </section>
 
-        {cats.length ? (
-          <nav className="wrap chips" aria-label="Categories">
-            <Link href={link()} className={`chip${!category ? " on" : ""}`} aria-current={!category ? "page" : undefined}>All</Link>
-            {cats.map((c) => (
-              <Link key={c} href={link(c)} className={`chip${category === c ? " on" : ""}`} aria-current={category === c ? "page" : undefined}>
-                {c} <span className="chip-n">{all.filter((p) => p.category === c).length}</span>
+        <div className="wrap index-filters">
+          {cats.length ? (
+            <nav className="chips" aria-label="Categories">
+              <Link href={link()} className={`chip${!category ? " on" : ""}`} aria-current={!category ? "page" : undefined}>All</Link>
+              {cats.map((c) => (
+                <Link key={c} href={link(c)} className={`chip${category === c ? " on" : ""}`} aria-current={category === c ? "page" : undefined}>
+                  {c} <span className="chip-n">{all.filter((p) => p.category === c).length}</span>
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+          <nav className="sort-bar" aria-label="Sort">
+            <span className="label" style={{ margin: 0 }}>Sort by</span>
+            {(Object.keys(SORTS) as SortKey[]).map((o) => (
+              <Link key={o} href={link(category, o)} className={`sort-opt${sort === o ? " on" : ""}`} aria-current={sort === o ? "true" : undefined} rel="nofollow">
+                {SORTS[o]}
               </Link>
             ))}
           </nav>
-        ) : null}
+        </div>
 
         {filtering ? (
           <section className="wrap" style={{ paddingTop: 24, paddingBottom: 80 }} aria-live="polite">
             <p className="muted" style={{ margin: "0 0 8px" }}>
               {results.length} {results.length === 1 ? "result" : "results"}
               {query ? <> for &ldquo;{q}&rdquo;</> : null}
-              {category ? <> in {category}</> : null}. <Link href={s.path}>Clear</Link>
+              {category ? <> in {category}</> : null}
+              {sort !== "latest" ? <>, {SORTS[sort].toLowerCase()}</> : null}. <Link href={s.path}>Clear</Link>
             </p>
             <div style={{ borderTop: "2px solid var(--graphite)" }}>
               {results.map((p) => <PieceCard key={p.id} piece={p} size="row" />)}
@@ -90,6 +106,21 @@ export async function SectionIndex({ type, q, category }: { type: PieceType; q?:
                 <h2 id="featured-h" className="h2" style={{ fontSize: 36, marginBottom: 20 }}>Featured</h2>
                 <div className={featured.length >= 3 ? "featured-grid" : "grid-3"}>
                   {featured.map((p, i) => <PieceCard key={p.id} piece={p} size={i === 0 && featured.length >= 3 ? "large" : "normal"} />)}
+                </div>
+              </section>
+            ) : null}
+
+            {series.length ? (
+              <section className="wrap" style={{ paddingBottom: 64 }} aria-labelledby="series-h">
+                <h2 id="series-h" className="h2" style={{ fontSize: 30, marginBottom: 16 }}>Series</h2>
+                <div className="series-grid">
+                  {series.map((x) => (
+                    <Link key={x.slug} href={seriesUrl(x.name)} className="series-card">
+                      <span className="series-card-n">{x.parts.length} {x.parts.length === 1 ? "part" : "parts"}</span>
+                      <span className="series-card-name">{x.name}</span>
+                      <span className="series-card-first">Starts with: {x.parts[0].title}</span>
+                    </Link>
+                  ))}
                 </div>
               </section>
             ) : null}

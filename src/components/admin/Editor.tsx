@@ -9,7 +9,7 @@ import { BLOCK_MENU, autoDescription, newBlock, readingMinutes, slugify } from "
 import { SECTIONS, pieceUrl, type Access, type Author, type Block, type BlockType, type Piece } from "@/lib/types";
 import { AutoText, BlockEditor, CreditFields, ImagePicker } from "./BlockEditors";
 import { ConfirmDialog, FeatureLimitDialog } from "./Dialogs";
-import { FeatureLimit, draftKey, savePiece } from "./store";
+import { FeatureLimit, draftKey, listPieces, savePiece } from "./store";
 
 const LABEL: Record<BlockType, string> = Object.fromEntries(BLOCK_MENU.map((m) => [m.type, m.label])) as Record<BlockType, string>;
 
@@ -89,9 +89,23 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
   const [limit, setLimit] = useState<Piece[] | null>(null);
   const [toast, setToast] = useState("");
   const [authors, setAuthors] = useState<Author[]>([]);
+  // Other pieces, to suggest series names and show which parts already exist.
+  const [others, setOthers] = useState<Piece[]>([]);
   useEffect(() => {
     fetch("/api/admin/authors", { cache: "no-store" }).then((r) => r.json()).then((d) => setAuthors(d.authors ?? [])).catch(() => null);
+    listPieces().then(setOthers).catch(() => null);
   }, []);
+  const seriesNames = useMemo(() => [...new Set(others.map((p) => p.series).filter(Boolean))].sort(), [others]);
+  const seriesMates = useMemo(
+    () =>
+      piece.series
+        ? others
+            .filter((p) => p.id !== piece.id && p.series.trim().toLowerCase() === piece.series.trim().toLowerCase())
+            .sort((a, b) => (a.series_part ?? 999) - (b.series_part ?? 999))
+        : [],
+    [others, piece.series, piece.id],
+  );
+  const nextPart = seriesMates.reduce((n, p) => Math.max(n, p.series_part ?? 0), 0) + 1;
   const section = SECTIONS[piece.type];
   const minutes = useMemo(() => readingMinutes(piece.blocks, piece.subtitle), [piece.blocks, piece.subtitle]);
   useEffect(() => {
@@ -299,6 +313,32 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
                   <input className="field" value={piece.slug} onChange={(e) => { setSlugTouched(true); update({ slug: slugify(e.target.value) }); }} />
                 </label>
               </div>
+              <div className="series-fields">
+                <label style={{ flex: "1 1 260px" }}><span className="label">Series (optional)</span>
+                  <input
+                    className="field"
+                    list="series-names"
+                    value={piece.series}
+                    placeholder="e.g. Pricing 101"
+                    onChange={(e) => {
+                      const series = e.target.value;
+                      update(series && !piece.series_part ? { series, series_part: nextPart } : { series, series_part: series ? piece.series_part : null });
+                    }}
+                  />
+                  <datalist id="series-names">{seriesNames.map((n) => <option key={n} value={n} />)}</datalist>
+                </label>
+                <label style={{ flex: "0 0 120px" }}><span className="label">Part number</span>
+                  <input className="field" type="number" min={1} disabled={!piece.series} value={piece.series_part ?? ""} onChange={(e) => update({ series_part: e.target.value ? Math.max(1, Number(e.target.value)) : null })} />
+                </label>
+              </div>
+              {piece.series ? (
+                <p className="small" style={{ margin: "-6px 0 0" }}>
+                  {seriesMates.length
+                    ? <>Other parts: {seriesMates.map((p) => `${p.series_part ?? "?"}. ${p.title}${p.status === "published" ? "" : " (draft)"}`).join(" · ")}. Readers only see published parts, in part-number order; each one links to the next at the end.</>
+                    : <>This is the first part of a new series. Give the next piece the same series name to link them.</>}
+                  {seriesMates.some((p) => p.series_part === piece.series_part) ? <span style={{ color: "var(--red)" }}> Another piece already uses part {piece.series_part}.</span> : null}
+                </p>
+              ) : null}
               <label style={{ display: "block" }}><span className="label">Tags (comma separated, used by search)</span>
                 <input className="field" value={piece.tags.join(", ")} placeholder="e.g. strategy, pricing, netflix" onChange={(e) => update({ tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean) })} />
               </label>

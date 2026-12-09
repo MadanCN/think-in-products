@@ -8,7 +8,8 @@ import { ViewBeacon } from "@/components/ViewBeacon";
 import { Comments } from "@/components/account/Comments";
 import { ReadTracker } from "@/components/account/ReadTracker";
 import Link from "next/link";
-import { PREVIEW_BLOCKS, canRead, getPublishedPiece, getRelated } from "@/lib/content";
+import { PREVIEW_BLOCKS, canRead, getPublishedPiece, getRelated, getSeriesFor } from "@/lib/content";
+import { SeriesBar, SeriesNext } from "@/components/SeriesNav";
 import { getAuthor } from "@/lib/repo";
 import { JsonLd, pieceJsonLd, pieceMetadata } from "@/lib/seo";
 import { getViewer } from "@/lib/supabase/server";
@@ -26,7 +27,9 @@ export async function PiecePage({ type, slug }: { type: PieceType; slug: string 
   const viewer = await getViewer();
   const allowed = piece.access === "free" || viewer?.isAdmin || canRead(piece.access, viewer?.plan ?? "free");
   const shown = allowed ? piece : { ...piece, blocks: piece.blocks.slice(0, PREVIEW_BLOCKS) };
-  const related = await getRelated(piece);
+  const series = await getSeriesFor(piece);
+  const inSeries = new Set(series?.parts.map((p) => p.id) ?? []);
+  const related = (await getRelated(piece, 6)).filter((p) => !inSeries.has(p.id)).slice(0, 3);
   const author = await getAuthor(piece.author);
 
   return (
@@ -36,7 +39,7 @@ export async function PiecePage({ type, slug }: { type: PieceType; slug: string 
       {allowed ? <ReadTracker pieceId={piece.id} /> : null}
       <SiteHeader active={type} />
       <main id="main">
-        <PieceView piece={shown} author={author} locked={!allowed} lockedPlan={piece.access} />
+        <PieceView piece={shown} author={author} locked={!allowed} lockedPlan={piece.access} top={series ? <SeriesBar series={series} piece={piece} /> : null} bottom={series ? <SeriesNext series={series} piece={piece} /> : null} />
         <section className="wrap" style={{ paddingBottom: 56 }}>
           <div className="col taped" style={{ padding: "clamp(24px, 4vw, 40px)" }}>
             <h2 style={{ margin: "0 0 8px", fontSize: 30, fontWeight: 800, fontStretch: "78%" }}>

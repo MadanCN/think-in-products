@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
-import { getPublishedBySlug, listPieces } from "./repo";
+import { slugify } from "./blocks";
+import { getPublishedBySlug, listPieces, viewTotals } from "./repo";
 import type { Access, Piece, PieceType } from "./types";
 
 // Public, published-only reads used by the website.
@@ -25,3 +26,58 @@ export function canRead(pieceAccess: Access, plan: Access): boolean {
 
 // How many blocks a reader without the right plan sees before the upgrade card.
 export const PREVIEW_BLOCKS = 4;
+
+/* Sorting --------------------------------------------------------------- */
+
+export const SORTS = {
+  latest: "Latest",
+  popular: "Most popular",
+  trending: "Trending this month",
+  quick: "Quickest reads",
+  oldest: "Oldest first",
+} as const;
+export type SortKey = keyof typeof SORTS;
+export const isSort = (s: unknown): s is SortKey => typeof s === "string" && s in SORTS;
+
+export const getViewTotals = cache(viewTotals);
+
+export async function sortPieces(list: Piece[], sort: SortKey): Promise<Piece[]> {
+  const time = (p: Piece) => (p.published_at ? Date.parse(p.published_at) : 0);
+  const out = [...list];
+  if (sort === "latest") return out.sort((a, b) => time(b) - time(a));
+  if (sort === "oldest") return out.sort((a, b) => time(a) - time(b));
+  if (sort === "quick") return out.sort((a, b) => a.reading_minutes - b.reading_minutes || time(b) - time(a));
+  const v = await getViewTotals();
+  const key = sort === "popular" ? "views" : "views_30d";
+  return out.sort((a, b) => (v[b.id]?.[key] ?? 0) - (v[a.id]?.[key] ?? 0) || time(b) - time(a));
+}
+
+/* Series ----------------------------------------------------------------- */
+
+export type Series = { name: string; slug: string; parts: Piece[] };
+
+export const seriesSlug = (name: string) => slugify(name);
+export const seriesUrl = (name: string) => `/series/${seriesSlug(name)}`;
+
+const byPart = (a: Piece, b: Piece) =>
+  (a.series_part ?? 999) - (b.series_part ?? 999) || (a.published_at ?? "").localeCompare(b.published_at ?? "");
+
+export const getAllSeries = cache(async (): Promise<Series[]> => {
+  const map = new Map<string, Series>();
+  for (const p of await getPublished()) {
+    if (!p.series) continue;
+    const slug = seriesSlug(p.series);
+    const s = map.get(slug) ?? { name: p.series, slug, parts: [] };
+    s.parts.push(p);
+    map.set(slug, s);
+  }
+  return [...map.values()].map((s) => ({ ...s, parts: s.parts.sort(byPart) }));
+});
+
+export async function getSeriesBySlug(slug: string): Promise<Series | null> {
+  return (await getAllSeries()).find((s) => s.slug === slug) ?? null;
+}
+
+export async function getSeriesFor(piece: Piece): Promise<Series | null> {
+  return piece.series ? getSeriesBySlug(seriesSlug(piece.series)) : null;
+}

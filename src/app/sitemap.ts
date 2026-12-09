@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPublished } from "@/lib/content";
+import { getAllSeries, getPublished, seriesUrl } from "@/lib/content";
 import { abs } from "@/lib/seo";
 import { SECTION_LIST, pieceUrl } from "@/lib/types";
 
@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/write-for-us"), changeFrequency: "yearly", priority: 0.4 },
     { url: abs("/privacy"), changeFrequency: "yearly", priority: 0.2 },
     ...(await listAuthors()).map((a) => ({ url: abs(authorUrl(a.slug)), changeFrequency: "monthly" as const, priority: 0.5, images: a.photo ? [abs(a.photo)] : undefined })),
+    ...(await getAllSeries()).map((s) => ({ url: abs(seriesUrl(s.name)), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...pieces.map((p) => ({
       url: abs(pieceUrl(p)),
       lastModified: p.updated_at ?? p.published_at ?? undefined,

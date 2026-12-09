@@ -84,6 +84,10 @@ export type Piece = {
   seo_description: string;
   reading_minutes: number;
   issue_number: number | null;
+  /** Series name, e.g. "Pricing 101". Empty when the piece isn't part of a series. */
+  series: string;
+  /** Part number within the series (1, 2, 3...). */
+  series_part: number | null;
   /** Slug of the author, e.g. "madan". */
   author: string;
   blocks: Block[];

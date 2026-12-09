@@ -83,7 +83,7 @@ function tocItems(blocks: Block[]): TocItem[] {
 
 // Renders a whole piece. Used by the public pages, the admin's live preview and full-page
 // preview, so what you see while writing is exactly what readers get.
-export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = true }: { piece: Piece; author?: Author | null; locked?: boolean; lockedPlan?: string; breadcrumbs?: boolean }) {
+export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = true, top, bottom }: { piece: Piece; author?: Author | null; locked?: boolean; lockedPlan?: string; breadcrumbs?: boolean; top?: React.ReactNode; bottom?: React.ReactNode }) {
   const section = SECTIONS[piece.type];
   const toc = locked ? [] : tocItems(piece.blocks);
   const hasToc = toc.length >= 3;
@@ -93,6 +93,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
       <article className={`piece${hasToc ? " has-toc" : ""}`}>
         {hasToc ? <Toc items={toc} /> : null}
         <div className="piece-main">
+        {top}
         <header className="piece-head col">
           {breadcrumbs ? (
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -155,6 +156,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
             </div>
           ) : null}
         </div>
+        {bottom}
         </div>
       </article>
       </div>

@@ -198,3 +198,4 @@ a.tile:hover { border-color: var(--graphite); }
 .layout-ico i { display: block; height: 100%; background: currentColor; border-radius: 2px; opacity: .7; }
 .cols-edit-wrap { container-type: inline-size; }
 @container (max-width: 520px) { .cols-edit { grid-template-columns: 1fr !important; } }
+.series-fields { display: flex; flex-wrap: wrap; gap: 12px; }

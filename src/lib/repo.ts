@@ -13,7 +13,7 @@ import { DEFAULT_AUTHOR, MAX_FEATURED, SECTIONS, type Author, type InboxItem, ty
 // tools all see the same pieces while you develop.
 
 const COLUMNS =
-  "id, type, title, slug, subtitle, category, tags, featured, cover, seo_title, seo_description, reading_minutes, issue_number, author, blocks, access, status, published_at, updated_at";
+  "id, type, title, slug, subtitle, category, tags, featured, cover, seo_title, seo_description, reading_minutes, issue_number, series, series_part, author, blocks, access, status, published_at, updated_at";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const PIECES_FILE = path.join(DATA_DIR, "pieces.json");
@@ -66,7 +66,7 @@ function matches(p: Piece, q: ListQuery) {
   if (q.category && p.category !== q.category) return false;
   if (q.featured !== undefined && p.featured !== q.featured) return false;
   if (q.q) {
-    const hay = `${p.title} ${p.subtitle} ${p.category} ${p.tags.join(" ")}`.toLowerCase();
+    const hay = `${p.title} ${p.subtitle} ${p.category} ${p.series} ${p.tags.join(" ")}`.toLowerCase();
     if (!q.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
   }
   return true;
@@ -162,6 +162,8 @@ export async function savePiece(input: Piece): Promise<Piece> {
     seo_description: p.seo_description,
     reading_minutes: p.reading_minutes,
     issue_number: p.issue_number,
+    series: p.series,
+    series_part: p.series ? p.series_part : null,
     author: p.author || DEFAULT_AUTHOR,
     blocks: p.blocks,
     access: p.access,
@@ -230,6 +232,28 @@ export async function viewsSince(days: number): Promise<{ piece_id: string; day:
   if (!db) return [];
   const { data } = await db.from("piece_views").select("piece_id, day, views").gte("day", since);
   return (data ?? []) as { piece_id: string; day: string; views: number }[];
+}
+
+// All-time and last-30-day views per piece id, for "Most popular" and "Trending".
+export async function viewTotals(): Promise<Record<string, { views: number; views_30d: number }>> {
+  const out: Record<string, { views: number; views_30d: number }> = {};
+  if (!isSupabaseConfigured) {
+    const views = await readJson<Record<string, Record<string, number>>>(VIEWS_FILE, {});
+    const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    for (const [id, byDay] of Object.entries(views)) {
+      const e = Object.entries(byDay);
+      out[id] = { views: e.reduce((n, [, v]) => n + v, 0), views_30d: e.filter(([d]) => d >= since).reduce((n, [, v]) => n + v, 0) };
+    }
+    return out;
+  }
+  const db = serviceClient();
+  if (!db) return out;
+  const { data, error } = await db.from("piece_view_totals").select("piece_id, views, views_30d");
+  if (error) console.error("viewTotals", error.message);
+  for (const r of (data ?? []) as { piece_id: string; views: number | null; views_30d: number | null }[]) {
+    out[r.piece_id] = { views: Number(r.views ?? 0), views_30d: Number(r.views_30d ?? 0) };
+  }
+  return out;
 }
 
 export { serviceClient };

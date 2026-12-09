@@ -16,7 +16,7 @@ export function PieceCard({ piece, size = "normal", headingLevel = 3 }: { piece:
         <span className="tag" style={{ background: s.color }}>{piece.issue_number ? `Issue #${piece.issue_number}` : piece.category || s.label}</span>
         <span className="card-row-main">
           <H className="card-row-title">{piece.title}</H>
-          <span className="card-row-sub">{piece.subtitle}</span>
+          <span className="card-row-sub">{piece.series ? <span className="card-series">{piece.series}{piece.series_part ? `, part ${piece.series_part}` : ""}. </span> : null}{piece.subtitle}</span>
         </span>
         <span className="card-row-meta">{fmt(piece.published_at)} · {piece.reading_minutes} min</span>
         {piece.access !== "free" ? <span className="tag tag-dark">{piece.access === "plus" ? "Plus" : "Pro"}</span> : null}
@@ -37,6 +37,7 @@ export function PieceCard({ piece, size = "normal", headingLevel = 3 }: { piece:
         <div className="card-meta">
           <span className="tag" style={{ background: s.color }}>{s.label}</span>
           {piece.category ? <span>{piece.category}</span> : null}
+          {piece.series ? <span className="card-series">{piece.series}{piece.series_part ? `, part ${piece.series_part}` : ""}</span> : null}
           {piece.access !== "free" ? <span className="tag tag-dark">{piece.access === "plus" ? "Plus" : "Pro"}</span> : null}
         </div>
         <H className="card-title">{piece.title}</H>

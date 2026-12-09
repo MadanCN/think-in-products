@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 
 export default async function Page(props: PageProps<"/breakdowns">) {
   const sp = await props.searchParams;
-  return <SectionIndex type="breakdown" q={typeof sp.q === "string" ? sp.q : undefined} category={typeof sp.category === "string" ? sp.category : undefined} />;
+  return <SectionIndex type="breakdown" q={typeof sp.q === "string" ? sp.q : undefined} category={typeof sp.category === "string" ? sp.category : undefined} sort={typeof sp.sort === "string" ? sp.sort : undefined} />;
 }
