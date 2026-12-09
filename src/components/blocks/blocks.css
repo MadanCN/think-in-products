@@ -93,7 +93,7 @@
 .timeline-item { position: relative; display: grid; grid-template-columns: 108px 1fr; gap: 14px; padding: 0 0 22px; }
 .timeline-dot { position: absolute; left: -27px; top: 6px; width: 17px; height: 17px; border-radius: 50%; background: var(--sheet); border: 3px solid var(--graphite); }
 .timeline-item.hl .timeline-dot { background: var(--red); }
-.timeline-item.hl .timeline-body strong { background: linear-gradient(transparent 55%, var(--highlighter) 55%); }
+.timeline-item.hl .timeline-body strong { align-self: flex-start; padding: 0 3px; margin: 0 -3px; line-height: 1.35; background: linear-gradient(transparent 40%, var(--highlighter) 40%, var(--highlighter) 82%, transparent 82%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .timeline-date { font-weight: 800; font-stretch: 80%; font-size: 17px; padding-top: 2px; }
 .timeline-body { display: flex; flex-direction: column; gap: 2px; font-size: 17px; line-height: 1.5; }
 .timeline-body span { color: var(--ink-2); }
