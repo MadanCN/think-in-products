@@ -202,6 +202,17 @@
 .cols-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .cols-wide-left { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .cols-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.cols-narrow-left { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.cols-narrow-right { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.cols.cols-split { grid-template-columns: minmax(0, var(--col-a)) minmax(0, var(--col-b)); }
+.cols-center { align-items: center; }
+.col-fig.shape-square img, .col-fig.shape-circle img { aspect-ratio: 1 / 1; object-fit: cover; }
+.col-fig.shape-portrait img { aspect-ratio: 3 / 4; object-fit: cover; }
+.col-fig.shape-landscape img { aspect-ratio: 4 / 3; object-fit: cover; }
+.col-fig.shape-wide img { aspect-ratio: 16 / 9; object-fit: cover; }
+.col-fig.shape-circle img { border-radius: 50%; }
+.col-fig figcaption { line-height: 1.45; }
+.col-fig .credit { display: block; }
 .cols .prose { font-size: 18px; line-height: 1.65; }
 .cols-thirds .prose { font-size: 17px; }
 .cols .prose h2 { font-size: 28px; }
@@ -212,7 +223,13 @@
 .cols-cards { align-items: stretch; }
 .col-label { margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: .02em; color: var(--red); }
 @media (max-width: 760px) {
-  .cols, .cols-thirds { grid-template-columns: 1fr; gap: 20px; }
+  .cols, .cols-thirds, .cols.cols-split { grid-template-columns: 1fr; gap: 20px; }
+  .cols .col-fig { max-width: min(100%, 340px) !important; }
+  .cols.cols-keep-a { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 14px; }
+  .cols.cols-keep-b { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 14px; }
+  .cols-keep-a .col-fig, .cols-keep-b .col-fig { max-width: 100% !important; margin-bottom: 6px; }
+  .cols-keep-a .prose, .cols-keep-b .prose { font-size: 16px; line-height: 1.55; }
+  .cols-keep-a .col-fig figcaption, .cols-keep-b .col-fig figcaption { font-size: 12px; }
 }
 
 /* Gallery: a mosaic that opens a full-screen viewer */

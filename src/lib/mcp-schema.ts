@@ -53,7 +53,9 @@ export const blockSchema = z.discriminatedUnion("type", [
   z.object({
     id,
     type: z.literal("columns"),
-    layout: z.enum(["halves", "thirds", "wide-left", "wide-right"]).describe("halves = 2 equal, thirds = 3 equal, wide-left = 2/3 + 1/3, wide-right = 1/3 + 2/3"),
+    layout: z.enum(["halves", "thirds", "wide-left", "wide-right", "narrow-left", "narrow-right"]).describe("halves = 2 equal, thirds = 3 equal, wide-left = 2/3 + 1/3, wide-right = 1/3 + 2/3, narrow-left = 1/4 + 3/4 (e.g. a portrait beside text), narrow-right = 3/4 + 1/4"),
+    split: z.number().min(15).max(85).optional().describe("Two-column layouts: first column width in %, overrides the layout's split."),
+    align: z.enum(["top", "center"]).optional(),
     style: z.enum(["plain", "cards"]).default("plain").describe("cards puts each column on a card with its label"),
     columns: z
       .array(
@@ -61,7 +63,17 @@ export const blockSchema = z.discriminatedUnion("type", [
           id: z.string(),
           label: z.string().default("").describe("Shown on cards only, e.g. Before / After"),
           markdown: z.string(),
-          image: z.object({ src: z.string(), alt: z.string(), caption: z.string().default("") }).nullable().default(null),
+          image: z
+            .object({
+              src: z.string(),
+              alt: z.string(),
+              caption: z.string().default(""),
+              ...credit,
+              width: z.number().min(20).max(100).optional().describe("% of the column width; omit for full."),
+              shape: z.enum(["original", "square", "portrait", "landscape", "wide", "circle"]).optional().describe("portrait = 3:4 crop; original keeps proportions."),
+            })
+            .nullable()
+            .default(null),
         }),
       )
       .min(2)

@@ -47,11 +47,23 @@ export type Stat = { value: string; label: string };
 export type StatsBlock = { id: string; type: "stats"; items: Stat[]; source: string; sourceUrl: string };
 export type SourceItem = { label: string; url: string };
 export type SourcesBlock = { id: string; type: "sources"; items: SourceItem[] };
-export type ColumnImage = { src: string; alt: string; caption: string };
+/** original keeps the picture's own proportions; the rest crop to fit. portrait = 3:4. */
+export type ImageShape = "original" | "square" | "portrait" | "landscape" | "wide" | "circle";
+export type ColumnImage = { src: string; alt: string; caption: string; credit?: string; creditUrl?: string; width?: ImageWidth; shape?: ImageShape };
 export type Column = { id: string; label: string; markdown: string; image: ColumnImage | null };
-/** halves: 2 equal. thirds: 3 equal. wide-left: 2/3 + 1/3. wide-right: 1/3 + 2/3. */
-export type ColumnsLayout = "halves" | "thirds" | "wide-left" | "wide-right";
-export type ColumnsBlock = { id: string; type: "columns"; layout: ColumnsLayout; style: "plain" | "cards"; columns: Column[] };
+/** halves: 2 equal. thirds: 3 equal. wide-left: 2/3 + 1/3. wide-right: 1/3 + 2/3. narrow-left: 1/4 + 3/4. narrow-right: 3/4 + 1/4. */
+export type ColumnsLayout = "halves" | "thirds" | "wide-left" | "wide-right" | "narrow-left" | "narrow-right";
+export type ColumnsBlock = {
+  id: string;
+  type: "columns";
+  layout: ColumnsLayout;
+  style: "plain" | "cards";
+  columns: Column[];
+  /** Two-column layouts only: width of the first column in % (15–85), set by dragging. Overrides the layout's split. */
+  split?: number;
+  /** Line columns up at the top (default) or centre them against each other. */
+  align?: "top" | "center";
+};
 
 export type Block =
   | TextBlock

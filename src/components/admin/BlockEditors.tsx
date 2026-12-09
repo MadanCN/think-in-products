@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { columnCount, newColumn, uid } from "@/lib/blocks";
-import type { Annotation, Block, CheckYourselfBlock, Column, ColumnsBlock, ColumnsLayout, GalleryBlock, GalleryImage, MakeTheCallBlock, Option, Pen } from "@/lib/types";
+import type { Annotation, Block, CheckYourselfBlock, Column, ColumnImage, ColumnsBlock, ColumnsLayout, ImageShape, GalleryBlock, GalleryImage, MakeTheCallBlock, Option, Pen } from "@/lib/types";
 import { uploadImage } from "./store";
 
 type Change<B> = (patch: Partial<B>) => void;
@@ -456,7 +456,11 @@ const LAYOUTS: { value: ColumnsLayout; label: string; bars: number[] }[] = [
   { value: "thirds", label: "3 equal", bars: [1, 1, 1] },
   { value: "wide-left", label: "Wide + narrow", bars: [2, 1] },
   { value: "wide-right", label: "Narrow + wide", bars: [1, 2] },
+  { value: "narrow-left", label: "Slim + wide", bars: [1, 3] },
+  { value: "narrow-right", label: "Wide + slim", bars: [3, 1] },
 ];
+const LAYOUT_SPLIT: Partial<Record<ColumnsLayout, number>> = { halves: 50, "wide-left": 67, "wide-right": 33, "narrow-left": 25, "narrow-right": 75 };
+const SHAPES: [ImageShape, string][] = [["original", "Original"], ["portrait", "3:4"], ["square", "1:1"], ["landscape", "4:3"], ["wide", "16:9"], ["circle", "Circle"]];
 
 function ColumnsEditor({ block, onChange }: { block: ColumnsBlock; onChange: Change<ColumnsBlock> }) {
   const count = columnCount(block.layout);
@@ -466,14 +470,16 @@ function ColumnsEditor({ block, onChange }: { block: ColumnsBlock; onChange: Cha
   function setLayout(layout: ColumnsLayout) {
     const cols = [...block.columns];
     while (cols.length < columnCount(layout)) cols.push(newColumn());
-    onChange({ layout, columns: cols });
+    onChange({ layout, columns: cols, split: undefined });
   }
+  const split = count === 2 ? block.split ?? LAYOUT_SPLIT[block.layout] ?? 50 : null;
+  const setImg = (i: number, patch: Partial<ColumnImage>) => setCol(i, { image: { ...block.columns[i].image!, ...patch } });
   const swap = (i: number, j: number) => {
     const cols = [...block.columns];
     [cols[i], cols[j]] = [cols[j], cols[i]];
     onChange({ columns: cols });
   };
-  const tpl = LAYOUTS.find((l) => l.value === block.layout)?.bars ?? [1, 1];
+  const tpl = split ? [split, 100 - split] : LAYOUTS.find((l) => l.value === block.layout)?.bars ?? [1, 1];
   return (
     <div className="stack cols-edit-wrap">
       <div className="row" style={{ flexWrap: "wrap", gap: 10 }}>
@@ -489,9 +495,22 @@ function ColumnsEditor({ block, onChange }: { block: ColumnsBlock; onChange: Cha
           <button type="button" aria-pressed={block.style === "plain"} onClick={() => onChange({ style: "plain" })}>Plain</button>
           <button type="button" aria-pressed={block.style === "cards"} onClick={() => onChange({ style: "cards" })}>Cards</button>
         </span>
+        <span className="toggle" role="group" aria-label="Line columns up">
+          <button type="button" aria-pressed={block.align !== "center"} onClick={() => onChange({ align: undefined })}>Align top</button>
+          <button type="button" aria-pressed={block.align === "center"} onClick={() => onChange({ align: "center" })}>Centre</button>
+        </span>
       </div>
+      {split !== null ? (
+        <div className="size-control">
+          <span className="label" style={{ margin: 0 }}>Column widths</span>
+          <input type="range" min={15} max={85} step={1} value={split} aria-label="Width of column 1" onChange={(e) => onChange({ split: Number(e.target.value) })} />
+          <span className="small" style={{ minWidth: 70 }}>{split}% / {100 - split}%</span>
+          {block.split !== undefined ? <button type="button" className="linkbtn" onClick={() => onChange({ split: undefined })}>Reset</button> : null}
+        </div>
+      ) : null}
       {hidden ? <span className="small">Column 3 is hidden in this layout. Switch to 3 equal to show it again.</span> : null}
-      <div className="cols-edit" style={{ gridTemplateColumns: tpl.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
+      {/* The editor softens very uneven splits so a slim column still has room for its controls. */}
+      <div className="cols-edit" style={{ gridTemplateColumns: tpl.map((w) => `minmax(0, ${Math.max(w, (tpl.reduce((a, b) => a + b, 0) * 0.4))}fr)`).join(" ") }}>
         {shown.map((c, i) => (
           <div key={c.id} className="col-edit">
             <div className="row" style={{ justifyContent: "space-between" }}>
@@ -509,10 +528,20 @@ function ColumnsEditor({ block, onChange }: { block: ColumnsBlock; onChange: Cha
                 <ImagePicker src={c.image.src} onChange={(src) => setCol(i, { image: { ...c.image!, src } })} />
                 {c.image.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.image.src} alt="" className="col-edit-thumb" />
+                  <img src={c.image.src} alt="" className={`col-edit-thumb shape-${c.image.shape ?? "original"}`} />
                 ) : null}
-                <input className="field" value={c.image.alt} placeholder="Describe the picture" aria-label={`Column ${i + 1} image alt text`} onChange={(e) => setCol(i, { image: { ...c.image!, alt: e.target.value } })} />
-                <input className="field" value={c.image.caption} placeholder="Caption (optional)" aria-label={`Column ${i + 1} image caption`} onChange={(e) => setCol(i, { image: { ...c.image!, caption: e.target.value } })} />
+                <input className="field" value={c.image.alt} placeholder="Describe the picture" aria-label={`Column ${i + 1} image alt text`} onChange={(e) => setImg(i, { alt: e.target.value })} />
+                <input className="field" value={c.image.caption} placeholder="Caption (optional)" aria-label={`Column ${i + 1} image caption`} onChange={(e) => setImg(i, { caption: e.target.value })} />
+                <CreditFields credit={c.image.credit ?? ""} creditUrl={c.image.creditUrl ?? ""} onChange={(p) => setImg(i, p)} />
+                <div className="size-control">
+                  <span className="label" style={{ margin: 0 }}>Shape</span>
+                  <span className="toggle" role="group" aria-label={`Column ${i + 1} image shape`}>
+                    {SHAPES.map(([v, label]) => (
+                      <button key={v} type="button" aria-pressed={(c.image!.shape ?? "original") === v} onClick={() => setImg(i, { shape: v === "original" ? undefined : v })}>{label}</button>
+                    ))}
+                  </span>
+                </div>
+                <SizeControl width={c.image.width} onChange={(width) => setImg(i, { width })} />
                 <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setCol(i, { image: null })}>Remove image</button>
               </div>
             ) : (
