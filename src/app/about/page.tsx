@@ -1,3 +1,4 @@
+import { imgProps } from "@/lib/img";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -19,7 +20,7 @@ export default function About() {
         <h1 className="display" style={{ fontSize: "clamp(44px, 5.6vw, 76px)", marginBottom: 24 }}>Learn product by making the call first.</h1>
         <figure className="about-page-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/authors/madan.jpg" alt="Madan, who writes ThinkInProducts" width={500} height={625} />
+          <img {...imgProps("/images/authors/madan.jpg", { sizes: "(max-width: 760px) 100vw, 420px", max: 1080 })} alt="Madan, who writes ThinkInProducts" />
           <figcaption className="hand">Madan, writing this notebook</figcaption>
         </figure>
         <div className="prose">

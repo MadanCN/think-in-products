@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
+import { track } from "@/lib/analytics";
 import type { CheckYourselfBlock, MakeTheCallBlock, Option } from "@/lib/types";
 
 // Answers given in this piece, so "Check yourself" can refer back to "Make the call".
@@ -36,7 +37,10 @@ function Options({ blockId, options }: { blockId: string; options: Option[] }) {
               type="button"
               className={`opt${isPicked ? ` picked ${o.correct ? "good" : "bad"}` : ""}`}
               aria-pressed={isPicked}
-              onClick={() => set(blockId, o)}
+              onClick={() => {
+                set(blockId, o);
+                track("quiz_answered", { block_id: blockId, correct: o.correct, path: location.pathname });
+              }}
             >
               <span className="letter">{LETTERS[i]}</span>
               <span>{o.label || <em>Option {LETTERS[i]}</em>}</span>

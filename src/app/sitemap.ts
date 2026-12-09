@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/plans"), changeFrequency: "monthly", priority: 0.4 },
     { url: abs("/contact"), changeFrequency: "yearly", priority: 0.3 },
     { url: abs("/write-for-us"), changeFrequency: "yearly", priority: 0.4 },
+    { url: abs("/privacy"), changeFrequency: "yearly", priority: 0.2 },
     ...(await listAuthors()).map((a) => ({ url: abs(authorUrl(a.slug)), changeFrequency: "monthly" as const, priority: 0.5, images: a.photo ? [abs(a.photo)] : undefined })),
     ...pieces.map((p) => ({
       url: abs(pieceUrl(p)),

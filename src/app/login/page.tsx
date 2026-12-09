@@ -5,7 +5,12 @@ import { redirect } from "next/navigation";
 import { getReader } from "@/lib/reader";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "Log in" };
+export const metadata: Metadata = {
+  title: "Log in",
+  description: "Log in or create a free ThinkInProducts account to track what you read and join the discussion.",
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: true },
+};
 
 const REASONS = [
   { box: "Your calls are saved", sub: "B, C, B, A...", note: "See how your thinking changes over time.", pen: "#1f3fbf", bg: "var(--sheet)" },

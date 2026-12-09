@@ -1,3 +1,4 @@
+import { imgProps } from "@/lib/img";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "@/components/home/home.css";
@@ -143,7 +144,7 @@ export default async function Home() {
         <div className="about-strip">
           <figure className="about-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/authors/madan.jpg" alt="Madan, who writes ThinkInProducts, leaning on a wall with arms crossed" width={500} height={625} loading="lazy" />
+            <img {...imgProps("/images/authors/madan.jpg", { sizes: "(max-width: 760px) 100vw, 420px", max: 1080 })} alt="Madan, who writes ThinkInProducts, leaning on a wall with arms crossed" loading="lazy" decoding="async" />
             <figcaption className="hand">hi, I&apos;m Madan</figcaption>
           </figure>
           <div style={{ flex: "999 1 420px", minWidth: 0 }}>

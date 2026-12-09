@@ -1,5 +1,7 @@
 "use client";
 
+import { resetReader } from "@/lib/analytics";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -53,7 +55,7 @@ export function AccountMenu({ active }: { active?: boolean }) {
           <Link role="menuitem" href="/account#reading" onClick={() => setOpen(false)}>Reading history</Link>
           <Link role="menuitem" href="/account#comments" onClick={() => setOpen(false)}>Your comments</Link>
           <Link role="menuitem" href="/account#settings" onClick={() => setOpen(false)}>Settings</Link>
-          <form action="/auth/logout" method="post">
+          <form action="/auth/logout" method="post" onSubmit={() => resetReader()}>
             <button role="menuitem" type="submit">Log out</button>
           </form>
         </div>
@@ -71,7 +73,7 @@ export function MobileAccountLinks() {
       <Link href="/account" className="mobile-me">
         <Avatar name={me.name} src={me.avatar} size={28} /> {me.name}
       </Link>
-      <form action="/auth/logout" method="post">
+      <form action="/auth/logout" method="post" onSubmit={() => resetReader()}>
         <button type="submit" className="mobile-logout">Log out</button>
       </form>
     </>

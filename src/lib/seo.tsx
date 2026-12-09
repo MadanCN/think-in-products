@@ -6,7 +6,7 @@ import { SECTIONS, authorUrl, pieceUrl, type Author, type Piece } from "./types"
 export const SITE_NAME = "ThinkInProducts";
 export const SITE_TAGLINE = "A notebook for learning product management";
 export const SITE_DESCRIPTION =
-  "Learn product management by making the call first. Weekly articles and product breakdowns, a monthly deep case study, and a weekly newsletter on Substack with practical tips.";
+  "Learn product management by making the call first: weekly articles and product breakdowns, a monthly case study, and a weekly newsletter on Substack.";
 export const AUTHOR_NAME = process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "Madan";
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
@@ -20,8 +20,11 @@ export function pieceMetadata(p: Piece, author?: Author | null): Metadata {
   const description = p.seo_description || autoDescription(p);
   const url = pieceUrl(p);
   const image = p.cover?.src || ogImageFor(p.title, SECTIONS[p.type].label);
+  // Google shows about 60 characters of a title. Drop the " | ThinkInProducts" suffix
+  // when it would push the title past that.
+  const fullTitle = title.length + ` | ${SITE_NAME}`.length > 62 ? { absolute: title } : title;
   return {
-    title,
+    title: fullTitle,
     description,
     alternates: { canonical: url },
     keywords: p.tags,

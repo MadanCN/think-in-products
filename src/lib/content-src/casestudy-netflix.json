@@ -21,8 +21,8 @@
     "credit": "BlueMint, via Wikimedia Commons",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Netflixenvelope.jpg"
   },
-  "seo_title": "Netflix Case Study: From DVD Rentals to Streaming to Originals",
-  "seo_description": "A product case study of Netflix: the DVD model, why it moved to streaming, the 2011 Qwikster crisis, original content, its position today, and lessons for product managers.",
+  "seo_title": "Netflix Case Study: DVDs to Streaming to Originals",
+  "seo_description": "How Netflix moved from DVDs by mail to streaming to its own shows: the key decisions, the 2011 Qwikster crisis, and lessons for product managers.",
   "reading_minutes": 12,
   "issue_number": null,
   "author": "madan",
@@ -33,7 +33,7 @@
     {
       "id": "nf-intro",
       "type": "text",
-      "markdown": "In 2010, Netflix had a business most companies would kill for. Millions of Americans paid every month to get DVDs in red envelopes, and its biggest rival, Blockbuster, had just filed for bankruptcy.\n\nNetflix spent the next decade making that business irrelevant. Itself.\n\nThis case study follows that decision in three acts: mailing discs, streaming other people's films, and then making its own. I've kept **what happened** (with sources at the end) separate from **my read** as a product manager, so you can disagree with my opinions without doubting the facts."
+      "markdown": "In 2010, Netflix had a business most companies would kill for. Millions of Americans paid every month to get DVDs in red envelopes, and its biggest rival, Blockbuster, had just filed for bankruptcy.\n\nNetflix spent the next decade making that business irrelevant. Itself.\n\nThis case study follows that decision in three acts: mailing discs, streaming other people's films, and then making its own. I've kept **what happened** (with sources at the end) separate from **my read** as a product manager, so you can disagree with my opinions without doubting the facts. New to product thinking? Start with [what product management is](/articles/what-is-product-management)."
     },
     {
       "id": "nf-stats",

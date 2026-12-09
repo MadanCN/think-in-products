@@ -5,7 +5,13 @@
   "slug": "what-is-product-management",
   "subtitle": "A plain-English answer, starting with a soap memo from 1931. What product managers actually do all day, what the job isn't, and how to tell if you'd enjoy it.",
   "category": "Fundamentals",
-  "tags": ["product management basics", "product manager role", "product manager vs project manager", "discovery", "outcomes"],
+  "tags": [
+    "product management basics",
+    "product manager role",
+    "product manager vs project manager",
+    "discovery",
+    "outcomes"
+  ],
   "featured": true,
   "cover": {
     "src": "/images/covers/what-is-product-management.webp",
@@ -13,8 +19,8 @@
     "credit": "ThinkInProducts (illustration)",
     "creditUrl": ""
   },
-  "seo_title": "What Is Product Management? A Plain-English Guide (With History and Examples)",
-  "seo_description": "What product management is, where the role came from, what product managers do each week, how it differs from project management, and the skills that matter.",
+  "seo_title": "What Is Product Management? A Plain-English Guide",
+  "seo_description": "What product management is, where the role came from, what PMs do each week, how it differs from project management, and the skills that matter.",
   "reading_minutes": 10,
   "issue_number": null,
   "author": "madan",
@@ -43,9 +49,18 @@
       "type": "venn",
       "title": "The famous Venn diagram",
       "circles": [
-        { "label": "Business", "detail": "Will this help the company: revenue, cost, strategy, risk?" },
-        { "label": "User experience", "detail": "Will people want it, understand it and enjoy using it?" },
-        { "label": "Technology", "detail": "Can the team build it well, and keep it running?" }
+        {
+          "label": "Business",
+          "detail": "Will this help the company: revenue, cost, strategy, risk?"
+        },
+        {
+          "label": "User experience",
+          "detail": "Will people want it, understand it and enjoy using it?"
+        },
+        {
+          "label": "Technology",
+          "detail": "Can the team build it well, and keep it running?"
+        }
       ],
       "overlap": "Product management lives where the three overlap."
     },
@@ -65,9 +80,24 @@
       "scenario": "Your biggest customer wants a new reporting dashboard by the end of the month. Their account manager says the renewal depends on it. Engineering is halfway through another feature.",
       "question": "What do you do first?",
       "options": [
-        { "id": "a", "label": "Pause the current work and start the dashboard today.", "feedback": "You keep one customer happy this week, but the loudest request has just set your roadmap, and you still don't know what the dashboard is for.", "correct": false },
-        { "id": "b", "label": "Find out what decision the customer is trying to make with that dashboard.", "feedback": "The PM move. Maybe they need one number for a monthly board meeting, which an export could solve in a day. Or maybe other customers need the same thing, which makes it worth building properly.", "correct": true },
-        { "id": "c", "label": "Say no. It isn't on the roadmap.", "feedback": "Protecting focus matters, but a flat no skips the part where you learn something. A roadmap is a set of bets, not a contract.", "correct": false }
+        {
+          "id": "a",
+          "label": "Pause the current work and start the dashboard today.",
+          "feedback": "You keep one customer happy this week, but the loudest request has just set your roadmap, and you still don't know what the dashboard is for.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Find out what decision the customer is trying to make with that dashboard.",
+          "feedback": "The PM move. Maybe they need one number for a monthly board meeting, which an export could solve in a day. Or maybe other customers need the same thing, which makes it worth building properly.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "label": "Say no. It isn't on the roadmap.",
+          "feedback": "Protecting focus matters, but a flat no skips the part where you learn something. A roadmap is a set of bets, not a contract.",
+          "correct": false
+        }
       ]
     },
     {
@@ -109,16 +139,31 @@
     {
       "id": "conclusion",
       "type": "text",
-      "markdown": "## So, what is product management?\n\nAfter all the history and frameworks, here's where I've landed.\n\nProduct management is the job of making sure a team spends its time on the right problems. It means understanding the people you serve well enough to know what's hurting, understanding the business well enough to know what's worth fixing, and understanding the technology well enough to know what's possible. Then you turn that understanding into a clear decision the whole team can act on, and you check afterwards whether it actually helped.\n\nMcElroy's \"brand man\" in 1931 and a PM at a startup today are doing the same core thing: owning one product's success, and refusing to stop at the first, obvious answer.\n\nIf you remember one line, make it this: ==a product manager's real output is decisions. Good ones, made for the right reasons, that change something for someone.== Everything else, the documents, the meetings, the frameworks, is in service of that."
+      "markdown": "## So, what is product management?\n\nAfter all the history and frameworks, here's where I've landed.\n\nProduct management is the job of making sure a team spends its time on the right problems. It means understanding the people you serve well enough to know what's hurting, understanding the business well enough to know what's worth fixing, and understanding the technology well enough to know what's possible. Then you turn that understanding into a clear decision the whole team can act on, and you check afterwards whether it actually helped.\n\nMcElroy's \"brand man\" in 1931 and a PM at a startup today are doing the same core thing: owning one product's success, and refusing to stop at the first, obvious answer.\n\nIf you remember one line, make it this: ==a product manager's real output is decisions. Good ones, made for the right reasons, that change something for someone.== Everything else, the documents, the meetings, the frameworks, is in service of that.\n\nWant to see these ideas on real products? Read how [Zomato keeps a 30-minute promise](/breakdowns/zomato-food-delivery), or how [Netflix made its own best business obsolete](/case-studies/netflix-dvd-to-streaming)."
     },
     {
       "id": "check1",
       "type": "check_yourself",
       "question": "A sales lead says a prospect will sign if you add bulk export. What's your first job?",
       "options": [
-        { "id": "a", "label": "Add bulk export to the next sprint so the deal closes.", "feedback": "This lets one deal decide for you. It might be the right call, but you don't know yet.", "correct": false },
-        { "id": "b", "label": "Get an effort estimate from engineering.", "feedback": "Useful later, but that's a feasibility question. You haven't answered the value question yet.", "correct": false },
-        { "id": "c", "label": "Find out what the prospect wants to do with the export, and whether other customers need the same.", "feedback": "Exactly. Start with the job behind the request and how many people share it. Then decide.", "correct": true }
+        {
+          "id": "a",
+          "label": "Add bulk export to the next sprint so the deal closes.",
+          "feedback": "This lets one deal decide for you. It might be the right call, but you don't know yet.",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "label": "Get an effort estimate from engineering.",
+          "feedback": "Useful later, but that's a feasibility question. You haven't answered the value question yet.",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "label": "Find out what the prospect wants to do with the export, and whether other customers need the same.",
+          "feedback": "Exactly. Start with the job behind the request and how many people share it. Then decide.",
+          "correct": true
+        }
       ],
       "rightMessage": "You already think in problems. See it at company scale: how Netflix chose to make its own best business obsolete.",
       "rightLinkLabel": "Read the Netflix case study",
@@ -131,19 +176,58 @@
       "id": "sources",
       "type": "sources",
       "items": [
-        { "label": "Ken Norton: The McElroy brand management memo turns ninety", "url": "https://bringthedonuts.com/essays/product-management-mcelroy-memo-turns-ninety" },
-        { "label": "Harvard Business School Working Knowledge: P&G changing the face of consumer marketing (McCraw)", "url": "https://hbswk.hbs.edu/archive/american-business-1920-2000-how-it-worked-pg-changing-the-face-of-consumer-marketing" },
-        { "label": "Wikipedia: Neil H. McElroy", "url": "https://en.wikipedia.org/wiki/Neil_H._McElroy" },
-        { "label": "Ken Norton: How to Hire a Product Manager (2005)", "url": "https://www.bringthedonuts.com/essays/productmanager.html" },
-        { "label": "Martin Eriksson, Mind the Product: What, exactly, is a Product Manager?", "url": "https://mindtheproduct.com/what-exactly-is-a-product-manager" },
-        { "label": "Marty Cagan, SVPG: Product risk taxonomies", "url": "https://svpg.com/product-risk-taxonomies" },
-        { "label": "Marty Cagan: INSPIRED, 2nd edition (Wiley, 2017)", "url": "https://www.oreilly.com/library/view/inspired-2nd-edition/9781119387503/" },
-        { "label": "Christensen, Hall, Dillon and Duncan, HBR: Know Your Customers' Jobs to Be Done (2016)", "url": "https://www.innosight.com/insight/know-your-customers-jobs-to-be-done/" },
-        { "label": "HBS Working Knowledge: Clay Christensen's milkshake marketing", "url": "https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing" },
-        { "label": "Teresa Torres, Product Talk: When it comes to discovery, something is better than nothing", "url": "https://www.producttalk.org/2024/12/y-oslo-2024/" },
-        { "label": "Melissa Perri: Escaping the Build Trap (O'Reilly, 2018)", "url": "https://www.oreilly.com/library/view/escaping-the-build/9781491973783/" },
-        { "label": "Ben Horowitz, a16z: Good Product Manager/Bad Product Manager", "url": "https://a16z.com/good-product-manager-bad-product-manager/" },
-        { "label": "Elad Gil: Product management overview", "url": "https://growth.eladgil.com/book/chapter-7-product-management/product-management-overview/" }
+        {
+          "label": "Ken Norton: The McElroy brand management memo turns ninety",
+          "url": "https://bringthedonuts.com/essays/product-management-mcelroy-memo-turns-ninety"
+        },
+        {
+          "label": "Harvard Business School Working Knowledge: P&G changing the face of consumer marketing (McCraw)",
+          "url": "https://hbswk.hbs.edu/archive/american-business-1920-2000-how-it-worked-pg-changing-the-face-of-consumer-marketing"
+        },
+        {
+          "label": "Wikipedia: Neil H. McElroy",
+          "url": "https://en.wikipedia.org/wiki/Neil_H._McElroy"
+        },
+        {
+          "label": "Ken Norton: How to Hire a Product Manager (2005)",
+          "url": "https://www.bringthedonuts.com/essays/productmanager.html"
+        },
+        {
+          "label": "Martin Eriksson, Mind the Product: What, exactly, is a Product Manager?",
+          "url": "https://mindtheproduct.com/what-exactly-is-a-product-manager"
+        },
+        {
+          "label": "Marty Cagan, SVPG: Product risk taxonomies",
+          "url": "https://svpg.com/product-risk-taxonomies"
+        },
+        {
+          "label": "Marty Cagan: INSPIRED, 2nd edition (Wiley, 2017)",
+          "url": "https://www.oreilly.com/library/view/inspired-2nd-edition/9781119387503/"
+        },
+        {
+          "label": "Christensen, Hall, Dillon and Duncan, HBR: Know Your Customers' Jobs to Be Done (2016)",
+          "url": "https://www.innosight.com/insight/know-your-customers-jobs-to-be-done/"
+        },
+        {
+          "label": "HBS Working Knowledge: Clay Christensen's milkshake marketing",
+          "url": "https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing"
+        },
+        {
+          "label": "Teresa Torres, Product Talk: When it comes to discovery, something is better than nothing",
+          "url": "https://www.producttalk.org/2024/12/y-oslo-2024/"
+        },
+        {
+          "label": "Melissa Perri: Escaping the Build Trap (O'Reilly, 2018)",
+          "url": "https://www.oreilly.com/library/view/escaping-the-build/9781491973783/"
+        },
+        {
+          "label": "Ben Horowitz, a16z: Good Product Manager/Bad Product Manager",
+          "url": "https://a16z.com/good-product-manager-bad-product-manager/"
+        },
+        {
+          "label": "Elad Gil: Product management overview",
+          "url": "https://growth.eladgil.com/book/chapter-7-product-management/product-management-overview/"
+        }
       ]
     }
   ]

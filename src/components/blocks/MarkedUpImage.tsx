@@ -1,5 +1,6 @@
 "use client";
 
+import { imgProps } from "@/lib/img";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { MarkedUpImageBlock } from "@/lib/types";
@@ -48,7 +49,7 @@ export function MarkedUpImage({ block }: { block: MarkedUpImageBlock }) {
         <div className="markup-img">
           {block.src ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img ref={imgRef} src={block.src} alt={block.alt} />
+            <img ref={imgRef} {...imgProps(block.src, { sizes: "(max-width: 760px) 100vw, 520px", max: 1200 })} alt={block.alt} />
           ) : (
             <div ref={imgRef as unknown as React.RefObject<HTMLDivElement>} style={{ aspectRatio: "9 / 16", border: "2px dashed var(--ink-4)", borderRadius: 28, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-3)" }}>
               Add a screenshot

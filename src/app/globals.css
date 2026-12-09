@@ -44,7 +44,7 @@ a { color: var(--blue); }
 :target { scroll-margin-top: 90px; }
 a:hover { color: var(--graphite); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
 mark { background: var(--highlighter); color: inherit; padding: 0 0.12em; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .hand { font-family: var(--font-hand); }
@@ -115,7 +115,7 @@ textarea.field { resize: vertical; min-height: 44px; line-height: 1.5; }
 .taped { position: relative; background: var(--sheet); border: 2px solid var(--graphite); box-shadow: var(--shadow); }
 .taped::before { content: ""; position: absolute; top: -15px; left: 48px; width: 112px; height: 28px; background: rgba(255, 233, 92, 0.85); transform: rotate(-4deg); }
 
-.tag { display: inline-flex; align-items: center; padding: 3px 12px; font-size: 14px; font-weight: 700; border: 1.5px solid var(--graphite); border-radius: 999px; }
+.tag { display: inline-flex; align-items: center; padding: 3px 12px; font-size: 14px; font-weight: 700; color: var(--graphite); border: 1.5px solid var(--graphite); border-radius: 999px; }
 
 /* Piece cards */
 .tag-dark { background: var(--graphite); color: var(--sheet); }

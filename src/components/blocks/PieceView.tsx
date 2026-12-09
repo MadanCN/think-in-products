@@ -1,5 +1,6 @@
 "use client";
 
+import { imgProps } from "@/lib/img";
 import "./blocks.css";
 import Link from "next/link";
 import { headingId, renderMarkdown } from "@/lib/markdown";
@@ -115,7 +116,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
             <div className="byline">
               {author.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={author.avatar} alt="" width={44} height={44} />
+                <img {...imgProps(author.avatar, { sizes: "44px", max: 640 })} alt="" width={44} height={44} />
               ) : null}
               <span>
                 By <Link href={authorUrl(author.slug)} rel="author">{author.name}</Link>
@@ -127,7 +128,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
         {piece.cover?.src ? (
           <figure className="piece-cover wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={piece.cover.src} alt={piece.cover.alt} fetchPriority="high" />
+            <img {...imgProps(piece.cover.src)} alt={piece.cover.alt} fetchPriority="high" decoding="async" />
             {piece.cover.credit ? <figcaption><CreditLine credit={piece.cover.credit} creditUrl={piece.cover.creditUrl} /></figcaption> : null}
           </figure>
         ) : null}
@@ -145,7 +146,7 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
           {locked ? (
             <div className="paywall col">
               <p className="hand" style={{ margin: "0 0 4px", fontSize: 22, color: "var(--highlighter)" }}>the rest of this page is for {lockedPlan === "pro" ? "Pro" : "Plus"} readers</p>
-              <h3>Keep reading with {lockedPlan === "pro" ? "Pro" : "Plus"}</h3>
+              <h2 className="paywall-title">Keep reading with {lockedPlan === "pro" ? "Pro" : "Plus"}</h2>
               <p style={{ margin: "0 0 18px", color: "var(--on-dark-2)" }}>Unlock the full archive, every case study and the deep dives.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <a className="btn btn-yellow" href="/plans">See plans</a>

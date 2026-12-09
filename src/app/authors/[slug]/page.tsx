@@ -1,3 +1,4 @@
+import { imgProps } from "@/lib/img";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,7 +48,7 @@ export default async function AuthorPage(props: PageProps<"/authors/[slug]">) {
           {a.photo ? (
             <figure className="about-page-photo author-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.photo} alt={`Photo of ${a.name}`} width={500} height={625} />
+              <img {...imgProps(a.photo, { sizes: "(max-width: 760px) 100vw, 420px", max: 1080 })} alt={`Photo of ${a.name}`} />
             </figure>
           ) : null}
           <div style={{ minWidth: 0 }}>

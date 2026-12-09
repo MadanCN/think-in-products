@@ -1,5 +1,7 @@
 "use client";
 
+import { resetReader } from "@/lib/analytics";
+
 import { useState } from "react";
 import { loadMe } from "./useMe";
 
@@ -90,7 +92,7 @@ export function AccountSettings({ name, bio, notifyReplies, email }: { name: str
 
       <div className="settings-card">
         <h3>Account</h3>
-        <form action="/auth/logout" method="post" style={{ marginBottom: 18 }}>
+        <form action="/auth/logout" method="post" onSubmit={() => resetReader()} style={{ marginBottom: 18 }}>
           <button className="btn btn-sm" type="submit">Log out</button>
         </form>
         <details>

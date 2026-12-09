@@ -1,3 +1,4 @@
+import { imgProps } from "@/lib/img";
 import Link from "next/link";
 import { SECTIONS, pieceUrl, type Piece } from "@/lib/types";
 
@@ -27,7 +28,7 @@ export function PieceCard({ piece, size = "normal", headingLevel = 3 }: { piece:
       <div className="card-media" style={{ background: s.color }}>
         {piece.cover?.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={piece.cover.src} alt="" loading="lazy" />
+          <img {...imgProps(piece.cover.src, { sizes: "(max-width: 760px) 100vw, 420px", max: 1080 })} alt="" loading="lazy" decoding="async" />
         ) : (
           <span className="card-media-word" aria-hidden="true">{s.label}</span>
         )}

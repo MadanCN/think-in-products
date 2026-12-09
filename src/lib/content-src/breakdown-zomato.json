@@ -21,8 +21,8 @@
     "credit": "ThinkInProducts (illustration)",
     "creditUrl": ""
   },
-  "seo_title": "Zomato Product Breakdown: Business Model, User Journey, Features and Metrics",
-  "seo_description": "A product manager's breakdown of Zomato: the problem it solves, its users, how it makes money, the ordering journey, key features, what could improve, and the metrics that matter.",
+  "seo_title": "Zomato Product Breakdown: Business Model and User Journey",
+  "seo_description": "How Zomato works as a product: the problem it solves, its users, how it makes money, the ordering journey, key features, improvements and metrics.",
   "reading_minutes": 13,
   "issue_number": null,
   "author": "madan",
@@ -33,7 +33,7 @@
     {
       "id": "zo-intro",
       "type": "text",
-      "markdown": "It's 9:40 on a weeknight. Nobody wants to cook. Someone opens Zomato \"just to see\", scrolls for six minutes, argues about biryani versus pizza, and orders a third thing nobody mentioned. Thirty-something minutes later a stranger on a scooter hands it over at the door, still warm.\n\nThat little scene hides an enormous amount of product work. A restaurant had to accept the order and cook it on time. A rider had to be nearby and free at the right moment. The app had to guess a delivery time it could actually keep, and the bill had to feel fair enough that the person orders again next week.\n\nI use Zomato like most people in Indian cities do: often, and without thinking about it. For this breakdown I tried to think about it. I went through the ordering flow step by step, read the parent company's shareholder letters, and followed the news on its experiments, the ones that worked and the ones it shut down. Where I'm stating a fact, there's a source at the end. Where I'm giving my opinion, I'll say so."
+      "markdown": "It's 9:40 on a weeknight. Nobody wants to cook. Someone opens Zomato \"just to see\", scrolls for six minutes, argues about biryani versus pizza, and orders a third thing nobody mentioned. Thirty-something minutes later a stranger on a scooter hands it over at the door, still warm.\n\nThat little scene hides an enormous amount of product work. A restaurant had to accept the order and cook it on time. A rider had to be nearby and free at the right moment. The app had to guess a delivery time it could actually keep, and the bill had to feel fair enough that the person orders again next week.\n\nI use Zomato like most people in Indian cities do: often, and without thinking about it. For this breakdown I tried to think about it. I went through the ordering flow step by step, read the parent company's shareholder letters, and followed the news on its experiments, the ones that worked and the ones it shut down. Where I'm stating a fact, there's a source at the end. Where I'm giving my opinion, I'll say so. If you're new to the role, start with [what product management actually is](/articles/what-is-product-management)."
     },
     {
       "id": "zo-stats",
@@ -218,7 +218,7 @@
     {
       "id": "zo-takeaways",
       "type": "text",
-      "markdown": "## 9. My key takeaways as a product manager\n\n**Name the real job.** The job isn't delivery. It's coordinating three groups in half an hour, and removing doubt at every step. When you know the real job, features stop being a wishlist and start being answers.\n\n**In a marketplace, every decision has three sides.** A fee that helps the margin can hurt customer trust. A faster delivery promise can push riders harder. A great PM keeps all three sides in the room.\n\n**Design for moods, not just flows.** Browsing and buying are different states of mind. Zomato designs for both, and the switch between them is where it wins or loses.\n\n**Measure what customers feel, not what keeps them on the screen.** Time-in-app can look like engagement when it's really indecision.\n\n**Shut things down out loud.** Legends was closed with a clear public reason. That clarity is underrated. It frees the team, and it teaches the organisation that stopping is part of the job.\n\n**Launch with care, not just speed.** Veg Mode is a reminder that a sound idea can fail on its packaging."
+      "markdown": "## 9. My key takeaways as a product manager\n\n**Name the real job.** The job isn't delivery. It's coordinating three groups in half an hour, and removing doubt at every step. When you know the real job, features stop being a wishlist and start being answers.\n\n**In a marketplace, every decision has three sides.** A fee that helps the margin can hurt customer trust. A faster delivery promise can push riders harder. A great PM keeps all three sides in the room.\n\n**Design for moods, not just flows.** Browsing and buying are different states of mind. Zomato designs for both, and the switch between them is where it wins or loses.\n\n**Measure what customers feel, not what keeps them on the screen.** Time-in-app can look like engagement when it's really indecision.\n\n**Shut things down out loud.** Legends was closed with a clear public reason. That clarity is underrated. It frees the team, and it teaches the organisation that stopping is part of the job.\n\n**Launch with care, not just speed.** Veg Mode is a reminder that a sound idea can fail on its packaging.\n\nFor the same lesson at a much bigger scale, see how [Netflix shut down its DVD business](/case-studies/netflix-dvd-to-streaming) only once it no longer mattered."
     },
     {
       "id": "zo-close",

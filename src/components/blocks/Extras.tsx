@@ -1,5 +1,6 @@
 "use client";
 
+import { imgProps } from "@/lib/img";
 import { motion, useReducedMotion } from "motion/react";
 import { renderInline } from "@/lib/markdown";
 import type { Credit, ImageBlock, SourcesBlock, StatsBlock, TimelineBlock, TipBlock } from "@/lib/types";
@@ -19,7 +20,7 @@ export function Figure({ block }: { block: ImageBlock }) {
   return (
     <figure className="figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+      <img {...imgProps(block.src)} alt={block.alt} loading="lazy" decoding="async" />
       {block.caption || block.credit ? (
         <figcaption>
           {block.caption}
@@ -83,7 +84,7 @@ export function Timeline({ block }: { block: TimelineBlock }) {
   const events = block.events.filter((e) => e.title || e.date);
   return (
     <section className="timeline" aria-label={block.title || "Timeline"}>
-      {block.title ? <h3 className="timeline-title">{block.title}</h3> : null}
+      {block.title ? <h2 className="timeline-title">{block.title}</h2> : null}
       <ol className="timeline-list">
         <motion.span
           className="timeline-rail"

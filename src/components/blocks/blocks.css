@@ -188,7 +188,7 @@
 
 /* Paywall */
 .paywall { padding: 32px; background: var(--graphite); color: var(--on-dark); border-radius: 18px; }
-.paywall h3 { margin: 0 0 8px; font-size: 30px; font-weight: 800; font-stretch: 78%; }
+.paywall h2, .paywall h3 { margin: 0 0 8px; font-size: 30px; font-weight: 800; font-stretch: 78%; }
 
 /* Byline */
 .byline { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 16px; }

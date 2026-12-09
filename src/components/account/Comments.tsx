@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/analytics";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Avatar } from "./Avatar";
@@ -59,7 +61,10 @@ function Composer({ pieceId, parentId, viewer, placeholder, autoFocus, onDone, o
     setErr("");
     try {
       if (editId) await api(`/api/comments/${editId}`, "PATCH", { body: text });
-      else await api("/api/comments", "POST", { pieceId, parentId, body: text, website: hp });
+      else {
+        await api("/api/comments", "POST", { pieceId, parentId, body: text, website: hp });
+        track(parentId ? "comment_replied" : "comment_posted", { piece_id: pieceId });
+      }
       setText("");
       onDone();
     } catch (e) {
@@ -113,6 +118,7 @@ function Comment({ c, pieceId, viewer, reload, signInHref, isReply }: { c: C; pi
     setLikes(likes + (liked ? -1 : 1));
     try {
       await api(`/api/comments/${c.id}/like`, "POST");
+      track("comment_liked");
     } catch (e) {
       setLiked(liked);
       setLikes(likes);

@@ -12,6 +12,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
+  "worker-src 'self' blob:",
   `connect-src 'self' ${supabase} ${supabaseWs} https://challenges.cloudflare.com${dev ? " ws:" : ""}`.trim(),
   "frame-src 'self' https://challenges.cloudflare.com",
   "frame-ancestors 'self'",
@@ -33,8 +34,26 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Inline the small CSS files into the page so the first paint doesn't wait for them.
+  experimental: { inlineCss: true },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co" },
+      { protocol: "https", hostname: "commons.wikimedia.org" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
+    ],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+  },
+  // PostHog analytics through this site's own domain (see src/instrumentation-client.ts).
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    const host = process.env.POSTHOG_REGION === "eu" ? "eu" : "us";
+    return [
+      { source: "/ingest/static/:path*", destination: `https://${host}-assets.i.posthog.com/static/:path*` },
+      { source: "/ingest/array/:path*", destination: `https://${host}-assets.i.posthog.com/array/:path*` },
+      { source: "/ingest/:path*", destination: `https://${host}.i.posthog.com/:path*` },
+    ];
   },
   // The newsletter moved to Substack. Old links go there.
   async redirects() {
