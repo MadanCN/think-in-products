@@ -18,7 +18,7 @@ export function CreditLine({ credit, creditUrl }: Partial<Credit>) {
 export function Figure({ block }: { block: ImageBlock }) {
   if (!block.src) return null;
   return (
-    <figure className="figure">
+    <figure className="figure" style={block.width && block.width < 100 ? { maxWidth: `${Math.max(20, block.width)}%`, marginLeft: "auto", marginRight: "auto" } : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img {...imgProps(block.src)} alt={block.alt} loading="lazy" decoding="async" />
       {block.caption || block.credit ? (

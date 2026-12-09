@@ -9,6 +9,7 @@ import { SECTIONS, authorUrl, type Author, type Block, type Piece } from "@/lib/
 import { CreditLine, Figure, Sources, Stats, Timeline, Tip } from "./Extras";
 import { MarkedUpImage } from "./MarkedUpImage";
 import { Columns } from "./Columns";
+import { Gallery } from "./Gallery";
 import { AnswersProvider, CheckYourself, MakeTheCall } from "./Quiz";
 import { CauseArrows, Chart, Cycle, Venn } from "./Visuals";
 
@@ -18,6 +19,8 @@ export function BlockView({ block }: { block: Block }) {
       return <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(block.markdown) }} />;
     case "image":
       return <Figure block={block} />;
+    case "gallery":
+      return <Gallery block={block} />;
     case "margin_note":
       return <p className={`margin-note ${block.pen}`}>{block.text}</p>;
     case "callout":
@@ -50,7 +53,7 @@ export function BlockView({ block }: { block: Block }) {
 }
 
 // Blocks that may run wider than the reading column.
-const WIDE = new Set(["marked_up_image", "cause_arrows", "stats", "image", "columns"]);
+const WIDE = new Set(["marked_up_image", "cause_arrows", "stats", "image", "gallery", "columns"]);
 
 function formatDate(iso: string | null) {
   if (!iso) return "Draft";

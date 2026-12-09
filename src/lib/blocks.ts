@@ -34,6 +34,7 @@ export const BLOCK_MENU: { type: BlockType; label: string; hint: string; group: 
   { type: "check_yourself", label: "Check yourself", hint: "A final question with feedback and what to read next", group: "Interact" },
   { type: "marked_up_image", label: "Marked-up image", hint: "A screenshot with red-pen notes and arrows", group: "Show" },
   { type: "image", label: "Image", hint: "A picture with a caption and credit", group: "Show" },
+  { type: "gallery", label: "Image gallery", hint: "Several pictures in a mosaic; readers click to flip through them", group: "Show" },
   { type: "chart", label: "Chart", hint: "Bars that grow in, from a small table", group: "Show" },
   { type: "stats", label: "Big numbers", hint: "Two to four headline numbers with a source", group: "Show" },
   { type: "timeline", label: "Timeline", hint: "Dated events that draw in as you scroll", group: "Show" },
@@ -49,6 +50,8 @@ export function newBlock(type: BlockType): Block {
       return { id, type, markdown: "" };
     case "image":
       return { id, type, src: "", alt: "", caption: "", credit: "", creditUrl: "" };
+    case "gallery":
+      return { id, type, images: [], caption: "", credit: "", creditUrl: "" };
     case "make_the_call":
       return { id, type, scenario: "", question: "What do you do first?", options: options() };
     case "check_yourself":
@@ -133,6 +136,8 @@ function blockWords(b: Block): string {
       return b.text;
     case "image":
       return b.caption;
+    case "gallery":
+      return [b.caption, ...b.images.map((i) => i.caption)].join(" ");
     case "sources":
       return "";
     case "columns":
@@ -143,7 +148,7 @@ function blockWords(b: Block): string {
   }
 }
 
-const VISUAL = new Set<BlockType>(["chart", "marked_up_image", "image", "timeline", "venn", "cycle", "cause_arrows", "stats", "make_the_call", "check_yourself"]);
+const VISUAL = new Set<BlockType>(["chart", "marked_up_image", "image", "gallery", "timeline", "venn", "cycle", "cause_arrows", "stats", "make_the_call", "check_yourself"]);
 
 // Reading time: 230 words a minute, plus about 10 seconds for each visual or question.
 export function readingMinutes(blocks: Block[], subtitle = ""): number {

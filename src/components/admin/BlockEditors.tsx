@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { columnCount, newColumn, uid } from "@/lib/blocks";
-import type { Annotation, Block, CheckYourselfBlock, Column, ColumnsBlock, ColumnsLayout, MakeTheCallBlock, Option, Pen } from "@/lib/types";
+import type { Annotation, Block, CheckYourselfBlock, Column, ColumnsBlock, ColumnsLayout, GalleryBlock, GalleryImage, MakeTheCallBlock, Option, Pen } from "@/lib/types";
 import { uploadImage } from "./store";
 
 type Change<B> = (patch: Partial<B>) => void;
@@ -121,6 +121,117 @@ export function ImagePicker({ src, onChange }: { src: string; local?: boolean; o
       </div>
       <input className="field" placeholder="https://..." value={src} onChange={(e) => onChange(e.target.value)} aria-label="Image link" />
       {err ? <span style={{ color: "var(--red)", fontSize: 14 }}>{err}</span> : null}
+    </div>
+  );
+}
+
+/* Picture size: starts full width; presets or a slider make it smaller. */
+const SIZES: [string, number][] = [["Small", 40], ["Medium", 60], ["Large", 80], ["Full", 100]];
+
+export function SizeControl({ width, onChange }: { width?: number; onChange: (width: number | undefined) => void }) {
+  const w = width ?? 100;
+  return (
+    <div className="size-control">
+      <span className="label" style={{ margin: 0 }}>Size</span>
+      <span className="toggle" role="group" aria-label="Picture size">
+        {SIZES.map(([label, v]) => (
+          <button key={label} type="button" aria-pressed={w === v} onClick={() => onChange(v === 100 ? undefined : v)}>{label}</button>
+        ))}
+      </span>
+      <input type="range" min={20} max={100} step={5} value={w} aria-label="Picture width" onChange={(e) => onChange(Number(e.target.value) >= 100 ? undefined : Number(e.target.value))} />
+      <span className="small" style={{ minWidth: 40 }}>{w}%</span>
+    </div>
+  );
+}
+
+/* Gallery: several pictures, uploaded together, in the order readers flip through them. */
+function GalleryEditor({ block, onChange }: { block: GalleryBlock; onChange: Change<GalleryBlock> }) {
+  const [busy, setBusy] = useState(0);
+  const [err, setErr] = useState("");
+  const [link, setLink] = useState("");
+  const images = block.images;
+  // Uploads finish one by one; keep the newest list so none overwrites another.
+  const latest = useRef(images);
+  useEffect(() => {
+    latest.current = images;
+  }, [images]);
+  const set = (next: GalleryImage[]) => onChange({ images: next });
+  const blank = (src: string): GalleryImage => ({ id: uid("g"), src, alt: "", caption: "", credit: "", creditUrl: "" });
+
+  async function upload(files: File[]) {
+    const list = files.filter((f) => f.type.startsWith("image/"));
+    if (!list.length) return;
+    setErr("");
+    setBusy(list.length);
+    // Upload in order; each finished picture is added as it arrives.
+    for (const f of list) {
+      try {
+        const src = await uploadImage(f);
+        latest.current = [...latest.current, blank(src)];
+        set(latest.current);
+      } catch (e) {
+        setErr(e instanceof Error ? e.message : "Upload failed");
+      }
+      setBusy((n) => n - 1);
+    }
+  }
+  const patch = (i: number, p: Partial<GalleryImage>) => set(images.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  const move = (i: number, d: number) => {
+    const next = [...images];
+    const [x] = next.splice(i, 1);
+    next.splice(i + d, 0, x);
+    set(next);
+  };
+
+  return (
+    <div
+      className="stack"
+      onPaste={(e) => {
+        const files = Array.from(e.clipboardData.files);
+        if (files.length) {
+          e.preventDefault();
+          void upload(files);
+        }
+      }}
+    >
+      <div className="row" style={{ flexWrap: "wrap" }}>
+        <label className="btn btn-sm" style={{ minHeight: 36 }}>
+          {busy ? `Uploading ${busy}...` : images.length ? "Add more pictures" : "Upload pictures"}
+          <input type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif" className="sr-only" onChange={(e) => { void upload(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
+        </label>
+        <span className="small">Pick several at once, or paste screenshots here.</span>
+      </div>
+      <div className="row">
+        <input className="field" placeholder="Or add a picture by link: https://..." value={link} onChange={(e) => setLink(e.target.value)} aria-label="Picture link" onKeyDown={(e) => { if (e.key === "Enter" && link.trim()) { e.preventDefault(); set([...images, blank(link.trim())]); setLink(""); } }} />
+        <button type="button" className="btn btn-sm" disabled={!link.trim()} onClick={() => { set([...images, blank(link.trim())]); setLink(""); }}>Add</button>
+      </div>
+      {err ? <span style={{ color: "var(--red)", fontSize: 14 }}>{err}</span> : null}
+      {images.length ? (
+        <ol className="gallery-edit">
+          {images.map((img, i) => (
+            <li key={img.id} className="gallery-edit-item">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img.src} alt="" className="gallery-edit-thumb" />
+              <div className="stack" style={{ gap: 6, flex: 1, minWidth: 0 }}>
+                <div className="row" style={{ justifyContent: "space-between" }}>
+                  <span className="small" style={{ fontWeight: 700 }}>{i + 1}{i < 3 ? " · shown in the mosaic" : ""}</span>
+                  <span className="row" style={{ gap: 4 }}>
+                    <button type="button" className="icon-btn" aria-label={`Move picture ${i + 1} earlier`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
+                    <button type="button" className="icon-btn" aria-label={`Move picture ${i + 1} later`} disabled={i === images.length - 1} onClick={() => move(i, 1)}>↓</button>
+                    <button type="button" className="icon-btn" aria-label={`Remove picture ${i + 1}`} onClick={() => set(images.filter((_, j) => j !== i))}>×</button>
+                  </span>
+                </div>
+                <input className="field" value={img.alt} placeholder="Describe the picture (for screen readers)" aria-label={`Picture ${i + 1} alt text`} onChange={(e) => patch(i, { alt: e.target.value })} />
+                <input className="field" value={img.caption} placeholder="Caption in the viewer (optional)" aria-label={`Picture ${i + 1} caption`} onChange={(e) => patch(i, { caption: e.target.value })} />
+                <CreditFields credit={img.credit} creditUrl={img.creditUrl} onChange={(p) => patch(i, p)} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      <input className="field" value={block.caption} placeholder="Caption under the whole gallery (optional)" aria-label="Gallery caption" onChange={(e) => onChange({ caption: e.target.value })} />
+      <CreditFields credit={block.credit} creditUrl={block.creditUrl} onChange={onChange} />
+      <SizeControl width={block.width} onChange={(width) => onChange({ width })} />
     </div>
   );
 }
@@ -485,8 +596,11 @@ export function BlockEditor({ block, onChange, local, onSlash, autoFocus }: { bl
           <input className="field" value={block.alt} placeholder="Describe the picture (for screen readers)" aria-label="Alt text" onChange={(e) => onChange({ alt: e.target.value })} />
           <input className="field" value={block.caption} placeholder="Caption (optional)" aria-label="Caption" onChange={(e) => onChange({ caption: e.target.value })} />
           <CreditFields credit={block.credit} creditUrl={block.creditUrl} onChange={onChange} />
+          <SizeControl width={block.width} onChange={(width) => onChange({ width })} />
         </div>
       );
+    case "gallery":
+      return <GalleryEditor block={block} onChange={onChange as Change<GalleryBlock>} />;
     case "tip":
       return (
         <div className="stack">
