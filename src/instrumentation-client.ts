@@ -5,7 +5,7 @@ import { setPosthog } from "@/lib/analytics";
 // Events go through /ingest on this site (see next.config.ts), so ad blockers don't
 // drop them and no third-party domain is called from the page.
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-const inAdmin = typeof window !== "undefined" && window.location.pathname.startsWith("/admin");
+const inAdmin = typeof window !== "undefined" && (window.location.hostname.startsWith("admin.") || window.location.pathname.startsWith("/admin"));
 
 // Loaded after the page is idle so analytics never slows the first paint.
 function start(posthog: PostHog) {

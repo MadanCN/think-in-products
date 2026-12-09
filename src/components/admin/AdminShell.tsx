@@ -1,5 +1,7 @@
 "use client";
 
+import { siteLink } from "@/lib/site-link";
+
 import "./admin.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,7 +22,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 async function signOut(reason?: string) {
   await fetch("/api/admin/logout", { method: "POST" }).catch(() => null);
-  window.location.replace(`/admin/login${reason ? `?ended=${reason}` : ""}`);
+  window.location.replace(`/login${reason ? `?ended=${reason}` : ""}`);
 }
 
 // Warns two minutes before an idle session ends, and signs out when it does.
@@ -34,7 +36,7 @@ function IdleGuard({ idleMinutes }: { idleMinutes: number }) {
     const res = await fetch("/api/admin/session", { method: "POST" }).catch(() => null);
     if (res && res.status === 401) {
       const data = await res.json().catch(() => ({}));
-      window.location.replace(`/admin/login?ended=${data.reason === "expired" ? "expired" : "idle"}`);
+      window.location.replace(`/login?ended=${data.reason === "expired" ? "expired" : "idle"}`);
     }
   }, []);
 
@@ -87,22 +89,23 @@ function IdleGuard({ idleMinutes }: { idleMinutes: number }) {
 }
 
 export function AdminShell({ children, local, unread = 0, comments = 0, idleMinutes = 30 }: { children: React.ReactNode; local: boolean; unread?: number; comments?: number; idleMinutes?: number }) {
-  const path = usePathname();
+  // Same result whether the router reports the address bar path or the internal /admin one.
+  const path = usePathname().replace(/^\/admin(?=\/|$)/, "") || "/";
   const items = [
-    { href: "/admin", label: "Dashboard", icon: "dash" },
+    { href: "/", label: "Dashboard", icon: "dash" },
     ...SECTION_LIST.map((s) => ({ href: s.adminPath, label: s.plural, icon: s.type as string })),
-    { href: "/admin/readers", label: "Readers", icon: "readers" },
-    { href: "/admin/inbox", label: "Inbox", icon: "inbox", badge: unread },
-    { href: "/admin/comments", label: "Comments", icon: "comments", badge: comments },
-    { href: "/admin/authors", label: "Authors", icon: "authors" },
+    { href: "/readers", label: "Readers", icon: "readers" },
+    { href: "/inbox", label: "Inbox", icon: "inbox", badge: unread },
+    { href: "/comments", label: "Comments", icon: "comments", badge: comments },
+    { href: "/authors", label: "Authors", icon: "authors" },
   ];
   return (
     <div className="admin shell">
       <aside className="side" aria-label="Admin">
-        <Link href="/admin" className="side-logo" aria-label="Admin home"><LogoMark height={22} tone="light" /></Link>
+        <Link href="/" className="side-logo" aria-label="Admin home"><LogoMark height={22} tone="light" /></Link>
         <nav>
           {items.map((it) => {
-            const on = it.href === "/admin" ? path === "/admin" : path.startsWith(it.href);
+            const on = it.href === "/" ? path === "/" : path.startsWith(it.href);
             return (
               <Link key={it.href} href={it.href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[it.icon]}</svg>
@@ -114,7 +117,7 @@ export function AdminShell({ children, local, unread = 0, comments = 0, idleMinu
         </nav>
         <div className="side-foot">
           {local ? <span className="pill" style={{ background: "var(--highlighter)", color: "var(--graphite)" }}>Local mode</span> : null}
-          <a href="/" target="_blank" rel="noopener">View site ↗</a>
+          <a href={siteLink("/")} target="_blank" rel="noopener">View site ↗</a>
           <button type="button" className="linkbtn" style={{ color: "var(--on-dark-2)", alignSelf: "flex-start" }} onClick={() => signOut()}>Sign out</button>
         </div>
       </aside>

@@ -32,7 +32,7 @@ export function EditorLoader({ id, type, local }: { id?: string; type?: PieceTyp
       setPiece(p);
     });
   }, [id, type]);
-  if (missing) return <main className="admin-page"><p>That piece doesn&apos;t exist. <Link href="/admin">Back to the dashboard</Link></p></main>;
+  if (missing) return <main className="admin-page"><p>That piece doesn&apos;t exist. <Link href="/">Back to the dashboard</Link></p></main>;
   if (!piece) return <main className="admin-page"><p>Loading...</p></main>;
   return <Editor key={piece.id} initial={piece} local={local} />;
 }

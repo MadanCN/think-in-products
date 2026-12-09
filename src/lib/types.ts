@@ -114,7 +114,7 @@ export const SECTIONS: Record<PieceType, Section> = {
     label: "Article",
     plural: "Articles",
     path: "/articles",
-    adminPath: "/admin/articles",
+    adminPath: "/articles",
     color: "var(--highlighter)",
     blurb: "One product management idea a week, explained by making you decide first.",
     categories: ["Fundamentals", "Discovery", "Strategy", "Metrics", "Execution", "Career"],
@@ -124,7 +124,7 @@ export const SECTIONS: Record<PieceType, Section> = {
     label: "Case study",
     plural: "Case studies",
     path: "/case-studies",
-    adminPath: "/admin/case-studies",
+    adminPath: "/case-studies",
     color: "var(--tab-blue)",
     blurb: "A deep dive into the product decisions that shaped great products, explained in enough detail to really learn from.",
     categories: ["Pivots", "Growth", "Pricing", "Platforms", "Failures"],
@@ -134,7 +134,7 @@ export const SECTIONS: Record<PieceType, Section> = {
     label: "Product breakdown",
     plural: "Product breakdowns",
     path: "/breakdowns",
-    adminPath: "/admin/breakdowns",
+    adminPath: "/breakdowns",
     color: "var(--tab-pink)",
     blurb: "A product, an app, a business model or a single screen taken apart, with every decision answering one question: why?",
     categories: ["Business models", "Growth loops", "Marketplaces", "UX", "Pricing"],
@@ -158,7 +158,7 @@ export function pieceUrl(p: Pick<Piece, "type" | "slug">): string {
 }
 
 export function sectionFromAdminSlug(slug: string): Section | undefined {
-  return SECTION_LIST.find((s) => s.adminPath === `/admin/${slug}`);
+  return SECTION_LIST.find((s) => s.adminPath === `/${slug}`);
 }
 
 // How many pieces of one type can be featured at once.

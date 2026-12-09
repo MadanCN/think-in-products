@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default async function AdminLogin(props: PageProps<"/admin/login">) {
   const sp = await props.searchParams;
-  const next = typeof sp.next === "string" && sp.next.startsWith("/admin") && !sp.next.startsWith("//") ? sp.next : "/admin";
+  const next = typeof sp.next === "string" && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/";
   if (await isAdmin()) redirect(next);
   const ended = sp.ended === "idle" ? "You were signed out after a period of inactivity." : sp.ended === "expired" ? "Your session reached its time limit. Sign in again." : "";
   return (

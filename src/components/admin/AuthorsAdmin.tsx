@@ -1,5 +1,7 @@
 "use client";
 
+import { siteLink } from "@/lib/site-link";
+
 import { useCallback, useEffect, useState } from "react";
 import { authorUrl, type Author } from "@/lib/types";
 import { AutoText, ImagePicker } from "./BlockEditors";
@@ -90,7 +92,7 @@ export function AuthorsAdmin() {
             {error ? <p className="form-error" role="alert">{error}</p> : null}
             <div className="row" style={{ flexWrap: "wrap" }}>
               <button type="button" className="btn btn-dark" onClick={save}>Save author</button>
-              {edit?.previousSlug ? <a className="btn" href={authorUrl(edit.previousSlug)} target="_blank" rel="noopener">View page ↗</a> : null}
+              {edit?.previousSlug ? <a className="btn" href={siteLink(authorUrl(edit.previousSlug))} target="_blank" rel="noopener">View page ↗</a> : null}
               <span className="small" role="status">{saved}</span>
               {edit?.previousSlug ? <button type="button" className="linkbtn" style={{ color: "var(--red)", marginLeft: "auto" }} onClick={() => setToDelete(a)}>Delete author</button> : null}
             </div>

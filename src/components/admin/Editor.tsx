@@ -1,5 +1,7 @@
 "use client";
 
+import { siteLink } from "@/lib/site-link";
+
 import "./admin.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -150,7 +152,7 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
           localStorage.removeItem(draftKey(piece.id));
           localStorage.setItem(draftKey(saved.id), JSON.stringify(saved));
         } catch {}
-        if (saved.id !== piece.id) router.replace(`/admin/edit/${saved.id}`);
+        if (saved.id !== piece.id) router.replace(`/edit/${saved.id}`);
         setSaving(false);
         return true;
       } catch (e) {
@@ -266,7 +268,7 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
         <button type="button" className="btn btn-sm" style={tbtn} disabled={saving} onClick={() => save({}, "Draft saved")}>{piece.status === "published" ? "Save changes" : "Save draft"}</button>
         {piece.status === "published" ? (
           <>
-            <a className="btn btn-sm" style={tbtn} href={pieceUrl(piece)} target="_blank" rel="noopener">View live ↗</a>
+            <a className="btn btn-sm" style={tbtn} href={siteLink(pieceUrl(piece))} target="_blank" rel="noopener">View live ↗</a>
             <button type="button" className="btn btn-sm" style={tbtn} disabled={saving} onClick={() => setConfirm("unpublish")}>Unpublish</button>
           </>
         ) : (
@@ -425,7 +427,7 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
             <strong style={{ fontSize: 14 }}>Preview</strong>
             <span className="small" style={{ marginLeft: 6 }}>Click any part to jump to it</span>
             <span style={{ flex: 1 }} />
-            <a className="btn btn-sm" style={{ minHeight: 34 }} href={`/admin/preview?id=${encodeURIComponent(piece.id)}`} target="_blank" rel="noopener">Open full page ↗</a>
+            <a className="btn btn-sm" style={{ minHeight: 34 }} href={`/preview?id=${encodeURIComponent(piece.id)}`} target="_blank" rel="noopener">Open full page ↗</a>
           </div>
           <div className="preview-scroll" ref={previewRef} onClick={onPreviewClick}>
               <style>{`.preview-scroll [id="${active}"].block{outline-color:var(--blue)}`}</style>

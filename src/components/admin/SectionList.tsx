@@ -1,5 +1,7 @@
 "use client";
 
+import { siteLink } from "@/lib/site-link";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { MAX_FEATURED, SECTIONS, pieceUrl, type Piece, type PieceType } from "@/lib/types";
@@ -100,7 +102,7 @@ export function SectionList({ type, local }: { type: PieceType; local: boolean }
             {shown.map((p) => {
               return (
                 <tr key={p.id}>
-                  <td className="title-cell"><Link href={`/admin/edit/${p.id}`}>{p.title || "Untitled"}</Link></td>
+                  <td className="title-cell"><Link href={`/edit/${p.id}`}>{p.title || "Untitled"}</Link></td>
                   <td>{p.category || <span className="small">–</span>}</td>
                   <td><span className={`pill${p.status === "published" ? " live" : ""}`}>{p.status === "published" ? "Published" : "Draft"}</span></td>
                   <td>
@@ -112,7 +114,7 @@ export function SectionList({ type, local }: { type: PieceType; local: boolean }
                   <td>{(metrics?.pieceViews[p.id] ?? 0).toLocaleString("en-IN")}</td>
                   <td className="small">{p.updated_at ? new Date(p.updated_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "–"}</td>
                   <td className="actions">
-                    {p.status === "published" ? <a href={pieceUrl(p)} target="_blank" rel="noopener">View ↗</a> : null}
+                    {p.status === "published" ? <a href={siteLink(pieceUrl(p))} target="_blank" rel="noopener">View ↗</a> : null}
                     <button type="button" className="linkbtn" style={{ color: "var(--red)" }} onClick={() => setToDelete(p)}>Delete</button>
                   </td>
                 </tr>

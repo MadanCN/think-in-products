@@ -48,10 +48,10 @@ export function Dashboard() {
 
       <h2 className="admin-h2">Readers</h2>
       <div className="tiles">
-        <Tile label="Accounts" value={m.accounts.total} note={`+${m.accounts.new30} in 30 days`} href="/admin/readers" />
+        <Tile label="Accounts" value={m.accounts.total} note={`+${m.accounts.new30} in 30 days`} href="/readers" />
         <Tile label="Paid members" value={m.accounts.plus + m.accounts.pro} note={`${m.accounts.plus} Plus, ${m.accounts.pro} Pro`} />
-        <Tile label="Unread messages" value={(m.inbox?.contact ?? 0) + (m.inbox?.pitch ?? 0)} note={`${m.inbox?.contact ?? 0} contact, ${m.inbox?.pitch ?? 0} pitches`} href="/admin/inbox" />
-        <Tile label="New comments" value={m.comments?.unseen ?? 0} note={`${m.comments?.week ?? 0} in the last 7 days`} href="/admin/comments" />
+        <Tile label="Unread messages" value={(m.inbox?.contact ?? 0) + (m.inbox?.pitch ?? 0)} note={`${m.inbox?.contact ?? 0} contact, ${m.inbox?.pitch ?? 0} pitches`} href="/inbox" />
+        <Tile label="New comments" value={m.comments?.unseen ?? 0} note={`${m.comments?.week ?? 0} in the last 7 days`} href="/comments" />
         <Tile label="Readers this week" value={m.activeReaders7 ?? 0} note="Signed in and read something" />
       </div>
       <div className="panels">
@@ -98,7 +98,7 @@ export function Dashboard() {
             <ol className="top-list">
               {m.topPieces.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/admin/edit/${p.id}`}>{p.title}</Link>
+                  <Link href={`/edit/${p.id}`}>{p.title}</Link>
                   <span className="small">{SECTIONS[p.type].label} · {p.views.toLocaleString("en-IN")} views</span>
                 </li>
               ))}

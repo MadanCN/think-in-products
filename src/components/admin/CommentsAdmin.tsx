@@ -1,5 +1,7 @@
 "use client";
 
+import { siteLink } from "@/lib/site-link";
+
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ConfirmDialog } from "./Dialogs";
@@ -127,7 +129,7 @@ export function CommentsAdmin() {
                   <span className="small">{when(c.createdAt)}{c.editedAt ? " · edited" : ""}{c.likes ? ` · ${c.likes} like${c.likes > 1 ? "s" : ""}` : ""}</span>
                 </div>
                 <p className="small" style={{ margin: "2px 0 8px" }}>
-                  on <a href={`${c.pieceUrl}#comment-${c.id}`} target="_blank" rel="noopener">{c.pieceTitle}</a>
+                  on <a href={siteLink(`${c.pieceUrl}#comment-${c.id}`)} target="_blank" rel="noopener">{c.pieceTitle}</a>
                   {c.parentExcerpt ? <> · replying to &ldquo;{c.parentExcerpt}{c.parentExcerpt.length >= 140 ? "..." : ""}&rdquo;</> : null}
                 </p>
                 <p className="inbox-message" style={{ margin: "0 0 12px" }}>{c.body}</p>
