@@ -18,7 +18,7 @@ export function PieceCard({ piece, size = "normal", headingLevel = 3 }: { piece:
           <H className="card-row-title">{piece.title}</H>
           <span className="card-row-sub">{piece.series ? <span className="card-series">{piece.series}{piece.series_part ? `, part ${piece.series_part}` : ""}. </span> : null}{piece.subtitle}</span>
         </span>
-        <span className="card-row-meta">{fmt(piece.published_at)} · {piece.reading_minutes} min</span>
+        <span className="card-row-meta">{piece.status === "coming_soon" ? <span className="tag tag-soon">Coming soon</span> : <>{fmt(piece.published_at)} · {piece.reading_minutes} min</>}</span>
         {piece.access !== "free" ? <span className="tag tag-dark">{piece.access === "plus" ? "Plus" : "Pro"}</span> : null}
       </Link>
     );
@@ -42,7 +42,7 @@ export function PieceCard({ piece, size = "normal", headingLevel = 3 }: { piece:
         </div>
         <H className="card-title">{piece.title}</H>
         <p className="card-sub">{piece.subtitle}</p>
-        <span className="card-foot">{fmt(piece.published_at)} · {piece.reading_minutes} min read</span>
+        <span className="card-foot">{piece.status === "coming_soon" ? <span className="tag tag-soon">Coming soon</span> : <>{fmt(piece.published_at)} · {piece.reading_minutes} min read</>}</span>
       </div>
     </Link>
   );

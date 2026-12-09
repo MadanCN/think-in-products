@@ -8,7 +8,7 @@ import { MAX_FEATURED, SECTIONS, pieceUrl, type Piece, type PieceType } from "@/
 import { ConfirmDialog, FeatureLimitDialog } from "./Dialogs";
 import { FeatureLimit, deletePiece, importSamples, listPieces, loadMetrics, savePiece, type Metrics } from "./store";
 
-type Filter = "all" | "published" | "draft" | "featured";
+type Filter = "all" | "published" | "coming_soon" | "draft" | "featured";
 
 export function SectionList({ type, local }: { type: PieceType; local: boolean }) {
   const s = SECTIONS[type];
@@ -63,9 +63,9 @@ export function SectionList({ type, local }: { type: PieceType; local: boolean }
         <label className="sr-only" htmlFor="list-q">Search</label>
         <input id="list-q" className="field" type="search" placeholder={`Search ${s.plural.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: "1 1 260px", minHeight: 42 }} />
         <div className="seg" role="group" aria-label="Filter">
-          {(["all", "published", "draft", "featured"] as Filter[]).map((f) => (
+          {(["all", "published", "coming_soon", "draft", "featured"] as Filter[]).map((f) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f === "all" ? "All" : f === "draft" ? "Drafts" : f === "published" ? "Published" : `Featured ${featuredCount}/${MAX_FEATURED}`}
+              {f === "all" ? "All" : f === "draft" ? "Drafts" : f === "published" ? "Published" : f === "coming_soon" ? "Coming soon" : `Featured ${featuredCount}/${MAX_FEATURED}`}
             </button>
           ))}
         </div>
@@ -104,7 +104,10 @@ export function SectionList({ type, local }: { type: PieceType; local: boolean }
                 <tr key={p.id}>
                   <td className="title-cell"><Link href={`/edit/${p.id}`}>{p.title || "Untitled"}</Link></td>
                   <td>{p.category || <span className="small">–</span>}</td>
-                  <td><span className={`pill${p.status === "published" ? " live" : ""}`}>{p.status === "published" ? "Published" : "Draft"}</span></td>
+                  <td>
+                    <span className={`pill${p.status === "published" ? " live" : p.status === "coming_soon" ? " soon" : ""}`}>{p.status === "published" ? "Published" : p.status === "coming_soon" ? "Coming soon" : "Draft"}</span>
+                    {p.home_featured ? <span className="pill" title="On the home page" style={{ marginLeft: 6 }}>⌂ Home</span> : null}
+                  </td>
                   <td>
                       <button type="button" className={`star${p.featured ? " on" : ""}`} aria-pressed={p.featured} disabled={p.status !== "published"} aria-label={p.featured ? "Remove from featured" : p.status === "published" ? "Feature" : "Publish before featuring"} title={p.featured ? "Remove from featured" : p.status === "published" ? "Feature" : "Publish before featuring"} onClick={() => toggleFeature(p)}>
                         {p.featured ? "★" : "☆"}
@@ -114,7 +117,7 @@ export function SectionList({ type, local }: { type: PieceType; local: boolean }
                   <td>{(metrics?.pieceViews[p.id] ?? 0).toLocaleString("en-IN")}</td>
                   <td className="small">{p.updated_at ? new Date(p.updated_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "–"}</td>
                   <td className="actions">
-                    {p.status === "published" ? <a href={siteLink(pieceUrl(p))} target="_blank" rel="noopener">View ↗</a> : null}
+                    {p.status !== "draft" ? <a href={siteLink(pieceUrl(p))} target="_blank" rel="noopener">{p.status === "published" ? "View ↗" : "Teaser ↗"}</a> : null}
                     <button type="button" className="linkbtn" style={{ color: "var(--red)" }} onClick={() => setToDelete(p)}>Delete</button>
                   </td>
                 </tr>

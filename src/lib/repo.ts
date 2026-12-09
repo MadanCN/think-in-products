@@ -5,7 +5,7 @@ import path from "path";
 import { normalizePiece, readingMinutes, slugify } from "./blocks";
 import { SEED_AUTHORS, SEED_PIECES } from "./seed";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./supabase/env";
-import { DEFAULT_AUTHOR, MAX_FEATURED, SECTIONS, type Author, type InboxItem, type InboxKind, type InboxStatus, type Piece, type PieceStatus, type PieceType } from "./types";
+import { DEFAULT_AUTHOR, MAX_FEATURED, MAX_HOME_FEATURED, SECTIONS, type Author, type InboxItem, type InboxKind, type InboxStatus, type Piece, type PieceStatus, type PieceType } from "./types";
 
 // One place that reads and writes pieces.
 // With Supabase connected it uses the database; without it ("local mode") it keeps
@@ -13,7 +13,7 @@ import { DEFAULT_AUTHOR, MAX_FEATURED, SECTIONS, type Author, type InboxItem, ty
 // tools all see the same pieces while you develop.
 
 const COLUMNS =
-  "id, type, title, slug, subtitle, category, tags, featured, cover, seo_title, seo_description, reading_minutes, issue_number, series, series_part, author, blocks, access, status, published_at, updated_at";
+  "id, type, title, slug, subtitle, category, tags, featured, home_featured, cover, seo_title, seo_description, reading_minutes, issue_number, series, series_part, author, blocks, access, status, published_at, updated_at";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const PIECES_FILE = path.join(DATA_DIR, "pieces.json");
@@ -58,13 +58,14 @@ function newest(a: Piece, b: Piece) {
   return (b.published_at ?? b.updated_at ?? "").localeCompare(a.published_at ?? a.updated_at ?? "");
 }
 
-export type ListQuery = { type?: PieceType; status?: PieceStatus; q?: string; category?: string; featured?: boolean };
+export type ListQuery = { type?: PieceType; status?: PieceStatus; q?: string; category?: string; featured?: boolean; homeFeatured?: boolean };
 
 function matches(p: Piece, q: ListQuery) {
   if (q.type && p.type !== q.type) return false;
   if (q.status && p.status !== q.status) return false;
   if (q.category && p.category !== q.category) return false;
   if (q.featured !== undefined && p.featured !== q.featured) return false;
+  if (q.homeFeatured !== undefined && p.home_featured !== q.homeFeatured) return false;
   if (q.q) {
     const hay = `${p.title} ${p.subtitle} ${p.category} ${p.series} ${p.tags.join(" ")}`.toLowerCase();
     if (!q.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -83,6 +84,7 @@ export async function listPieces(q: ListQuery = {}): Promise<Piece[]> {
   if (q.status) query = query.eq("status", q.status);
   if (q.category) query = query.eq("category", q.category);
   if (q.featured !== undefined) query = query.eq("featured", q.featured);
+  if (q.homeFeatured !== undefined) query = query.eq("home_featured", q.homeFeatured);
   const { data, error } = await query.order("published_at", { ascending: false, nullsFirst: true }).order("updated_at", { ascending: false });
   if (error) {
     console.error("listPieces", error.message);
@@ -109,12 +111,37 @@ export async function getPublishedBySlug(type: PieceType, slug: string): Promise
   return data ? normalizePiece(data as Piece) : null;
 }
 
+// Coming-soon pieces, as teasers: readers' API access can't see them, so the server reads
+// them and removes their content before anything reaches a page.
+const asTeaser = (p: Piece): Piece => ({ ...p, blocks: [] });
+
+export async function listComingSoon(type?: PieceType): Promise<Piece[]> {
+  return (await listPieces({ type, status: "coming_soon" })).map(asTeaser);
+}
+
+export async function getComingSoonBySlug(type: PieceType, slug: string): Promise<Piece | null> {
+  if (!isSupabaseConfigured) {
+    const p = (await localPieces()).find((x) => x.type === type && x.slug === slug && x.status === "coming_soon");
+    return p ? asTeaser(normalizePiece(p)) : null;
+  }
+  const db = serviceClient();
+  if (!db) return null;
+  const { data } = await db.from("pieces").select(COLUMNS).eq("type", type).eq("slug", slug).eq("status", "coming_soon").maybeSingle();
+  return data ? asTeaser(normalizePiece(data as Piece)) : null;
+}
+
 export async function findPublishedBySlug(slug: string): Promise<Piece | null> {
   const all = await listPieces({ status: "published" });
   return all.find((p) => p.slug === slug) ?? null;
 }
 
 /* Writing -------------------------------------------------------------- */
+
+export class HomeFeatureLimitError extends Error {
+  constructor(public featured: Piece[]) {
+    super(`Only ${MAX_HOME_FEATURED} pieces can be on the home page. Remove one first.`);
+  }
+}
 
 export class FeatureLimitError extends Error {
   constructor(public featured: Piece[]) {
@@ -130,8 +157,13 @@ export async function savePiece(input: Piece): Promise<Piece> {
   if (p.status === "published" && !p.published_at) p.published_at = new Date().toISOString();
   const isNew = !p.id || p.id.startsWith("new");
 
-  // Only published articles, case studies and breakdowns can be featured.
+  // Only published pieces can be featured in their section; drafts can't be on the home page.
   if (p.status !== "published") p.featured = false;
+  if (p.status === "draft") p.home_featured = false;
+  if (p.home_featured) {
+    const others = (await listPieces({ homeFeatured: true })).filter((x) => x.id !== p.id && x.status !== "draft");
+    if (others.length >= MAX_HOME_FEATURED) throw new HomeFeatureLimitError(others);
+  }
   if (p.featured) {
     const others = (await listPieces({ type: p.type, status: "published", featured: true })).filter((x) => x.id !== p.id);
     if (others.length >= MAX_FEATURED) throw new FeatureLimitError(others);
@@ -157,6 +189,7 @@ export async function savePiece(input: Piece): Promise<Piece> {
     category: p.category,
     tags: p.tags,
     featured: p.featured,
+    home_featured: p.home_featured,
     cover: p.cover,
     seo_title: p.seo_title,
     seo_description: p.seo_description,

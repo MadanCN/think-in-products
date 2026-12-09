@@ -1,7 +1,8 @@
 import { imgProps } from "@/lib/img";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SubstackCTA } from "@/components/SubstackCTA";
 import { SUBSTACK_URL } from "@/lib/substack";
 

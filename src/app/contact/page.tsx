@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InboxForm } from "@/components/InboxForm";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { formToken, turnstileSiteKey } from "@/lib/security/antispam";
 
 export const metadata: Metadata = {

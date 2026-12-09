@@ -76,6 +76,8 @@ function Count({ n, max }: { n: number; max: number }) {
   return <span style={{ fontWeight: 400, color: n > max ? "var(--red)" : "var(--ink-3)" }}>({n}/{max})</span>;
 }
 
+const STATUS_LABEL: Record<Piece["status"], string> = { draft: "Draft", coming_soon: "Coming soon", published: "Published" };
+
 export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
   const router = useRouter();
   const [piece, setPiece] = useState<Piece>(initial);
@@ -87,7 +89,7 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.slug));
-  const [confirm, setConfirm] = useState<"publish" | "unpublish" | null>(null);
+  const [confirm, setConfirm] = useState<"publish" | "unpublish" | "soon" | null>(null);
   const [limit, setLimit] = useState<Piece[] | null>(null);
   const [toast, setToast] = useState("");
   const [authors, setAuthors] = useState<Author[]>([]);
@@ -254,12 +256,23 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
     <div className="admin editor">
       <div className="admin-top">
         <Link href={section.adminPath} className="btn btn-sm" style={tbtn}>← {section.plural}</Link>
-        <span className={`pill${piece.status === "published" ? " live" : ""}`}>{piece.status === "published" ? "Published" : "Draft"}</span>
+        <span className={`pill${piece.status === "published" ? " live" : piece.status === "coming_soon" ? " soon" : ""}`}>{STATUS_LABEL[piece.status]}</span>
         <span className="pill" title="Worked out from the words and visuals">{minutes} min read</span>
         <span className="save-state" role="status">
           {saving ? "Saving..." : error ? <span style={{ color: "var(--red)" }}>{error}</span> : dirty ? "Unsaved changes" : savedAt ? `Saved at ${savedAt}` : ""}
         </span>
         <span className="spacer" />
+        <button
+          type="button"
+          className={`btn btn-sm feat-btn${piece.home_featured ? " on" : ""}`}
+          style={tbtn}
+          aria-pressed={piece.home_featured}
+          disabled={saving || piece.status === "draft"}
+          title={piece.status === "draft" ? "Publish or mark as coming soon first" : "Show in Start here on the home page (up to 6)"}
+          onClick={() => save({ home_featured: !piece.home_featured }, piece.home_featured ? "Removed from the home page" : "On the home page")}
+        >
+          {piece.home_featured ? "⌂ On home page" : "⌂ Feature on home"}
+        </button>
         {(
           <button type="button" className={`btn btn-sm feat-btn${piece.featured ? " on" : ""}`} style={tbtn} aria-pressed={piece.featured} disabled={saving || piece.status !== "published"} title={piece.status !== "published" ? "Publish before featuring" : undefined} onClick={() => save({ featured: !piece.featured }, piece.featured ? "Removed from featured" : "Featured")}>
             {piece.featured ? "★ Featured" : "☆ Feature"}
@@ -272,7 +285,17 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
             <button type="button" className="btn btn-sm" style={tbtn} disabled={saving} onClick={() => setConfirm("unpublish")}>Unpublish</button>
           </>
         ) : (
-          <button type="button" className="btn btn-sm btn-dark" style={tbtn} disabled={saving || !piece.title.trim()} onClick={() => setConfirm("publish")}>Publish</button>
+          <>
+            {piece.status === "coming_soon" ? (
+              <>
+                <a className="btn btn-sm" style={tbtn} href={siteLink(pieceUrl(piece))} target="_blank" rel="noopener">View teaser ↗</a>
+                <button type="button" className="btn btn-sm" style={tbtn} disabled={saving} onClick={() => save({ status: "draft", featured: false, home_featured: false }, "Back to draft")}>Back to draft</button>
+              </>
+            ) : (
+              <button type="button" className="btn btn-sm" style={tbtn} disabled={saving || !piece.title.trim()} onClick={() => setConfirm("soon")}>Mark coming soon</button>
+            )}
+            <button type="button" className="btn btn-sm btn-dark" style={tbtn} disabled={saving || !piece.title.trim()} onClick={() => setConfirm("publish")}>Publish</button>
+          </>
         )}
       </div>
 
@@ -452,15 +475,32 @@ export function Editor({ initial, local }: { initial: Piece; local: boolean }) {
           }}
         />
       ) : null}
+      {confirm === "soon" ? (
+        <ConfirmDialog
+          title="Mark as coming soon?"
+          body={
+            <>
+              <p style={{ margin: "0 0 8px" }}>&ldquo;{piece.title}&rdquo; appears on the site at <strong>{section.path}/{piece.slug || slugify(piece.title)}</strong> with its title, subtitle, cover, category, tags and author, and a &ldquo;Coming soon&rdquo; note.</p>
+              <p style={{ margin: 0 }}>Everything you&apos;ve written stays hidden until you publish. Search engines are asked not to index it yet.</p>
+            </>
+          }
+          confirmLabel="Mark coming soon"
+          onClose={() => setConfirm(null)}
+          onConfirm={async () => {
+            await save({ status: "coming_soon", featured: false }, "Marked coming soon");
+            setConfirm(null);
+          }}
+        />
+      ) : null}
       {confirm === "unpublish" ? (
         <ConfirmDialog
           title="Unpublish?"
-          body={<>&ldquo;{piece.title}&rdquo; goes back to drafts. Its page stops working and it leaves the site{piece.featured ? " and featured" : ""} until you publish it again.</>}
+          body={<>&ldquo;{piece.title}&rdquo; goes back to drafts. Its page stops working and it leaves the site{piece.featured || piece.home_featured ? " and the featured spots" : ""} until you publish it again.</>}
           confirmLabel="Unpublish"
           danger
           onClose={() => setConfirm(null)}
           onConfirm={async () => {
-            await save({ status: "draft", featured: false }, "Unpublished");
+            await save({ status: "draft", featured: false, home_featured: false }, "Unpublished");
             setConfirm(null);
           }}
         />

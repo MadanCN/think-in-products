@@ -1,13 +1,37 @@
 import "server-only";
 import { cache } from "react";
 import { slugify } from "./blocks";
-import { getPublishedBySlug, listPieces, viewTotals } from "./repo";
+import { getComingSoonBySlug, getPublishedBySlug, listComingSoon, listPieces, viewTotals } from "./repo";
 import type { Access, Piece, PieceType } from "./types";
 
 // Public, published-only reads used by the website.
 export const getPublished = cache(async (type?: PieceType): Promise<Piece[]> => listPieces({ type, status: "published" }));
 
 export const getPublishedPiece = cache(async (type: PieceType, slug: string) => getPublishedBySlug(type, slug));
+
+// Published pieces plus coming-soon teasers (content removed), for lists and the home page.
+export const getListed = cache(async (type?: PieceType): Promise<Piece[]> => {
+  const [live, soon] = await Promise.all([getPublished(type), listComingSoon(type)]);
+  return [...live, ...soon];
+});
+
+// A published piece, or else a coming-soon teaser. `soon` says which.
+export const getPieceOrTeaser = cache(async (type: PieceType, slug: string): Promise<{ piece: Piece; soon: boolean } | null> => {
+  const live = await getPublishedBySlug(type, slug);
+  if (live) return { piece: live, soon: false };
+  const teaser = await getComingSoonBySlug(type, slug);
+  return teaser ? { piece: teaser, soon: true } : null;
+});
+
+// "Start here" on the home page: the pieces flagged for it, published first, newest first.
+// With none flagged, the three newest published pieces.
+export async function getHomePicks(): Promise<Piece[]> {
+  const listed = await getListed();
+  const flagged = listed.filter((p) => p.home_featured);
+  if (!flagged.length) return (await getPublished()).slice(0, 3);
+  const rank = (p: Piece) => (p.status === "published" ? 0 : 1);
+  return flagged.sort((a, b) => rank(a) - rank(b) || (b.published_at ?? b.updated_at ?? "").localeCompare(a.published_at ?? a.updated_at ?? "")).slice(0, 6);
+}
 
 export async function getFeatured(type: PieceType): Promise<Piece[]> {
   return (await getPublished(type)).filter((p) => p.featured);
@@ -42,6 +66,13 @@ export const isSort = (s: unknown): s is SortKey => typeof s === "string" && s i
 export const getViewTotals = cache(viewTotals);
 
 export async function sortPieces(list: Piece[], sort: SortKey): Promise<Piece[]> {
+  // Coming-soon teasers always go after the published pieces.
+  const soon = list.filter((p) => p.status === "coming_soon");
+  const live = await sortLive(list.filter((p) => p.status !== "coming_soon"), sort);
+  return [...live, ...soon];
+}
+
+async function sortLive(list: Piece[], sort: SortKey): Promise<Piece[]> {
   const time = (p: Piece) => (p.published_at ? Date.parse(p.published_at) : 0);
   const out = [...list];
   if (sort === "latest") return out.sort((a, b) => time(b) - time(a));

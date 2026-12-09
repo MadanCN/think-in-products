@@ -41,7 +41,7 @@ const handler = createMcpHandler(
       {
         title: "List pieces",
         description: "List articles, case studies or product breakdowns, newest first. Use it to avoid duplicates and to find pieces to link to.",
-        inputSchema: z.object({ type: pieceType.optional(), status: z.enum(["draft", "published"]).optional(), query: z.string().optional() }),
+        inputSchema: z.object({ type: pieceType.optional(), status: z.enum(["draft", "coming_soon", "published"]).optional(), query: z.string().optional() }),
       },
       async ({ type, status, query }) => json((await listPieces({ type, status, q: query })).map(summary)),
     );

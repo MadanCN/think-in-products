@@ -4,7 +4,8 @@
 
 export type PieceType = "article" | "case_study" | "breakdown";
 export type Access = "free" | "plus" | "pro";
-export type PieceStatus = "draft" | "published";
+/** draft: hidden from the site. coming_soon: listed as a teaser, content hidden. published: live. */
+export type PieceStatus = "draft" | "coming_soon" | "published";
 export type Pen = "red" | "blue";
 
 export type Option = { id: string; label: string; feedback: string; correct: boolean };
@@ -101,6 +102,8 @@ export type Piece = {
   category: string;
   tags: string[];
   featured: boolean;
+  /** Shown in "Start here" on the home page (up to MAX_HOME_FEATURED pieces). */
+  home_featured: boolean;
   cover: Cover | null;
   seo_title: string;
   seo_description: string;
@@ -182,6 +185,9 @@ export function pieceUrl(p: Pick<Piece, "type" | "slug">): string {
 export function sectionFromAdminSlug(slug: string): Section | undefined {
   return SECTION_LIST.find((s) => s.adminPath === `/${slug}`);
 }
+
+// How many pieces can be on the home page's "Start here" at once.
+export const MAX_HOME_FEATURED = 6;
 
 // How many pieces of one type can be featured at once.
 export const MAX_FEATURED = 3;

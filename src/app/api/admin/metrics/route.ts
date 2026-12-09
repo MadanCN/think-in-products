@@ -31,6 +31,7 @@ export async function GET(request: Request) {
       return [t, {
         published: ofType.filter((p) => p.status === "published").length,
         drafts: ofType.filter((p) => p.status === "draft").length,
+        comingSoon: ofType.filter((p) => p.status === "coming_soon").length,
         featured: ofType.filter((p) => p.featured).length,
         views30: ofType.reduce((n, p) => n + (byPiece.get(p.id) ?? 0), 0),
       }];

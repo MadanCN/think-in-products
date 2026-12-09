@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pieceUrl, type Piece } from "@/lib/types";
 import { Logo } from "./Logo";
 import { SubstackCTA } from "./SubstackCTA";
 import { SUBSTACK_URL, SUBSTACK_SUBSCRIBE_URL } from "@/lib/substack";
@@ -47,7 +48,8 @@ export function SiteHeader({ active }: { active?: NavKey }) {
   );
 }
 
-export function SiteFooter() {
+// The footer itself. Its "Start here" links come from SiteFooter (server) or are left out.
+export function SiteFooterView({ picks = [] }: { picks?: Piece[] }) {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
@@ -70,12 +72,12 @@ export function SiteFooter() {
             <Link href="/breakdowns">Product breakdowns</Link>
             <a href={SUBSTACK_URL} target="_blank" rel="noopener">Newsletter (Substack)</a>
           </nav>
-          <nav aria-label="Start here">
+          {picks.length ? <nav aria-label="Start here">
             <h2>Start here</h2>
-            <Link href="/articles/what-is-product-management">What is product management?</Link>
-            <Link href="/case-studies/netflix-dvd-to-streaming">Netflix: DVDs to streaming</Link>
-            <Link href="/breakdowns/zomato-food-delivery">Zomato: the 30-minute promise</Link>
-          </nav>
+            {picks.map((p) => (
+              <Link key={p.id} href={pieceUrl(p)}>{p.title}{p.status === "coming_soon" ? " (coming soon)" : ""}</Link>
+            ))}
+          </nav> : null}
           <nav aria-label="Account">
             <h2>Account</h2>
             <Link href="/plans">Plans</Link>

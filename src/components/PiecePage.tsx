@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PieceView } from "@/components/blocks/PieceView";
 import { PieceCard } from "@/components/PieceCard";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SubstackCTA } from "@/components/SubstackCTA";
 import { ViewBeacon } from "@/components/ViewBeacon";
 import { Comments } from "@/components/account/Comments";
 import { ReadTracker } from "@/components/account/ReadTracker";
 import Link from "next/link";
-import { PREVIEW_BLOCKS, canRead, getPublishedPiece, getRelated, getSeriesFor } from "@/lib/content";
+import { PREVIEW_BLOCKS, canRead, getPieceOrTeaser, getRelated, getSeriesFor } from "@/lib/content";
 import { SeriesBar, SeriesNext } from "@/components/SeriesNav";
 import { getAuthor } from "@/lib/repo";
 import { JsonLd, pieceJsonLd, pieceMetadata } from "@/lib/seo";
@@ -16,13 +17,18 @@ import { getViewer } from "@/lib/supabase/server";
 import { SECTIONS, pieceUrl, type PieceType } from "@/lib/types";
 
 export async function pieceMeta(type: PieceType, slug: string): Promise<Metadata> {
-  const piece = await getPublishedPiece(type, slug);
-  return piece ? pieceMetadata(piece, await getAuthor(piece.author)) : { title: "Not found", robots: { index: false } };
+  const found = await getPieceOrTeaser(type, slug);
+  if (!found) return { title: "Not found", robots: { index: false } };
+  const meta = pieceMetadata(found.piece, await getAuthor(found.piece.author));
+  // A teaser has no content yet: keep it out of search results until it's published.
+  return found.soon ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export async function PiecePage({ type, slug }: { type: PieceType; slug: string }) {
-  const piece = await getPublishedPiece(type, slug);
-  if (!piece) notFound();
+  const found = await getPieceOrTeaser(type, slug);
+  if (!found) notFound();
+  if (found.soon) return <ComingSoonPage piece={found.piece} />;
+  const piece = found.piece;
 
   const viewer = await getViewer();
   const allowed = piece.access === "free" || viewer?.isAdmin || canRead(piece.access, viewer?.plan ?? "free");
@@ -68,3 +74,33 @@ export async function PiecePage({ type, slug }: { type: PieceType; slug: string 
 }
 
 export { SECTIONS };
+
+// A piece marked "Coming soon": its header, cover and author, but none of its content.
+async function ComingSoonPage({ piece }: { piece: import("@/lib/types").Piece }) {
+  const author = await getAuthor(piece.author);
+  const s = SECTIONS[piece.type];
+  return (
+    <>
+      <SiteHeader active={piece.type} />
+      <main id="main">
+        <PieceView
+          piece={piece}
+          author={author}
+          comingSoon
+          bottom={
+            <section className="col coming-soon" aria-labelledby="soon-h">
+              <p className="hand coming-soon-kicker">being written</p>
+              <h2 id="soon-h" className="coming-soon-title">Coming soon</h2>
+              <p className="coming-soon-text">This {s.label.toLowerCase()} isn&apos;t out yet. Subscribe on Substack and you&apos;ll get it the week it&apos;s published.</p>
+              <SubstackCTA />
+              <p className="small" style={{ marginTop: 18 }}>
+                Meanwhile, <Link href={s.path}>read the other {s.plural.toLowerCase()}</Link>.
+              </p>
+            </section>
+          }
+        />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -86,7 +86,7 @@ function tocItems(blocks: Block[]): TocItem[] {
 
 // Renders a whole piece. Used by the public pages, the admin's live preview and full-page
 // preview, so what you see while writing is exactly what readers get.
-export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = true, top, bottom }: { piece: Piece; author?: Author | null; locked?: boolean; lockedPlan?: string; breadcrumbs?: boolean; top?: React.ReactNode; bottom?: React.ReactNode }) {
+export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = true, top, bottom, comingSoon }: { piece: Piece; author?: Author | null; locked?: boolean; lockedPlan?: string; breadcrumbs?: boolean; top?: React.ReactNode; bottom?: React.ReactNode; comingSoon?: boolean }) {
   const section = SECTIONS[piece.type];
   const toc = locked ? [] : tocItems(piece.blocks);
   const hasToc = toc.length >= 3;
@@ -109,9 +109,15 @@ export function PieceView({ piece, author, locked, lockedPlan, breadcrumbs = tru
             <span className="tag" style={{ background: section.color }}>{piece.issue_number ? `Issue #${piece.issue_number}` : section.label}</span>
             {piece.category ? <span>{piece.category}</span> : null}
             <span aria-hidden="true">·</span>
-            <time dateTime={piece.published_at ?? undefined}>{formatDate(piece.published_at)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{piece.reading_minutes} min read</span>
+            {comingSoon ? (
+              <span className="tag tag-soon">Coming soon</span>
+            ) : (
+              <>
+                <time dateTime={piece.published_at ?? undefined}>{formatDate(piece.published_at)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{piece.reading_minutes} min read</span>
+              </>
+            )}
             {piece.access !== "free" ? <span className="tag" style={{ background: "var(--graphite)", color: "var(--sheet)" }}>{piece.access === "plus" ? "Plus" : "Pro"}</span> : null}
           </div>
           <h1 className="piece-title">{piece.title || "Untitled"}</h1>

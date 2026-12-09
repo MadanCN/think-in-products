@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PieceCard } from "@/components/PieceCard";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getPublished } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false, follow: true }, alternates: { canonical: "/search" } };

@@ -4,11 +4,12 @@ import Link from "next/link";
 import "@/components/home/home.css";
 import { Contents } from "@/components/home/Contents";
 import { PieceCard } from "@/components/PieceCard";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SubstackCTA } from "@/components/SubstackCTA";
 import { SUBSTACK_URL } from "@/lib/substack";
 import { HomeWelcome } from "@/components/account/HomeWelcome";
-import { getPublished } from "@/lib/content";
+import { getHomePicks, getPublished } from "@/lib/content";
 import { JsonLd, SITE_DESCRIPTION, siteJsonLd } from "@/lib/seo";
 import { SECTIONS, pieceUrl, type Piece } from "@/lib/types";
 
@@ -29,8 +30,7 @@ const WHAT_YOU_GET: { type: "article" | "breakdown" | "newsletter" | "case_study
 
 export default async function Home() {
   const all = await getPublished();
-  const featured = all.filter((p) => p.featured);
-  const picks: Piece[] = [...featured, ...all.filter((p) => !p.featured)].slice(0, 3);
+  const picks: Piece[] = await getHomePicks();
   const start = all.find((p) => p.slug === "what-is-product-management") ?? all.find((p) => p.type === "article");
 
   return (
@@ -111,8 +111,13 @@ export default async function Home() {
             <Link href="/articles">See everything</Link>
           </div>
           <div className="featured-grid">
-            {picks.map((p, i) => <PieceCard key={p.id} piece={p} size={i === 0 ? "large" : "normal"} />)}
+            {picks.slice(0, 3).map((p, i) => <PieceCard key={p.id} piece={p} size={i === 0 ? "large" : "normal"} />)}
           </div>
+          {picks.length > 3 ? (
+            <div className="featured-more">
+              {picks.slice(3).map((p) => <PieceCard key={p.id} piece={p} />)}
+            </div>
+          ) : null}
         </section>
       ) : null}
 

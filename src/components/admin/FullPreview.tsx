@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PieceView } from "@/components/blocks/PieceView";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteFooterView as SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import type { Author, Piece } from "@/lib/types";
 import { draftKey } from "./store";
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { PieceCard } from "@/components/PieceCard";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SubstackCTA } from "@/components/SubstackCTA";
-import { SORTS, getAllSeries, getPublished, isSort, seriesUrl, sortPieces, type SortKey } from "@/lib/content";
+import { SORTS, getAllSeries, getListed, isSort, seriesUrl, sortPieces, type SortKey } from "@/lib/content";
 import { JsonLd, abs } from "@/lib/seo";
 import { SECTIONS, pieceUrl, type PieceType } from "@/lib/types";
 
@@ -11,7 +12,7 @@ import { SECTIONS, pieceUrl, type PieceType } from "@/lib/types";
 export async function SectionIndex({ type, q, category, sort: rawSort }: { type: PieceType; q?: string; category?: string; sort?: string }) {
   const s = SECTIONS[type];
   const sort: SortKey = isSort(rawSort) ? rawSort : "latest";
-  const all = await getPublished(type);
+  const all = await getListed(type);
   const series = (await getAllSeries()).filter((x) => x.parts.some((p) => p.type === type));
   const query = (q ?? "").trim().toLowerCase();
   const filtering = Boolean(query || category || sort !== "latest");

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SubstackCTA } from "@/components/SubstackCTA";
 import { getAllSeries, getSeriesBySlug, seriesUrl } from "@/lib/content";
 import { JsonLd, abs, ogImageFor } from "@/lib/seo";
