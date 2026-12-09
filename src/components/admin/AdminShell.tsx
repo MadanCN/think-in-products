@@ -88,7 +88,7 @@ function IdleGuard({ idleMinutes }: { idleMinutes: number }) {
   );
 }
 
-export function AdminShell({ children, local, unread = 0, comments = 0, idleMinutes = 30 }: { children: React.ReactNode; local: boolean; unread?: number; comments?: number; idleMinutes?: number }) {
+export function AdminShell({ children, local, unread = 0, comments = 0, idleMinutes = 180 }: { children: React.ReactNode; local: boolean; unread?: number; comments?: number; idleMinutes?: number }) {
   // Same result whether the router reports the address bar path or the internal /admin one.
   const path = usePathname().replace(/^\/admin(?=\/|$)/, "") || "/";
   const items = [

@@ -9,7 +9,7 @@ const prod = process.env.NODE_ENV === "production";
 export const SESSION_COOKIE = prod ? "__Host-tip_admin" : "tip_admin";
 export const PENDING_COOKIE = prod ? "__Host-tip_admin_2fa" : "tip_admin_2fa";
 
-export const IDLE_MS = Math.max(5, Number(process.env.ADMIN_IDLE_MINUTES) || 30) * 60_000;
+export const IDLE_MS = Math.max(5, Number(process.env.ADMIN_IDLE_MINUTES) || 180) * 60_000;
 export const MAX_MS = Math.max(1, Number(process.env.ADMIN_MAX_HOURS) || 12) * 3_600_000;
 const PENDING_MS = 5 * 60_000;
 // Change ADMIN_SESSION_VERSION to sign out every session at once.
