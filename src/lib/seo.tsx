@@ -6,7 +6,7 @@ import { SECTIONS, authorUrl, pieceUrl, type Author, type Piece } from "./types"
 export const SITE_NAME = "ThinkInProducts";
 export const SITE_TAGLINE = "A notebook for learning product management";
 export const SITE_DESCRIPTION =
-  "Learn product management by making the call first: weekly articles and product breakdowns, a monthly case study, and a weekly newsletter on Substack.";
+  "Explore product management through original research, interactive articles, real-world stories and case studies. Stay curious. Think deeper. Build better.";
 export const AUTHOR_NAME = process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "Madan";
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);

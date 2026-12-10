@@ -14,7 +14,7 @@ import { JsonLd, SITE_DESCRIPTION, siteJsonLd } from "@/lib/seo";
 import { SECTIONS, pieceUrl, type Piece } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: { absolute: "ThinkInProducts: Learn product management by making the call" },
+  title: { absolute: "Think in Products | A Better Way to Think About Products" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
